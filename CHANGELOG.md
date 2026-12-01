@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.3] - 2026-12-01
+
+### Documentation
+
+- **Document resumable releases in Maintainer 1.14.5** (`083edc7`)
+  Updates the Maintainer package documentation to 1.14.5 and describes how maintainers can resume an interrupted release instead of starting over.
+
+- **Clarify AI release safety in the Maintainer preview** (`ad18488`)
+  Explains that Maintainer 1.14.5 groups small files and analyzes every eligible diff fragment, up to 24,000 bytes per fragment, rather than stopping after 16 fragments. Generated output, dependencies, coverage files, lockfiles, and minified assets remain excluded. The preview also explains that Maintainer processes the full commit list in batches of up to eight and reports progress. It retries transient provider errors once and splits batches of two or more commits when it hits a context or output limit or when a timeout recurs.
+
 ## [1.6.2] - 2026-11-28
 
 - Install Front Awesome `1.0.0-beta.13` through Composer and refresh its frontend copy. Run the Rich Text Editor example with licensed Web Awesome Pro 3.15.0.
