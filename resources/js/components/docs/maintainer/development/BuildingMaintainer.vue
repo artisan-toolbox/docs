@@ -32,7 +32,13 @@ const example8 = 'php maintainer app:build';
                 <code>config/dev_maintainer_secrets.php</code> overrides are never collected into
                 the PHAR, even when they exist in the source checkout. The package test suite opens
                 the committed build to verify template fidelity and reject local configuration paths
-                or common credential signatures before release.
+                or common credential signatures before release. It looks for private key material
+                following a key header, including in PHP strings.
+            </p>
+            <p>
+                To validate a candidate outside the checkout, set
+                <code>MAINTAINER_TEST_PHAR</code> to the candidate's absolute path when running
+                Pest. The archive inspection and executable tests use that file.
             </p>
             <p>
                 Laravel Zero temporarily changes the application environment to

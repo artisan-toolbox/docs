@@ -140,7 +140,7 @@ return [
         title: 'SSH Keys',
         slug: 'maintainer/configuration/ssh-keys',
         headings: [
-            ['generate-the-identity', 'Generate the identity'],
+            ['generate-the-identity', 'Configure the identity'],
             ['display-the-keys', 'Display the keys'],
             ['use-the-helpers', 'Use the helpers'],
             ['use-the-identity-for-deployment', 'Use the identity for deployment'],
@@ -298,8 +298,8 @@ describe('Maintainer Configuration guides', () => {
             'Existing content and line endings are preserved',
             'entries are never duplicated',
             'requires a valid APP_KEY',
-            'skips both the email prompt and SSH identity generation',
-            'Key generation occurs only after overwrite approval.',
+            'skips SSH identity setup',
+            'Key setup occurs only after overwrite approval.',
             'Declining an overwrite does not rotate the existing identity.',
             'project configuration, hosts, and hooks in the consuming project',
         ]) {
@@ -310,7 +310,13 @@ describe('Maintainer Configuration guides', () => {
     it('preserves private output warnings, helper failure conditions, encryption fallback, and temporary deployment lifecycle', () => {
         const text = render(guideCases[3]).text();
         for (const phrase of [
-            'requested email as its comment',
+            'Check that vendor/bin/maintainer ssh:public --help lists --raw',
+            'deployer@{username}',
+            'OpenSSH Ed25519 private key without a passphrase',
+            'A rejected file leaves existing secrets intact.',
+            'the line above the key reads # Maintainer deployer key',
+            '~/.ssh/authorized_keys',
+            'ssh:public --raw',
             'does not read a custom key',
             'Without a stored identity, Deployer can use its own identity configuration.',
             'without persisting a second key value',

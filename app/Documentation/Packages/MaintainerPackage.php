@@ -15,7 +15,7 @@ final readonly class MaintainerPackage extends Package
             summary: 'Run quality checks, create releases, and automate project maintenance.',
             version: '1.x',
             overview: PageSlug::Maintainer,
-            documentedVersion: '1.14.5',
+            documentedVersion: '1.14.6',
             stability: 'Stable',
             requirements: [
                 'PHP 8.5 minimum within PHP 8.x (tested on PHP 8.5 and 8.6)',

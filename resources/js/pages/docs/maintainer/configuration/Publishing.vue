@@ -71,19 +71,20 @@ const publishCommand = String.raw`vendor/bin/maintainer config:publish`;
                 For Laravel applications, publishing Maintainer secrets requires a valid
                 <code>APP_KEY</code>, which the distributed secrets template uses as its encryption
                 key. Publishing does not read a custom key from an existing project secrets
-                override. Maintainer asks for an email address, generates an OpenSSH Ed25519
-                identity, encrypts the private key, and stores only the ciphertext.
+                override. Maintainer encrypts an OpenSSH Ed25519 private key and stores only the
+                ciphertext. Starting with Maintainer 1.14.6, you can generate a key or import an
+                existing private key without a passphrase.
             </p>
             <p>
                 Laravel packages do not normally provide an application
                 <code>.env</code> file or <code>APP_KEY</code>. When Maintainer detects a package,
                 it publishes the secrets template with <code>ssh_key</code> set to
-                <code>null</code> and skips both the email prompt and SSH identity generation. This
-                keeps configuration publishing available without introducing an application
-                encryption key solely for package maintenance.
+                <code>null</code> and skips SSH identity setup. This keeps configuration publishing
+                available without introducing an application encryption key solely for package
+                maintenance.
             </p>
             <p>
-                Key generation occurs only after overwrite approval. Declining an overwrite does not
+                Key setup occurs only after overwrite approval. Declining an overwrite does not
                 rotate the existing identity. Continue with
                 <DocsLink :href="sshkeysHref">SSH Keys</DocsLink> to inspect or consume it.
             </p>

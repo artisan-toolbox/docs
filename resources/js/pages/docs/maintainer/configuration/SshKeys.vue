@@ -23,14 +23,34 @@ $publicKey = maintainer_ssh_public_key();`;
 <template>
     <article class="flex min-w-0 flex-col gap-10">
         <PackageGuideHeader :page="page" />
-        <ProseSection id="generate-the-identity" title="Generate the identity">
+        <ProseSection id="generate-the-identity" title="Configure the identity">
             <p>
-                For a Laravel application, select
-                <strong>Maintainer secrets</strong> in <code>config:publish</code>. Maintainer
-                generates an OpenSSH Ed25519 key, uses the requested email as its comment, and
-                stores the encrypted private key under <code>ssh_key</code>. Publication encrypts
-                with the distributed secrets template's key, which defaults to <code>APP_KEY</code>;
-                it does not read a custom key from an existing project secrets override.
+                From a Laravel application root with a valid <code>APP_KEY</code>, run
+                <code>vendor/bin/maintainer config:publish</code> and select
+                <strong>Maintainer secrets</strong>.
+            </p>
+            <p>
+                The following key setup options are available in Maintainer 1.14.6 and later. Check
+                that <code>vendor/bin/maintainer ssh:public --help</code> lists
+                <code>--raw</code> before using them.
+            </p>
+            <ul>
+                <li>
+                    Choose <strong>Generate a new key</strong> to create an OpenSSH Ed25519
+                    identity. Accept the prefilled <code>deployer@{username}</code> comment or edit
+                    it. The value uses your local username, with <code>deployer@local</code> as a
+                    fallback.
+                </li>
+                <li>
+                    Choose <strong>Import an existing private key</strong> and enter the path to an
+                    OpenSSH Ed25519 private key without a passphrase. For example, use
+                    <code>~/.ssh/id_ed25519</code>. A rejected file leaves existing secrets intact.
+                </li>
+            </ul>
+            <p>
+                Maintainer stores the encrypted private key under <code>ssh_key</code>. The
+                distributed secrets template defaults to <code>APP_KEY</code> and does not read a
+                custom key from an existing project secrets override.
             </p>
             <p>
                 The key defaults to <code>APP_KEY</code> and may use Laravel's conventional
@@ -39,7 +59,7 @@ $publicKey = maintainer_ssh_public_key();`;
                 for the complete secrets format.
             </p>
             <p>
-                Laravel packages skip identity generation because they do not normally provide
+                Laravel packages skip identity setup because they do not normally provide
                 <code>APP_KEY</code>. Their secrets template retains nullable <code>key</code> and
                 <code>ssh_key</code> values. The display commands and automatic injection of the
                 Maintainer identity require a valid encryption key and encrypted identity. Without a
@@ -52,8 +72,14 @@ $publicKey = maintainer_ssh_public_key();`;
                 label="Display the private key"
                 language="bash"
                 :code="privateKeyCommand" />
-            <p>Derive and print the public key without persisting a second key value:</p>
+            <p>Derive and print the public key without persisting a second key value.</p>
             <CodeExample label="Display the public key" language="bash" :code="publicKeyCommand" />
+            <p>
+                In Maintainer 1.14.6 and later, the line above the key reads
+                <code># Maintainer deployer key</code>. Copy both lines to
+                <code>~/.ssh/authorized_keys</code> for the deployment user on the server. Use
+                <code>ssh:public --raw</code> to print only the public key line.
+            </p>
             <p>
                 The private command writes sensitive material to standard output. Use it only when
                 the caller and terminal history are prepared to protect the value.

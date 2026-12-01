@@ -32,18 +32,17 @@ return [
             </p>
             <p>
                 For Laravel applications, publishing Maintainer secrets through
-                <code>config:publish</code> also generates an OpenSSH Ed25519 key. Maintainer asks
-                for the owner's email, embeds it as the SSH key comment, generates the key without
-                an SSH passphrase, and stores only the encrypted private key under
-                <code>ssh_key</code>. Publication encrypts with the distributed secrets template's
-                key, which defaults to <code>APP_KEY</code>; it does not read a custom key from an
-                existing project secrets override. Provide a valid <code>APP_KEY</code> before
-                publishing application secrets.
+                <code>config:publish</code> configures an OpenSSH Ed25519 key without an SSH
+                passphrase. Starting with Maintainer 1.14.6, you can use an existing key or generate
+                one. Maintainer stores only the encrypted private key under <code>ssh_key</code>.
+                Publication encrypts with the distributed secrets template's key, which defaults to
+                <code>APP_KEY</code>; it does not read a custom key from an existing project secrets
+                override. Provide a valid <code>APP_KEY</code> before publishing application
+                secrets.
             </p>
             <p>
-                Laravel packages skip the email prompt and SSH identity generation because they do
-                not normally have an application encryption key. Their published secrets file keeps
-                both
+                Laravel packages skip SSH identity setup because they do not normally have an
+                application encryption key. Their published secrets file keeps both
                 <code>key</code> and <code>ssh_key</code> nullable until the project explicitly
                 provides them. This does not affect code-quality workflows. SSH display commands and
                 automatic injection of the Maintainer identity require a configured encrypted

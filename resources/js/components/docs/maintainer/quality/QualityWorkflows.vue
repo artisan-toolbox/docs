@@ -53,6 +53,12 @@ vendor/bin/maintainer quality:check --tool=vite-plus-test`;
                 review, push, and publication checks. Select all changes you intend to release
                 because release preparation requires a clean working tree.
             </p>
+            <p>
+                Starting with Maintainer 1.14.6, the release workflow reads the current
+                <code>release.workflow</code> setting after the work commit. Maintainer waits for
+                the configured workflows to pass on the prepared release commit before publishing
+                its tag.
+            </p>
             <h3
                 id="github-actions"
                 class="scroll-mt-28 text-xl font-semibold tracking-tight text-slate-950 dark:text-white">

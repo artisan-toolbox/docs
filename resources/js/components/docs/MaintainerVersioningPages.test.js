@@ -235,6 +235,10 @@ describe('Maintainer Versioning guides', () => {
 
         for (const phrase of [
             'The selection replaces the current staging-area selection.',
+            'Commit and release before selecting files.',
+            'Versioning › New Git commit',
+            'commit --no-release',
+            'required GitHub Actions workflows before publishing the tag.',
             'complete working-tree contents',
             'previously staged files that are not selected remain in the working tree but become unstaged',
             'ai.providers.commit_message',

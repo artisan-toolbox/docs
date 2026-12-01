@@ -31,7 +31,13 @@ const example3 = 'vendor/bin/maintainer push --branch=1.x --yes --no-interaction
         </ProseSection>
         <ProseSection id="review-and-select-files" title="Review and select files">
             <p>
-                Maintainer first offers to open the
+                In Maintainer 1.14.6 and later, choose <strong>Commit</strong> or
+                <strong>Commit and release</strong> before selecting files. The default is
+                <strong>Commit</strong>. The same choices are available under
+                <strong>Versioning › New Git commit</strong>.
+            </p>
+            <p>
+                Maintainer offers to open the
                 <DocsLink :href="htmlDiffsHref">HTML diff workflow</DocsLink> in the browser. Its
                 searchable multi-select then lists modified, staged, deleted, renamed, and untracked
                 files, with every change selected by default.
@@ -77,16 +83,20 @@ const example3 = 'vendor/bin/maintainer push --branch=1.x --yes --no-interaction
         </ProseSection>
         <ProseSection id="push-the-commit" title="Push the commit">
             <p>
-                After <code>commit</code> creates the commit, Maintainer offers to push
-                <code>HEAD</code> to <code>origin</code>. The default is no, and pushing always
-                requires confirmation.
+                When you choose <strong>Commit</strong>, Maintainer offers to push the new commit to
+                <code>origin</code>. The default is no, and pushing always requires confirmation.
             </p>
             <p>
-                With Maintainer 1.14.0 or later, run
-                <code>php vendor/bin/maintainer commit --release</code> to start
-                <code>release:create</code> after creating a work commit. The release workflow
-                handles the push and publication. Select all pending changes so the release starts
-                with a clean working tree.
+                When you choose <strong>Commit and release</strong>, the release workflow starts
+                after the commit succeeds. Select all pending changes so the release starts with a
+                clean working tree. The release workflow handles the push and waits for any required
+                GitHub Actions workflows before publishing the tag.
+            </p>
+            <p>
+                Use <code>commit --release</code> in Maintainer 1.14.0 or later to select the
+                release workflow at invocation. In Maintainer 1.14.6 or later, use
+                <code>commit --no-release</code> to select the commit-only workflow. Both options
+                skip the action prompt.
             </p>
             <p>
                 The complete workflow requires interactive input. It does not create a commit when

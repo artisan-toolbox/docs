@@ -126,6 +126,10 @@ describe('Maintainer deployment and contributor guides', () => {
                     'runs the suite on PHP 8.5 and 8.6 on both Ubuntu and Windows',
                 );
                 expect(text).toContain('Each job tests the same builds/maintainer PHAR');
+                expect(text).toContain("set MAINTAINER_TEST_PHAR to the candidate's absolute path");
+                expect(text).toContain(
+                    'The archive inspection and executable tests use that file.',
+                );
                 const verification = wrapper.get('section[aria-labelledby="test-the-ci-helpers"]');
                 expect(verification.text()).toContain('uses: ./');
                 expect(verification.text()).toContain('Reusable CI');
