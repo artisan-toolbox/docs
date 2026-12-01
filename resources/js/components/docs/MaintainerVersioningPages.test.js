@@ -314,7 +314,9 @@ describe('Maintainer Versioning guides', () => {
             'Versioning › GitHub releases',
             'Maintainer shows the pending version and asks whether to resume.',
             'php vendor/bin/maintainer release:create --resume',
-            'at most 24,000 bytes, with no more than 16 fragments',
+            'analysis stops after 16 fragments and warns you if changes remain',
+            'The unreleased preview sends the changelog commit inventory in batches',
+            'completed diff summaries, changelog batches, and notes from the local Git directory',
             'SIGTERM performs the same rollback and exits with status 143',
             'After a successful push, Maintainer does not attempt local rollback',
         ]) {
