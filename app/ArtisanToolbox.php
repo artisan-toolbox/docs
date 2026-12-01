@@ -11,7 +11,7 @@ use ArtisanToolbox\Maintainer\Versionable\Readme\Head;
 
 final class ArtisanToolbox implements Versionable, WithReadmeHead
 {
-    public const string VERSION = '1.6.3';
+    public const string VERSION = '1.6.4';
 
     public function readmeHead(): Head
     {

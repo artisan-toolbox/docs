@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.4] - 2026-12-01
+
+### Documentation
+
+- **Document Maintainer 1.14.6 deployer key workflows** (`2e4eb62`)
+  Update the publishing, SSH key, and secrets-resolution guides to explain how Laravel applications can use `vendor/bin/maintainer config:publish` to generate a passphrase-free OpenSSH Ed25519 identity or import an existing one. Key generation now prompts for an editable comment instead of an email address, defaulting to `deployer@{username}` or `deployer@local` when no username is available. Identity setup runs after overwrite approval, and rejected imports leave existing secrets unchanged. Only the encrypted private key is stored under `ssh_key`, using the template's default `APP_KEY` rather than an existing override. Laravel packages still skip identity setup, and `ssh:public` prints `# Maintainer deployer key` above the public key for inclusion in `~/.ssh/authorized_keys`. Update the documented version and pinned CI action to 1.14.6, raise the Composer requirement to `^1.14.6`, and align the documentation feature tests with the new version across the Maintainer overview, code quality, fixes and CI checks, configuration, and versioning pages.
+
 ## [1.6.3] - 2026-12-01
 
 ### Documentation
