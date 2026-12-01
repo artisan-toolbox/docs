@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aa66295f9ac6c751eb80526ba80178a7",
+    "content-hash": "c77c6054e8a5a73d6c12c803f00f87bd",
     "packages": [
         {
             "name": "artisan-toolbox/core",
@@ -438,16 +438,16 @@
         },
         {
             "name": "artisan-toolbox/maintainer",
-            "version": "1.14.4",
+            "version": "1.14.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/maintainer.git",
-                "reference": "c46eefa9d82cdfcd53c83c06c810ca2d3b0c7c33"
+                "reference": "fe0356db35593838e2475613f534b3f69748649e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/maintainer/zipball/c46eefa9d82cdfcd53c83c06c810ca2d3b0c7c33",
-                "reference": "c46eefa9d82cdfcd53c83c06c810ca2d3b0c7c33",
+                "url": "https://api.github.com/repos/artisan-toolbox/maintainer/zipball/fe0356db35593838e2475613f534b3f69748649e",
+                "reference": "fe0356db35593838e2475613f534b3f69748649e",
                 "shasum": ""
             },
             "require": {
@@ -519,8 +519,8 @@
                 "issues": "https://github.com/artisan-toolbox/maintainer/issues",
                 "source": "https://github.com/artisan-toolbox/maintainer"
             },
-            "time": "2026-11-20T18:09:30+00:00",
-            "published-time": "2026-11-20T18:20:44+00:00"
+            "time": "2026-12-01T00:58:44+00:00",
+            "published-time": "2026-12-01T01:09:53+00:00"
         },
         {
             "name": "artisan-toolbox/mosaicast",

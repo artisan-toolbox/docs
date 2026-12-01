@@ -6,10 +6,10 @@ import ProseSection from '@/components/docs/ProseSection.vue';
     <div class="contents">
         <ProseSection id="ai-context-limits" title="AI context limits">
             <p>
-                Maintainer sends diff fragments of at most 24,000 bytes. Through version 1.14.4,
-                analysis stops after 16 fragments and warns you if changes remain. The unreleased
-                preview groups small files and processes all eligible fragments. Generated output,
-                dependencies, coverage, lockfiles, and minified assets are omitted.
+                Starting with 1.14.5, Maintainer groups small files and processes all eligible diff
+                fragments. Each fragment is at most 24,000 bytes. Generated output, dependencies,
+                coverage, lockfiles, and minified assets are omitted. In 1.14.4, analysis stops
+                after 16 fragments and warns you if changes remain.
             </p>
             <p>
                 In Maintainer 1.14.0 and later, the release recommendation and diff summary show the
@@ -18,10 +18,11 @@ import ProseSection from '@/components/docs/ProseSection.vue';
                 Other runs report each fragment in plain text.
             </p>
             <p>
-                The unreleased preview sends the changelog commit inventory in batches and reports
-                progress for each batch. It retries transient provider errors once. It splits a
-                batch when the provider reports a context or output limit or the request times out
-                again. GitHub release notes use highlights from a bounded changelog excerpt.
+                Maintainer 1.14.5 keeps the full commit list and reports progress as it generates
+                changelog entries in batches of up to eight commits. It retries transient provider
+                errors once. It splits a batch of two or more commits when the provider reports a
+                context or output limit or the request times out again. GitHub release notes
+                highlight changes from a short excerpt of the validated changelog.
             </p>
         </ProseSection>
         <ProseSection id="failure-and-rollback" title="Failure and rollback">
@@ -32,16 +33,18 @@ import ProseSection from '@/components/docs/ProseSection.vue';
                 <code>143</code>.
             </p>
             <p>
-                In the unreleased preview, if an AI request stops preparation, run
+                In Maintainer 1.14.5 and later, if an AI request stops preparation, run
                 <code>php vendor/bin/maintainer release:create</code> again from the same project.
-                Maintainer reads completed diff summaries, changelog batches, and notes from the
+                Maintainer reuses completed diff summaries, changelog batches, and notes from the
                 local Git directory when the request inputs, provider, and model match. Review the
-                resulting release through the usual prompts.
+                release through the usual prompts. Maintainer clears the saved AI results after it
+                records a prepared release or publishes directly.
             </p>
             <p>
                 For a release that requires GitHub Actions, Maintainer keeps the prepared commit and
-                reviewed notes once it records them. Resume from that commit if the push, workflow
-                wait, or publication fails.
+                reviewed notes once it records them. Run
+                <code>php vendor/bin/maintainer release:create --resume</code> from that commit if
+                the push, workflow wait, or publication fails.
             </p>
             <p>
                 After a successful push, Maintainer does not attempt local rollback because local
