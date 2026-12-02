@@ -40,6 +40,33 @@ const integrationHref = computed(
                 for the version class, lifecycle hooks, and managed README header.
             </p>
         </ProseSection>
+        <ProseSection id="check-the-work-commit" title="Check the work commit before release">
+            <p>
+                This workflow is available in Maintainer 1.14.7 and later. To use it, configure
+                <DocsLink href="#release-workflow">required push workflows</DocsLink> under
+                <code>release.workflow</code>. Choose <strong>Commit and release</strong> from the
+                commit menu or after interactive quality checks. You can also run
+                <code>php vendor/bin/maintainer commit --release</code> from the project root.
+            </p>
+            <p>
+                Maintainer pushes the work commit and waits for every required workflow to pass on
+                that exact commit SHA. Maintainer opens the version picker and prepares the release
+                files only after the workflows pass. It then pushes the separate release commit and
+                waits for the same required workflows to pass on that commit's SHA before tagging or
+                publishing. All required workflows share one 15-minute wait per commit.
+            </p>
+            <p>
+                If the first wait fails, Maintainer keeps the work commit and the pending release
+                request. Rerun any failed workflows for that commit as needed. Stay on the same
+                branch with that commit at <code>HEAD</code> and a clean working tree. Choose
+                <strong>Versioning › GitHub releases</strong> and confirm the resume prompt, or run
+                <code>php vendor/bin/maintainer release:create --resume</code> interactively from
+                the project root. Maintainer resumes the first stage without creating another work
+                commit. After the workflows pass, select a version and review the release in the
+                terminal.
+            </p>
+            <p>Leave <code>release.workflow</code> set to <code>null</code> to skip both waits.</p>
+        </ProseSection>
         <ProseSection id="find-the-release-baseline" title="Find the release baseline">
             <p>
                 Maintainer reads published GitHub releases, ignores drafts and unsupported tags, and

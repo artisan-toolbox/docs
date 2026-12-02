@@ -97,6 +97,8 @@
 
 ## Unreleased
 
+- Document **Commit and release** in Maintainer 1.14.7. Required GitHub Actions workflows must pass on the work commit before version selection and on the release commit before publication. Explain how to resume either stage.
+
 - Match sidebar icons to the tasks in the package guides, including notifications, file lifecycle, request protocols, and delivery guarantees.
 
 - Give each DataView guide a task icon in the sidebar and highlight the current page. Link child guides back to the DataView tutorial and make the first example easier to follow. Give the remaining sidebar pages topic icons and distinguish the Dapter design guides.

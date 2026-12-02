@@ -143,6 +143,7 @@ describe('Maintainer fixes and CI checks guide', () => {
             'Non-interactive runs do not prompt for checks or offer to create a commit.',
             'configured but unavailable commands remain visible and report why they were skipped.',
             'After you confirm, choose Commit, the default, or Commit and release.',
+            'waits for the required workflows to pass on its exact SHA before asking for the release version.',
             'use Maintainer as the quality gate for those tools in GitHub Actions.',
             'call the reusable workflow or add the setup action to an existing job.',
             'Check the result for each tool to confirm it ran',

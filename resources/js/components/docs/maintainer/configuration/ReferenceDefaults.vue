@@ -126,6 +126,10 @@ return [
                 workflow filenames or names. Every listed workflow must pass on the release commit.
                 Prefer filenames to identify workflows.
             </p>
+            <p>
+                In Maintainer 1.14.7 and later, <strong>Commit and release</strong> also requires
+                these workflows to pass on the exact work commit before version selection.
+            </p>
         </ProseSection>
     </div>
 </template>

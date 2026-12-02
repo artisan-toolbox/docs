@@ -59,6 +59,12 @@ vendor/bin/maintainer quality:check --tool=vite-plus-test`;
                 the configured workflows to pass on the prepared release commit before publishing
                 its tag.
             </p>
+            <p>
+                In Maintainer 1.14.7 and later, when you choose
+                <strong>Commit and release</strong> with <code>release.workflow</code> configured,
+                Maintainer also pushes the work commit and waits for the required workflows to pass
+                on its exact SHA before asking for the release version.
+            </p>
             <h3
                 id="github-actions"
                 class="scroll-mt-28 text-xl font-semibold tracking-tight text-slate-950 dark:text-white">

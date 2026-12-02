@@ -88,13 +88,15 @@ const automaticPackageVersion = String.raw`{
                 shows the running jobs and their active steps.
             </p>
             <p>
-                If the wait or publication fails, stay on the prepared commit and choose
+                If the wait or publication fails, stay on the release branch with the prepared
+                commit at <code>HEAD</code>. Choose
                 <strong>Versioning › GitHub releases</strong> from the menu. Maintainer shows the
-                pending version and asks whether to resume. To invoke the same workflow directly,
-                run <code>php vendor/bin/maintainer release:create --resume</code>. Rerun that
-                commit if the runner or network interrupted CI. If CI found a defect, fix it and
-                prepare a new release commit. The required workflows share a 15-minute wait.
-                Maintainer reuses the reviewed title and notes when resuming.
+                pending version and asks whether to resume. To resume directly, run
+                <code>php vendor/bin/maintainer release:create --resume</code>. Rerun the workflows
+                for that commit if the runner or network interrupted CI. If CI found a defect, fix
+                it and prepare a new release commit. The required workflows share a 15-minute wait.
+                Maintainer reuses the reviewed title and notes when resuming. For a prepared
+                release, you can combine <code>--resume</code> with <code>--no-interaction</code>.
             </p>
             <p>
                 If the project root contains a regular

@@ -62,6 +62,7 @@ const guideCases = [
         slug: 'maintainer/versioning/releases',
         headings: [
             [2, 'Requirements', 'requirements'],
+            [2, 'Check the work commit before release', 'check-the-work-commit'],
             [2, 'Find the release baseline', 'find-the-release-baseline'],
             [2, 'Version transitions', 'version-transitions'],
             [2, 'Release workflow', 'release-workflow'],
@@ -239,6 +240,7 @@ describe('Maintainer Versioning guides', () => {
             'Versioning › New Git commit',
             'commit --no-release',
             'required GitHub Actions workflows before publishing the tag.',
+            'exact work commit before version selection',
             'complete working-tree contents',
             'previously staged files that are not selected remain in the working tree but become unstaged',
             'ai.providers.commit_message',
@@ -259,6 +261,7 @@ describe('Maintainer Versioning guides', () => {
         expect(wrapper.findAll('a').map((link) => link.attributes('href'))).toEqual([
             '/docs/maintainer/versioning/html-diffs',
             '/docs/maintainer/configuration/reference',
+            '/docs/maintainer/versioning/releases#check-the-work-commit',
         ]);
     });
 
@@ -334,6 +337,26 @@ describe('Maintainer Versioning guides', () => {
             'waits for all required GitHub Actions workflows;',
             'publishes with gh release create.',
         ]);
+    });
+
+    it('explains both workflow waits and how to resume each stage', () => {
+        const wrapper = render(guideCases[3]);
+        const workCommit = wrapper.get('[aria-labelledby="check-the-work-commit"]').text();
+        const releaseCommit = wrapper.get('[aria-labelledby="release-workflow"]').text();
+
+        expect(workCommit).toContain('Maintainer 1.14.7 and later');
+        expect(workCommit).toContain('php vendor/bin/maintainer commit --release');
+        expect(workCommit).toContain('only after the workflows pass');
+        expect(workCommit).toContain("that commit's SHA before tagging or publishing");
+        expect(workCommit).toContain('one 15-minute wait per commit');
+        expect(workCommit).toContain('same branch with that commit at HEAD');
+        expect(workCommit).toContain(
+            'php vendor/bin/maintainer release:create --resume interactively',
+        );
+        expect(workCommit).toContain('without creating another work commit');
+        expect(workCommit).toContain('null to skip both waits');
+        expect(releaseCommit).toContain('release branch with the prepared commit at HEAD');
+        expect(releaseCommit).toContain('combine --resume with --no-interaction');
     });
 
     it('preserves production autoload discovery, version contracts, hook timing, and README badge migration anchors', () => {
