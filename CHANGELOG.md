@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.5] - 2026-12-02
+
+### Documentation
+
+- **Explain which CI checks are required for releases** (`25ef506`)
+  Explain that the required workflows share one 15-minute wait per commit. Document how the Maintainer source preview keeps the work commit and stops before release preparation when `release.workflow` is missing or null.
+
+- **Document the Maintainer 1.14.7 release and resume workflow** (`9d22f47`)
+  Raises the `artisan-toolbox/maintainer` Composer constraint to `^1.14.7` and updates the documented Maintainer version to 1.14.7. The guides explain that `php vendor/bin/maintainer commit --release` checks CI on the work commit before version selection, then checks CI again on the separate release commit before tagging or publication. To resume an interrupted release, use Versioning › GitHub releases or `php vendor/bin/maintainer release:create --resume`. Resuming at the work-commit stage requires interactive mode, the same branch with the work commit at `HEAD`, and a clean working tree. Resuming at the prepared-release stage requires the prepared release commit at `HEAD`.
+
 ## [Unreleased]
 
 - Document the Maintainer source preview requirement to configure a GitHub Actions workflow before creating a release from the commit command.
