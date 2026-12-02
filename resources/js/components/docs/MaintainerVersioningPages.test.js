@@ -354,7 +354,10 @@ describe('Maintainer Versioning guides', () => {
             'php vendor/bin/maintainer release:create --resume interactively',
         );
         expect(workCommit).toContain('without creating another work commit');
-        expect(workCommit).toContain('null to skip both waits');
+        expect(workCommit).toContain('If release.workflow is null or missing');
+        expect(workCommit).toContain(
+            'keeps the local work commit and stops before preparing a release',
+        );
         expect(releaseCommit).toContain('release branch with the prepared commit at HEAD');
         expect(releaseCommit).toContain('combine --resume with --no-interaction');
     });

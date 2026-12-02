@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Document the Maintainer source preview requirement to configure a GitHub Actions workflow before creating a release from the commit command.
+
 ## [1.6.4] - 2026-12-01
 
 ### Documentation

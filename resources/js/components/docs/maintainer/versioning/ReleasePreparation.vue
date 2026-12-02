@@ -65,7 +65,13 @@ const integrationHref = computed(
                 commit. After the workflows pass, select a version and review the release in the
                 terminal.
             </p>
-            <p>Leave <code>release.workflow</code> set to <code>null</code> to skip both waits.</p>
+            <p>
+                The Maintainer source preview requires a workflow for
+                <strong>Commit and release</strong>. If <code>release.workflow</code> is
+                <code>null</code> or missing, Maintainer keeps the local work commit and stops
+                before preparing a release. Configure the required workflows before starting the
+                release.
+            </p>
         </ProseSection>
         <ProseSection id="find-the-release-baseline" title="Find the release baseline">
             <p>

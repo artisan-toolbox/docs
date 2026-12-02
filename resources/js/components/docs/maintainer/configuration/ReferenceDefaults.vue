@@ -119,16 +119,17 @@ return [
                 defaults to <code>en</code>.
             </p>
             <p>
-                The published config sets <code>release.workflow</code> to <code>null</code>, so
-                waiting for GitHub Actions is disabled by default. Replace <code>null</code> with a
-                workflow filename such as <code>tests.yml</code> to require a successful push run
-                for the release commit. Maintainer 1.14.0 and later also accepts a nonempty list of
-                workflow filenames or names. Every listed workflow must pass on the release commit.
-                Prefer filenames to identify workflows.
+                The published config sets <code>release.workflow</code> to <code>null</code>, so a
+                standalone release waits for GitHub Actions only after you configure a workflow.
+                Replace <code>null</code> with a filename such as <code>tests.yml</code> to require
+                a successful push run for the release commit. Maintainer 1.14.0 and later accepts a
+                nonempty list of workflow filenames or names. Every listed workflow must pass on the
+                release commit. Prefer filenames to identify workflows.
             </p>
             <p>
                 In Maintainer 1.14.7 and later, <strong>Commit and release</strong> also requires
-                these workflows to pass on the exact work commit before version selection.
+                these workflows to pass on the exact work commit before version selection. The
+                Maintainer source preview requires at least one workflow for this command.
             </p>
         </ProseSection>
     </div>
