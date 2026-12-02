@@ -824,6 +824,12 @@ defineProps({
                 <SelectDemo />
             </DemoFrame>
             <p>
+                With Front Awesome <code>1.0.0-beta.14</code> or later, open <strong>City</strong>
+                with Salvador selected. The search field receives focus and shows its focus ring.
+                Salvador stays highlighted while the search field has focus and the option is
+                visible. Both styles use your application's Web Awesome theme tokens.
+            </p>
+            <p>
                 Open <strong>City</strong> and type <code>sao</code>. Press Arrow Down to skip the
                 disabled São Luís option and focus São Paulo. Press Enter to select São Paulo. The
                 output shows <code>2 (number)</code>. If you move focus to a result while the list
