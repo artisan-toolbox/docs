@@ -1,15 +1,17 @@
 # Changelog
 
-## [Unreleased]
+## [1.7.0] - 2026-12-03
 
-- Demonstrate how to generate a portable Dapter listing URL in Vue or Laravel and open it after a server read.
-- Document how Maintainer 1.14.8 requires CI before a combined commit and release and recovers missing GitHub Actions runs.
-- Refresh Composer and npm dependencies within the application's compatibility constraints and pin the CI setup action to Maintainer 1.14.8.
+### Documentation
 
-- Document Front Awesome Masker with a shared postal code template, localized errors, and an interactive example. Update the Composer and npm locks to Front Awesome 1.0.0-beta.16.
+- **Share Dapter listings from Laravel or Vue** (`01cff05`)
+  Use the interactive catalog to compare four URLs for the same filtered, sorted page. The guide covers the PHP and Vue builders, redirects, and protocol 2 share tokens. Open a link in a fresh session to restore the accepted state. The Maintainer guides also cover the required CI configuration and workflow lookup in 1.14.8. The documentation app refreshes compatible Composer and npm dependencies and pins its CI setup action to Maintainer 1.14.8.
 
-- Document Code Highlighter, Counter, Lightbox, Lightbox Item, and Number Ticker and add interactive examples backed by the Front Awesome wrappers.
-- Install Front Awesome beta.15, Dapter beta.5, and Maintainer 1.14.8. Refresh the corresponding Composer-delivered frontend packages.
+- **Format saved values with Front Awesome Masker** (`d39c2a1`)
+  Use one Brazilian postal code template to format a saved value and edit it with Masked Input. The guide demonstrates `format()`, `apply()`, and localized strict-mode errors with Front Awesome 1.0.0-beta.16.
+
+- **Try the Web Awesome 3.15 wrappers** (`033bef2`)
+  The Media and Helpers guides add live examples of Code Highlighter, Counter, Lightbox, Lightbox Item, and Number Ticker. The examples show code copying, countdown completion, gallery navigation, and configurable number formatting. Use Web Awesome 3.15.0 or later in the selected edition.
 
 ## [1.6.6] - 2026-12-03
 
@@ -32,10 +34,6 @@
 
 - **Document the Maintainer 1.14.7 release and resume workflow** (`9d22f47`)
   Raises the `artisan-toolbox/maintainer` Composer constraint to `^1.14.7` and updates the documented Maintainer version to 1.14.7. The guides explain that `php vendor/bin/maintainer commit --release` checks CI on the work commit before version selection, then checks CI again on the separate release commit before tagging or publication. To resume an interrupted release, use Versioning › GitHub releases or `php vendor/bin/maintainer release:create --resume`. Resuming at the work-commit stage requires interactive mode, the same branch with the work commit at `HEAD`, and a clean working tree. Resuming at the prepared-release stage requires the prepared release commit at `HEAD`.
-
-## [Unreleased]
-
-- Document the Maintainer source preview requirement to configure a GitHub Actions workflow before creating a release from the commit command.
 
 ## [1.6.4] - 2026-12-01
 
