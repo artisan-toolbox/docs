@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2ce4698f8f1b7e3258a5d87d69b82cf0",
+    "content-hash": "307cc91347fe170eb474780352de1a4d",
     "packages": [
         {
             "name": "artisan-toolbox/core",
@@ -353,16 +353,16 @@
         },
         {
             "name": "artisan-toolbox/front-awesome",
-            "version": "1.0.0-beta.13",
+            "version": "1.0.0-beta.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/front-awesome.git",
-                "reference": "1724026fb123b7750318ae156fdf676d4df56b7d"
+                "reference": "a454597161f41f9e086ad39861feb3aa391beb03"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/front-awesome/zipball/1724026fb123b7750318ae156fdf676d4df56b7d",
-                "reference": "1724026fb123b7750318ae156fdf676d4df56b7d",
+                "url": "https://api.github.com/repos/artisan-toolbox/front-awesome/zipball/a454597161f41f9e086ad39861feb3aa391beb03",
+                "reference": "a454597161f41f9e086ad39861feb3aa391beb03",
                 "shasum": ""
             },
             "require": {
@@ -425,7 +425,7 @@
             ],
             "support": {
                 "issues": "https://github.com/artisan-toolbox/front-awesome/issues",
-                "source": "https://github.com/artisan-toolbox/front-awesome/tree/1.0.0-beta.13"
+                "source": "https://github.com/artisan-toolbox/front-awesome/tree/1.0.0-beta.14"
             },
             "funding": [
                 {
@@ -433,8 +433,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-28T02:59:16+00:00",
-            "published-time": "2026-11-28T03:02:58+00:00"
+            "time": "2026-12-02T22:32:59+00:00",
+            "published-time": "2026-12-02T22:37:37+00:00"
         },
         {
             "name": "artisan-toolbox/maintainer",

@@ -152,9 +152,7 @@ describe('Front Awesome wrapper catalog', () => {
             const cards = wrapper.findAll('[data-component]');
             expect(cards).toHaveLength(group.components.length);
             expect(wrapper.text()).toContain('Beta');
-            expect(wrapper.text()).toContain(
-                'Front Awesome 1.0.0-beta.13 exports 73 Core and 18 Pro wrappers',
-            );
+            expect(wrapper.text()).toContain('Front Awesome exports 73 Core and 18 Pro wrappers');
             for (const component of group.components) {
                 const card = wrapper.get(`[data-component="${component.tag}"]`);
                 expect(card.text()).toContain(component.name);

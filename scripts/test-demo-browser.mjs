@@ -284,6 +284,7 @@ try {
             if (item.implementation.export === 'Select') {
                 const select = frame.locator('wa-select');
                 const search = select.locator('wa-input input');
+                const selected = select.getByRole('option', { name: 'Salvador', exact: true });
                 const result = select.getByRole('option', { name: 'São Paulo', exact: true });
                 const output = frame.locator('[data-demo-viewport] output');
                 const northeast = select.getByText('Northeast', { exact: true });
@@ -294,6 +295,13 @@ try {
                 await northeast.waitFor({ state: 'visible' });
                 await southeast.waitFor({ state: 'visible' });
                 await divider.waitFor({ state: 'visible' });
+                await select.locator('wa-input input:focus').waitFor({ state: 'visible' });
+                assert.equal(await selected.getAttribute('aria-selected'), 'true');
+                assert.notEqual(
+                    await selected.evaluate((option) => getComputedStyle(option).backgroundColor),
+                    await result.evaluate((option) => getComputedStyle(option).backgroundColor),
+                    'The selected city stays highlighted while the search field has focus.',
+                );
                 await search.fill('Southeast');
                 await select
                     .getByRole('status')
