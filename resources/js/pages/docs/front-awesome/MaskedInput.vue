@@ -151,6 +151,12 @@ const identifierRows = [
                 selections, pasted text, and keyboard edits in one text box.
             </p>
             <p>
+                To format a saved value with the same template, follow
+                <DocsLink :href="findNavigationItem(navigation, 'front-awesome/masker').href"
+                    >Format and check text with Masker</DocsLink
+                >.
+            </p>
+            <p>
                 Start with a Laravel application configured for Inertia, Vue, and Web Awesome. Use
                 Front Awesome <code>1.0.0-beta.12</code> or later. Follow the
                 <DocsLink :href="findNavigationItem(navigation, 'front-awesome/installation').href"

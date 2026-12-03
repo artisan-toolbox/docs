@@ -111,6 +111,7 @@ use App\Documentation\Pages\FrontAwesomeLayoutPage;
 use App\Documentation\Pages\FrontAwesomeLocalizationPage;
 use App\Documentation\Pages\FrontAwesomeLocalizationReferencePage;
 use App\Documentation\Pages\FrontAwesomeMaskedInputPage;
+use App\Documentation\Pages\FrontAwesomeMaskerPage;
 use App\Documentation\Pages\FrontAwesomeMediaPage;
 use App\Documentation\Pages\FrontAwesomeNavigationPage;
 use App\Documentation\Pages\FrontAwesomePage;
@@ -298,6 +299,7 @@ enum PageSlug: string
     case FrontAwesomeConfiguration = 'front-awesome/configuration';
     case FrontAwesomeLocalization = 'front-awesome/localization';
     case FrontAwesomeLocalizationReference = 'front-awesome/localization/reference';
+    case FrontAwesomeMasker = 'front-awesome/masker';
     case FrontAwesomePreferences = 'front-awesome/preferences';
     case FrontAwesomePreferencesAppearance = 'front-awesome/preferences/appearance';
     case FrontAwesomePreferencesLanguage = 'front-awesome/preferences/language';
@@ -540,6 +542,7 @@ enum PageSlug: string
             self::FrontAwesomePrintingReference => new FrontAwesomePrintingReferencePage,
             self::FrontAwesomeLocalization => new FrontAwesomeLocalizationPage,
             self::FrontAwesomeLocalizationReference => new FrontAwesomeLocalizationReferencePage,
+            self::FrontAwesomeMasker => new FrontAwesomeMaskerPage,
             self::FrontAwesomePreferences => new FrontAwesomePreferencesPage,
             self::FrontAwesomePreferencesAppearance => new FrontAwesomePreferencesAppearancePage,
             self::FrontAwesomePreferencesLanguage => new FrontAwesomePreferencesLanguagePage,

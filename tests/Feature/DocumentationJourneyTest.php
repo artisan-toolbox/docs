@@ -48,7 +48,7 @@ test('orders package guides by learning prerequisites rather than their titles',
     'filoquent' => ['filoquent', ['installation', 'files', 'middleware', 'assets', 'configuration', 'health', 'garbage-collection', 'storage', 'rename-owners', 'development']],
     'dump-to-console' => ['dump-to-console', ['installation', 'usage']],
     'mosaicast' => ['mosaicast', ['installation', 'vue-plugin', 'inertia-delivery', 'session-channels', 'roadmap']],
-    'front-awesome' => ['front-awesome', ['installation', 'web-awesome', 'setup', 'localization', 'preferences', 'styling', 'toasts', 'printing', 'data-view', 'user-permission-editor', 'development']],
+    'front-awesome' => ['front-awesome', ['installation', 'web-awesome', 'setup', 'localization', 'masker', 'preferences', 'styling', 'toasts', 'printing', 'data-view', 'user-permission-editor', 'development']],
     'qztray' => ['qztray', ['installation', 'security', 'connection', 'printing', 'escpos-writer', 'escpos-previews', 'zpl-previews', 'pdf-previews', 'compatibility', 'frontend-tooling', 'development']],
 ]);
 
@@ -56,6 +56,18 @@ test('serves the Brazilian values guide under Core', function () {
     $this->withoutVite()->get('/docs/core/brazilian-values')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('docs/core/BrasilianValues')
         ->where('page.title', 'Validate Brazilian Documents and Phone Numbers')
+    );
+});
+
+test('serves the Masker guide with its own title in Front Awesome', function () {
+    $guide = PageSlug::FrontAwesomeMasker;
+
+    expect($guide->parent())->toBe(PageSlug::FrontAwesome);
+
+    $this->withoutVite()->get($guide->url())->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('docs/front-awesome/Masker')
+        ->where('page.slug', 'front-awesome/masker')
+        ->where('page.title', 'Format and check text with Masker')
     );
 });
 

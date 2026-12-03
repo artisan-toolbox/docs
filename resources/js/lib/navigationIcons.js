@@ -28,6 +28,7 @@ const guideIcons = {
     'filoquent/storage': 'hard-drive',
     'filoquent/rename-owners': 'file-pen',
     'front-awesome/localization': 'language',
+    'front-awesome/masker': 'font',
     'front-awesome/preferences': 'sliders',
     'front-awesome/preferences/appearance': 'circle-half-stroke',
     'front-awesome/preferences/language': 'language',

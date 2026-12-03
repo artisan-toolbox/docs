@@ -12,6 +12,7 @@ describe('documentation navigation icons', () => {
         ['core/translated-attributes', 'language'],
         ['mosaicast/session-channels', 'satellite-dish'],
         ['front-awesome/toasts/vue', 'message'],
+        ['front-awesome/masker', 'font'],
         ['front-awesome/setup', 'plug'],
         ['front-awesome/styling', 'palette'],
         ['front-awesome/scrollbar', 'arrows-up-down'],

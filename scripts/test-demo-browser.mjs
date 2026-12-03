@@ -1138,6 +1138,52 @@ try {
     await previewValues.click();
     await submittedValues.filter({ hasText: '01234567890 and IP address 2001:db8::1' }).waitFor();
 
+    await page
+        .getByRole('main')
+        .getByRole('link', { name: 'Format and check text with Masker', exact: true })
+        .click();
+    await page.waitForURL('**/docs/front-awesome/masker');
+    const maskErrors = page.getByRole('table', { name: 'Mask errors' });
+    assert.deepEqual(await maskErrors.getByRole('columnheader').allTextContents(), [
+        'Code',
+        'When it occurs',
+        'Laravel message key',
+    ]);
+    const maskerFrame = page.locator('[data-demo-frame]').filter({
+        has: page.getByRole('heading', { name: 'Format and edit a Brazilian postal code' }),
+    });
+    await maskerFrame.waitFor();
+    const preview = maskerFrame.locator('[data-demo-viewport]');
+    const saved = preview.locator('wa-input[name="saved_postal_code"] input');
+    const edited = preview.locator('wa-input[name="edited_postal_code"] input');
+    const format = preview.getByRole('button', { name: 'Format saved postal code' });
+    const status = preview.getByRole('status');
+    const alert = preview.getByRole('alert');
+
+    await format.click();
+    await status.filter({ hasText: 'Formatted value 01.310-100. Raw value 01310100.' }).waitFor();
+    await edited.fill('01310100');
+    assert.equal(await edited.inputValue(), '01.310-100');
+    await preview.getByText('Model value 01310100.', { exact: true }).waitFor();
+
+    await page.evaluate(() => {
+        document.documentElement.lang = 'en';
+    });
+    await saved.fill('01310x00');
+    await format.click();
+    await alert.filter({ hasText: 'The value does not fit the mask.' }).waitFor();
+    await status.waitFor({ state: 'detached' });
+
+    await page.evaluate(() => {
+        document.documentElement.lang = 'pt-BR';
+    });
+    await format.click();
+    await alert.filter({ hasText: 'O valor não corresponde à máscara.' }).waitFor();
+    await saved.fill('01310100');
+    await format.click();
+    await alert.waitFor({ state: 'detached' });
+    await status.filter({ hasText: 'Formatted value 01.310-100. Raw value 01310100.' }).waitFor();
+
     assert.equal(errors.length, 0, errors.join('\n'));
     console.log(
         JSON.stringify(
@@ -1154,6 +1200,7 @@ try {
                 tooltipWorkflows,
                 skeletonWorkflows,
                 pageWorkflows,
+                maskerDemo: 'shared template, strict mismatch, locale change, recovery',
                 resizing: 'presets, keyboard, pointer, mobile',
                 themes: 'light and dark',
                 historicalInputFragments: historicalInputAnchors.length * 2,

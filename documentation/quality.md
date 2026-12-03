@@ -1470,8 +1470,23 @@ includes the new exports.
 The [work commit](https://github.com/artisan-toolbox/front-awesome/actions/runs/47181847702)
 and the [release commit](https://github.com/artisan-toolbox/front-awesome/actions/runs/47183096314)
 passed their required GitHub Actions workflows before the tag was published.
-This documentation checkout installs Front Awesome 1.0.0-beta.15, Dapter
-1.0.0-beta.5, and Maintainer 1.14.8 from public Composer archives. The
+That verification installed Front Awesome 1.0.0-beta.15, Dapter 1.0.0-beta.5,
+and Maintainer 1.14.8 from public Composer archives. The
 Composer-installed Front Awesome and Dapter packages match the npm copies and
 their lock entries. Laravel Boost discovers the released
 `front-awesome-development` skill.
+
+### Masker release verification
+
+The [Masker commit](https://github.com/artisan-toolbox/front-awesome/actions/runs/47190126579)
+and the [beta.16 release commit](https://github.com/artisan-toolbox/front-awesome/actions/runs/47190914562)
+passed their GitHub Actions workflows. The documentation locks use the beta.16
+Composer archive and its frontend copy. The Masker browser check formats a
+saved postal code, edits it with the same template, verifies errors in English
+and Brazilian Portuguese, and checks recovery after correcting the value.
+
+The targeted Composer update resolved only Front Awesome. The Boost update
+hook requested an initial Boost setup in the clean checkout. Composer install
+from the refreshed lock and `boost:list-skills` confirmed the package and its
+consumer skill. Installing the Composer-delivered npm package updated only
+the Front Awesome version in the npm lock.
