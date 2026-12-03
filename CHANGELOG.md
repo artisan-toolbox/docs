@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.6] - 2026-12-03
+
+### Fixes
+
+- **Update Front Awesome to beta.14** (`7d858c2`)
+  Install the published `1.0.0-beta.14` Composer archive and refresh its frontend copy. Verify in the browser that the selected city stays highlighted while the search field has focus.
+
+### Documentation
+
+- **Document focus and selection in the searchable Select** (`a2a5683`)
+  Open the City Select with Salvador selected to see the search field receive focus and the selected option stay highlighted. Both indicators use the active Web Awesome theme.
+
 ## [1.6.5] - 2026-12-02
 
 ### Documentation
