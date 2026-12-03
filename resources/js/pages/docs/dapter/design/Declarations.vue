@@ -312,7 +312,7 @@ enum EmptySelectionPolicy: string
             <ProseSection id="implemented-preview" title="Use the working preview guides"
                 ><p>
                     This page preserves historical design examples and their original anchors. Some
-                    proposed signatures differ from the delivered unpublished preview. Follow the
+                    proposed signatures differ from the published beta. Follow the
                     <DocsLink
                         :href="findNavigationItem(navigation, 'dapter/composed-declarations').href"
                         >composed declaration guide</DocsLink

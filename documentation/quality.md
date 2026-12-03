@@ -1490,3 +1490,58 @@ hook requested an initial Boost setup in the clean checkout. Composer install
 from the refreshed lock and `boost:list-skills` confirmed the package and its
 consumer skill. Installing the Composer-delivered npm package updated only
 the Front Awesome version in the npm lock.
+
+## Dapter beta.5 documentation verification
+
+The documentation installs the published Dapter `1.0.0-beta.5` Composer archive
+at `9c4056c534a37ace3d49d1558df516339ce94939`. The npm lock selects the same
+release from `file:vendor/artisan-toolbox/dapter`, and the installed Vue entry
+matches the Composer-delivered source. A standalone `npm update` tried to
+resolve the Composer-only Dapter package from the public npm registry. Passing
+the four vendor-file dependencies together refreshed Dapter successfully.
+
+The beginner path starts in a Laravel application with Inertia, Vue, Vite,
+and session and CSRF middleware. Install Dapter and Ziggy through Composer,
+install the frontend from `vendor`, then configure Vite and the Ziggy route
+list. The overview quickstart starts with Notebook 01 through Notebook 10;
+Next shows Notebook 11 through Notebook 20. The next guides cover declared Vue
+controls and portable navigation state. Chromium confirmed the installation
+order, the displayed beta.5 command, both quickstart pages, and the guide link.
+
+The sharing example uses Dapter's public Laravel and Vue builders with the
+shared demo frame and Front Awesome's public Button. It compares the mounted
+listing, the Vue builder, a Laravel named route, and a literal URL. Chromium
+verified that all four links match and that fresh browser sessions restore the
+same search and page through those links and the Laravel redirect. The example
+uses fictional in-memory records and starts reads after user interaction.
+The Vue browser suite also exercised Back, Forward, reload, and independent
+scroll regions at 390 and 1440 pixels in light and dark modes.
+
+Pint, PHPStan, 1,074 PHP tests, and Vite Plus formatting and lint passed in the
+documentation checkout. The demo coverage check discovered 512 documented
+settings and passed 217 PHP and 196 frontend tests, including the PostgreSQL
+comparisons. The production build, search index, Vue type and reference checks,
+and 1,387 frontend tests passed in an isolated documentation checkout. That
+checkout used the published Dapter archive and a local Front Awesome preview
+for the concurrent wrapper examples.
+
+The compatible Composer dry run also considered framework and tooling updates,
+including Laravel 13.45.0 and Maintainer 1.14.8. The npm dry run found the
+selected Vue, Inertia, and build dependencies current. Only Dapter's dependency
+entries changed in the documentation locks.
+
+### Documentation release dependency refresh
+
+Run `composer update --no-scripts --no-interaction --prefer-dist` with a clean
+Composer configuration, then discover Laravel packages. Run
+`npm update --package-lock-only --ignore-scripts --no-fund` followed by
+`npm ci --ignore-scripts --no-audit --no-fund`. The application constraints stay
+in place. All nine Artisan Toolbox packages were already current, including
+Dapter 1.0.0-beta.5, Front Awesome 1.0.0-beta.16, and Maintainer 1.14.8.
+
+The PHP lock moves to Laravel 13.45.0, Symfony 8.2.0, and Boost 2.11.1. The npm
+lock includes Vue 3.5.47, Reka UI 2.12.0, and Playwright 1.65.2. The installed
+Artisan Toolbox frontend packages still come from the Composer distributions.
+The Composer and npm advisory checks passed. Composer still reports the
+abandoned Rector development dependency `symplify/rule-doc-generator-contracts`.
+The GitHub Actions setup uses Maintainer 1.14.8, pinned to its release commit.

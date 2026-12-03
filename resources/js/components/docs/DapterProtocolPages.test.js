@@ -4,11 +4,23 @@ import { extractDocumentation } from '../../../../scripts/documentation-search.m
 
 describe('current Dapter protocol references', () => {
     it.each([
-        ['Protocol', 'dapter/protocol', 'explicit-state', 'request_json'],
-        ['Errors', 'dapter/protocol/errors', 'future-version', 'response'],
+        [
+            'Protocol',
+            'dapter/protocol',
+            'explicit-state',
+            'request_json',
+            'Version 1 is the default',
+        ],
+        [
+            'Errors',
+            'dapter/protocol/errors',
+            'future-version',
+            'response',
+            'Both read protocols return sanitized failure envelopes',
+        ],
     ])(
         'keeps the searchable %s example equal to the executable public corpus',
-        (name, slug, id, key) => {
+        (name, slug, id, key, scope) => {
             const documents = extractDocumentation([
                 {
                     slug,
@@ -26,7 +38,7 @@ describe('current Dapter protocol references', () => {
             ).replace(/\s+/g, ' ');
             expect(documents.some((document) => document.body.includes(expected))).toBe(true);
             expect(documents.find((document) => document.anchor === 'scope')?.body).toContain(
-                '1.0.0-beta.2',
+                scope,
             );
         },
     );
@@ -47,4 +59,7 @@ it('documents the authorized version check for negotiated browser state', () => 
     expect(section.body).toContain('X-Dapter-State-Version');
     expect(section.body).toContain('After authorization and before applying the selection');
     expect(section.body).toContain('returns current defaults and policy');
+    expect(section.body).toContain('X-Dapter-Share-Token: 1');
+    expect(section.body).toContain('shareToken');
+    expect(section.body).toContain('dapter.share');
 });

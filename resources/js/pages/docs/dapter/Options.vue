@@ -22,7 +22,7 @@ defineProps({
                         >Declare a data source</DocsLink
                     >
                     in your installed Laravel application. The examples below use the same fictional
-                    catalog and wait for Start. This example uses Dapter 1.0.0-beta.2.
+                    catalog and wait for Start.
                 </p>
                 <p>
                     To declare fluent options, implement <code>WithOptions</code> and return

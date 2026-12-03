@@ -2,6 +2,7 @@
 
 use App\Demo\Core\ConditionalArrays\ConditionalArraysController;
 use App\Demo\Dapter\Actions\State;
+use App\Demo\Dapter\Sharing\ServerShareController;
 use App\Demo\FrontAwesome\PermissionEditor\AssignmentsController;
 use App\Demo\FrontAwesome\Printing\DocumentsController;
 use App\Demo\Mosaicast\InertiaDelivery\DeliveryController;
@@ -48,3 +49,8 @@ Route::prefix('demo/dapter/live')->name('demo.dapter.live.')->group(function ():
 
 Route::post('demo/dapter/infinite/fail', [App\Demo\Dapter\Infinite\State::class, 'fail'])->name('demo.dapter.infinite.fail');
 Route::post('demo/dapter/infinite/reset', [App\Demo\Dapter\Infinite\State::class, 'reset'])->name('demo.dapter.infinite.reset');
+
+Route::get('demo/dapter/share/{mode}', ServerShareController::class)
+    ->whereIn('mode', ['named', 'literal', 'redirect'])
+    ->middleware('throttle:30,1')
+    ->name('demo.dapter.share');

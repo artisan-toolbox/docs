@@ -72,11 +72,11 @@ const logo = 'python3 scripts/build-logos.py';
                 </p>
                 <p>
                     <code>composer test</code> runs PHPStan, Pint, PHP type coverage, and Pest. The
-                    coverage check gives Pest 512 MB and requires every PHP file in
-                    <code>src/</code> to appear in its uncached report with 100% type coverage
-                    across the source tree. <code>composer quality:check</code> runs the PHP and
-                    frontend suites through Maintainer. Pest uses four processes on Unix and runs
-                    serially on Windows.
+                    coverage check gives Pest 512 MB and requires 100% type coverage across every
+                    PHP file in <code>src/</code>. It supplements Pest's uncached report with
+                    reflection for trait declarations. <code>composer quality:check</code> runs the
+                    PHP and frontend suites through Maintainer. Pest uses four processes on Unix and
+                    runs serially on Windows.
                 </p>
                 <p>
                     The configuration integration test publishes <code>dapter.php</code> and builds
@@ -139,6 +139,10 @@ const logo = 'python3 scripts/build-logos.py';
                     own steps. Each matrix job can run for up to 20 minutes.
                 </p>
                 <p>
+                    Maintainer requires the main test matrix and the native database workflow before
+                    publishing a Dapter release.
+                </p>
+                <p>
                     Keep both Composer lanes when changing driver types. The Eloquent driver retains
                     its Model bound through query preparation and cloning so PHPStan can resolve
                     hydrated rows with the minimum supported dependencies too. A passing check with
@@ -179,6 +183,11 @@ const logo = 'python3 scripts/build-logos.py';
                     backend-databases workflow provisions MySQL 8.4 and PostgreSQL 18 services.
                     Local verification recorded SQLite 3.45.2, MySQL 8.4.11, and PostgreSQL 18.6.
                     These are measured fixture versions, not a claim about every patch release.
+                </p>
+                <p>
+                    Starting with Dapter 1.0.0-beta.5, Maintainer requires both
+                    <code>tests.yml</code> and <code>backend-databases.yml</code> on the pushed
+                    release commit before publishing the tag.
                 </p>
                 <p>
                     Before running the native configuration, provision disposable databases whose

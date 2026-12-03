@@ -142,6 +142,17 @@ export default defineConfig({
                     metadata. The <code>dapter.action</code> name does not need to be exposed
                     through Ziggy.
                 </p>
+                <p>
+                    To request a share URL from Laravel with <code>useDapter()</code>, also expose
+                    <code>dapter.share</code> in Ziggy. See
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'dapter/vue-navigation').href +
+                            '#share-from-vue'
+                        "
+                        >Request a server-generated link from Vue</DocsLink
+                    >.
+                </p>
             </ProseSection>
             <ProseSection id="frontend-check" title="Check the installed frontend version">
                 <p>

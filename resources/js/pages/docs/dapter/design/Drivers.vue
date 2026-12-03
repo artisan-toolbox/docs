@@ -47,15 +47,15 @@ return StoreOptions::make()->useResource(ProductResource::class);`;
             <ProseSection id="implemented-preview" title="Use the working preview guides"
                 ><p>
                     This page preserves historical design examples and their original anchors. Some
-                    proposed signatures differ from the delivered unpublished preview. Follow the
+                    proposed signatures differ from the published beta. Follow the
                     <DocsLink :href="findNavigationItem(navigation, 'dapter/advanced-queries').href"
                         >advanced query guide</DocsLink
                     >
                     for executable public APIs, prerequisites, current limits, and behavioral
                     checks. The design examples below do not replace those instructions. Resources
                     and authorized live updates are delivered in their working guides. Simple and
-                    cursor pagination are delivered in the unpublished preview through the working
-                    paging guides.
+                    cursor pagination are available in the published beta through the working paging
+                    guides.
                 </p></ProseSection
             >
             <ProseSection>

@@ -74,7 +74,7 @@ const users = useDataAdapter('Users');
             <ProseSection id="pagination-and-consistency" title="Pagination and consistency">
                 <p>
                     Use distinct typed pagination variants. Numbered pagination is the MVP default.
-                    Simple and cursor pagination are delivered in the unpublished preview. Use the
+                    Simple and cursor pagination are available in the published beta. Use the
                     focused working guides for their public APIs. Guarded infinite windows are also
                     delivered through explicit protocol 2 owners.
                 </p>

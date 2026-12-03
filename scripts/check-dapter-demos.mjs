@@ -14,6 +14,25 @@ export function discoverSettings() {
             encoding: 'utf8',
         }),
     );
+    const useDapter = resolve(discovered.package, 'resources/js/useDapter.ts');
+    if (existsSync(useDapter)) {
+        const source = ts.createSourceFile(
+            useDapter,
+            readFileSync(useDapter, 'utf8'),
+            ts.ScriptTarget.Latest,
+            true,
+        );
+        const facade = source.statements.find(
+            (statement) =>
+                ts.isFunctionDeclaration(statement) && statement.name?.text === 'useDapter',
+        );
+        if (!facade?.type || !ts.isTypeLiteralNode(facade.type))
+            throw new Error('Discover the public useDapter methods.');
+        for (const method of facade.type.members) {
+            if (ts.isPropertySignature(method) && ts.isIdentifier(method.name))
+                discovered.settings.push(`useDapter.${method.name.text}`);
+        }
+    }
     function publicProperties(filename, name, prefix) {
         const ast = ts.createSourceFile(
             filename,

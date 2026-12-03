@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Demonstrate how to generate a portable Dapter listing URL in Vue or Laravel and open it after a server read.
+- Document how Maintainer 1.14.8 requires CI before a combined commit and release and recovers missing GitHub Actions runs.
+- Refresh Composer and npm dependencies within the application's compatibility constraints and pin the CI setup action to Maintainer 1.14.8.
+
 - Document Front Awesome Masker with a shared postal code template, localized errors, and an interactive example. Update the Composer and npm locks to Front Awesome 1.0.0-beta.16.
 
 - Document Code Highlighter, Counter, Lightbox, Lightbox Item, and Number Ticker and add interactive examples backed by the Front Awesome wrappers.

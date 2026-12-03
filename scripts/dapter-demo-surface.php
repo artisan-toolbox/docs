@@ -15,6 +15,7 @@ use ArtisanToolbox\Dapter\Enums\SortType;
 use ArtisanToolbox\Dapter\Options\AdvancedOptionsResolver;
 use ArtisanToolbox\Dapter\Options\FieldOptions;
 use ArtisanToolbox\Dapter\Options\FullTextOptions;
+use ArtisanToolbox\Dapter\SharesDataSource;
 use ArtisanToolbox\Dapter\StoreOptions;
 use ArtisanToolbox\Dapter\Support\SourceRegistry;
 
@@ -29,6 +30,12 @@ if ($filename === false) {
 
 $package = dirname($filename, 2);
 $settings = [];
+
+if (trait_exists(SharesDataSource::class)) {
+    foreach ((new ReflectionClass(SharesDataSource::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        $settings[] = 'SharesDataSource.'.$method->getName();
+    }
+}
 
 foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
     if (! str_contains($method->getDocComment() ?: '', '@internal')) {

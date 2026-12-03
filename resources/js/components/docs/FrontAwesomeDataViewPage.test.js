@@ -21,7 +21,7 @@ it('places both installations before a runnable published first table with the n
     for (const slug of ['front-awesome/installation', 'dapter/installation']) {
         expect(intro.querySelector(`a[href="/docs/${slug}"]`)).toBeTruthy();
     }
-    expect(wrapper.text()).toContain('Front Awesome 1.0.0-beta.9 and Dapter 1.0.0-beta.4');
+    expect(wrapper.text()).toContain('uses Dapter 1.0.0-beta.5');
     expect(wrapper.text()).toContain('Notebook 11 through Notebook 20');
     expect(wrapper.find('a[href="/docs/front-awesome/data-view/layouts"]').exists()).toBe(true);
     const code = wrapper

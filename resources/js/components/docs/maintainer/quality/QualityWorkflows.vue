@@ -65,6 +65,11 @@ vendor/bin/maintainer quality:check --tool=vite-plus-test`;
                 Maintainer also pushes the work commit and waits for the required workflows to pass
                 on its exact SHA before asking for the release version.
             </p>
+            <p>
+                Starting with Maintainer 1.14.8, configure at least one required workflow before
+                choosing <strong>Commit and release</strong>. Without that setting, Maintainer keeps
+                the local work commit and stops before preparing the release.
+            </p>
             <h3
                 id="github-actions"
                 class="scroll-mt-28 text-xl font-semibold tracking-tight text-slate-950 dark:text-white">

@@ -17,11 +17,10 @@ defineProps({
         <div data-document-content class="flex min-w-0 flex-col gap-10">
             <ProseSection id="scope" title="Four questions with separate outcomes">
                 <p>
-                    This explanation records completed experiments for the unpublished Dapter
-                    preview. The experiments examine native database behavior and two persisted
-                    traversal prototypes. The historical experiments do not define the current
-                    vector field filter or add a snapshot PagingMode. Current public paging remains
-                    offset, simple, and live cursor.
+                    This explanation records completed Dapter experiments. They examine native
+                    database behavior and two persisted traversal prototypes. The historical
+                    experiments do not define the current vector field filter or add a snapshot
+                    PagingMode. Current public paging remains offset, simple, and live cursor.
                 </p>
                 <DocsTable
                     caption="Research decisions"
@@ -30,7 +29,7 @@ defineProps({
                         [
                             'Prepared vector retrieval',
                             'PostgreSQL 18.6 with pgvector 0.8.7 ranks a real vector(3) column and reapplies SQL authorization.',
-                            'Native feasibility established. The current preview delivers exact L2 filtering; ranking remains deferred.',
+                            'Native feasibility established. The published beta supports exact L2 filtering. Ranking remains deferred.',
                         ],
                         [
                             'Vector paging and unsupported engines',

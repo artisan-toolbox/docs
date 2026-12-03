@@ -59,6 +59,14 @@ final class DocumentationController extends Controller
             $response->with('comparisonDemoEnabled', (bool) config('docs-dapter-comparisons.enabled'));
         }
 
+        if ($slug === PageSlug::DapterVueNavigation) {
+            $response->with('serverShareDemo', [
+                'named' => route('demo.dapter.share', ['mode' => 'named'], absolute: false),
+                'literal' => route('demo.dapter.share', ['mode' => 'literal'], absolute: false),
+                'redirect' => route('demo.dapter.share', ['mode' => 'redirect'], absolute: false),
+            ]);
+        }
+
         if (in_array($slug, [PageSlug::PermitManagement, PageSlug::FrontAwesomePermissionEditor], true)) {
             $response->with([
                 'userPermissionEditor' => [

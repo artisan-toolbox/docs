@@ -358,6 +358,10 @@ describe('Maintainer Versioning guides', () => {
         expect(workCommit).toContain(
             'keeps the local work commit and stops before preparing a release',
         );
+        expect(releaseCommit).toContain('check the 20 most recent runs');
+        expect(releaseCommit).toContain(
+            'The most recent push run for the exact commit and branch must pass.',
+        );
         expect(releaseCommit).toContain('release branch with the prepared commit at HEAD');
         expect(releaseCommit).toContain('combine --resume with --no-interaction');
     });

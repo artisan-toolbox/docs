@@ -13,6 +13,7 @@ return [
         'demo.front-awesome.*',
         'demo.dapter.*',
         'dapter.data',
+        'dapter.share',
         'qztray_connector.*',
     ],
 ];

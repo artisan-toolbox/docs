@@ -455,6 +455,26 @@
                 "browser_behavior_test": "scripts/test-dapter-vue-browser.mjs"
             },
             {
+                "component": "resources/js/components/demo/dapter/sharing/ServerShareDemo.vue",
+                "page": "resources/js/pages/docs/dapter/VueNavigation.vue",
+                "settings": [
+                    "SharesDataSource.share",
+                    "DataShare.asUrl",
+                    "DataShare.searchField",
+                    "DataShare.orderBy",
+                    "DataShare.perPage",
+                    "DataShare.page",
+                    "DataShare.adapterId",
+                    "DataShare.toString",
+                    "DataShare.toRedirect",
+                    "useDapter.share",
+                    "handle.share"
+                ],
+                "behavior_test": "resources/js/components/docs/DapterVueGuides.test.js",
+                "backend_behavior_test": "tests/Feature/DapterServerShareDemoTest.php",
+                "browser_behavior_test": "scripts/test-dapter-server-share-browser.mjs"
+            },
+            {
                 "component": "resources/js/components/demo/dapter/actions/ActionDemo.vue",
                 "page": "resources/js/pages/docs/dapter/Actions.vue",
                 "settings": [

@@ -90,9 +90,9 @@ const views = {
                     named data route through Ziggy.
                 </p>
                 <p>
-                    This example uses Front Awesome 1.0.0-beta.9 and Dapter 1.0.0-beta.4. This
-                    guest-accessible source needs a web session and CSRF protection. Reads run
-                    without a worker or a broadcaster.
+                    This example requires Front Awesome 1.0.0-beta.9 or later and uses Dapter
+                    1.0.0-beta.5. This guest-accessible source needs a web session and CSRF
+                    protection. Reads run without a worker or a broadcaster.
                 </p>
             </ProseSection>
             <ProseSection id="create-a-source" title="Create a notebook source">

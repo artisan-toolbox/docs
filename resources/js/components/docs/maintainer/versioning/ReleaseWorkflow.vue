@@ -88,6 +88,11 @@ const automaticPackageVersion = String.raw`{
                 shows the running jobs and their active steps.
             </p>
             <p>
+                In Maintainer 1.14.8 and later, if the filtered GitHub Actions query returns no
+                runs, Maintainer can use the workflow ID to check the 20 most recent runs. The most
+                recent push run for the exact commit and branch must pass.
+            </p>
+            <p>
                 If the wait or publication fails, stay on the release branch with the prepared
                 commit at <code>HEAD</code>. Choose
                 <strong>Versioning › GitHub releases</strong> from the menu. Maintainer shows the

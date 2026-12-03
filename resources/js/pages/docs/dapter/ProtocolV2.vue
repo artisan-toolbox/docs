@@ -71,6 +71,28 @@ defineProps({
                     and policy instead of applying stale criteria. This check closes the gap when a
                     deployment changes the source between policy discovery and restoration.
                 </p>
+                <p>
+                    Starting in Dapter 1.0.0-beta.5, authorized version 2 reads that send both
+                    <code>X-Dapter-Browser-State: 1</code> and
+                    <code>X-Dapter-Share-Token: 1</code> also receive a top-level
+                    <code>shareToken</code> for the accepted state. The Vue adapter uses it to
+                    compose a portable URL from the current destination. Dapter sends these headers
+                    only when URL support is enabled. Earlier servers can continue supplying the
+                    browser policy while the adapter encodes the token locally.
+                </p>
+                <p>
+                    To request a URL without a mounted listing, use
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'dapter/vue-navigation').href +
+                            '#share-from-vue'
+                        "
+                        >the server share builder</DocsLink
+                    >. It uses the session-backed <code>dapter.share</code> POST route and returns
+                    the generated URL after an authorized read. The route requires Laravel's CSRF
+                    token, accepts only supported builder operations, and uses the source's
+                    configured guard.
+                </p>
             </ProseSection>
             <ProseSection id="scope" title="Version 2 field reads">
                 <p>

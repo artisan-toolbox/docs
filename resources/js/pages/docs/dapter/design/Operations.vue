@@ -155,7 +155,7 @@ abstract class ProductHandlers extends EloquentDataSource
             <ProseSection id="implemented-preview" title="Use the working preview guides"
                 ><p>
                     This page preserves historical design examples and their original anchors. Some
-                    proposed signatures differ from the delivered unpublished preview. Follow the
+                    proposed signatures differ from the published beta. Follow the
                     <DocsLink :href="findNavigationItem(navigation, 'dapter/global-search').href"
                         >composed read guides</DocsLink
                     >

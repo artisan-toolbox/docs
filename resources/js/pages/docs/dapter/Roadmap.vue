@@ -18,7 +18,7 @@ defineProps({
         <div data-document-content class="flex min-w-0 flex-col gap-10">
             <ProseSection>
                 <p>
-                    Dapter 1.0.0-beta.3 includes Collection, SQLite, MySQL, and PostgreSQL backend
+                    Dapter 1.0.0-beta.5 includes Collection, SQLite, MySQL, and PostgreSQL backend
                     offset reads and explicit v2 field operations. Phase 1 backend, Phase 2 Vue,
                     Phase 2a native-action, Phase 3 composed-operation, Phase 3a live-update, and
                     Phase 4 pagination, Phase 5 guarded infinite loading, and Phase 6 comparison
@@ -30,6 +30,19 @@ defineProps({
                     locale ordering and PostgreSQL plain-text full-text filters are implemented.
                     Phases 2a, 3, 3a, 4, 5, and 6 passed their final acceptance gates. Remaining
                     architecture examples describe proposed APIs, not a complete release.
+                </p>
+                <p>
+                    Beta.5 ships server-generated share URLs through the concrete PHP source and the
+                    Vue <code>useDapter()</code> builder. Both generate links from the state
+                    accepted by the authorized read. The published
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'dapter/vue-navigation').href +
+                            '#share-from-laravel'
+                        "
+                        >server sharing demo</DocsLink
+                    >
+                    verifies equal URLs and restores the same listing in a fresh browser.
                 </p>
                 <p>
                     This explanation records the intended contracts and delivery order for Dapter
@@ -1684,7 +1697,7 @@ defineProps({
                     The published <code>1.0.0-alpha.1</code> introduced PHP package identity, a
                     service provider and facade, a frontend <code>version</code> export, strict
                     TypeScript tooling, and distribution checks. The published
-                    <code>1.0.0-beta.3</code> supports Collection and ordinary SQLite, MySQL, and
+                    <code>1.0.0-beta.5</code> supports Collection and ordinary SQLite, MySQL, and
                     PostgreSQL DataSources, offset paging, paging and access options and attributes,
                     guard and Gate checks, and the headless Vue DataAdapter. Explicit backend v2
                     adds declared search, typed scalar and multiple filters, single-field ordering,
@@ -1711,7 +1724,7 @@ defineProps({
                 <p>
                     The functional listing guide is the reference for the delivered public API. This
                     roadmap retains the remaining architecture proposals and their acceptance gates.
-                    The local checkout is not a stable or newly published package release.
+                    Use the published beta for the public guides.
                 </p>
             </ProseSection>
 

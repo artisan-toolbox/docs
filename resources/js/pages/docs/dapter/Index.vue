@@ -107,6 +107,17 @@ import { DataAdapter } from '@artisan-toolbox/dapter';
                     >.
                 </p>
             </ProseSection>
+            <ProseSection id="share-listings" title="Share a filtered listing">
+                <p>
+                    Dapter 1.0.0-beta.5 can generate a portable link for a listing's filters, sort
+                    order, and page. Use the PHP source builder or request the same link from Vue
+                    with <code>useDapter()</code>. Follow
+                    <DocsLink :href="findNavigationItem(navigation, 'dapter/vue-navigation').href"
+                        >Generate a share link in Laravel</DocsLink
+                    >
+                    to try both paths.
+                </p>
+            </ProseSection>
         </div>
     </article>
 </template>

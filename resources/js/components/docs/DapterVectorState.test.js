@@ -6,7 +6,7 @@ import VectorResearch from '../../pages/docs/dapter/VectorResearch.vue';
 import CodeExample from './CodeExample.vue';
 import { sourceNavigation } from './sourceNavigationFixture';
 
-const render = (component, slug, title) =>
+const render = (component, slug, title, extraProps = {}) =>
     mount(component, {
         props: {
             page: {
@@ -21,6 +21,7 @@ const render = (component, slug, title) =>
                 },
             },
             navigation: sourceNavigation(),
+            ...extraProps,
         },
     });
 describe('Dapter vector and saved-state contracts', () => {
@@ -69,6 +70,7 @@ describe('Dapter vector and saved-state contracts', () => {
             VueNavigation,
             'dapter/vue-navigation',
             'Save catalog navigation in the URL',
+            { serverShareDemo: { named: '/named', literal: '/literal', redirect: '/redirect' } },
         );
         expect(wrapper.get('section[aria-labelledby="url-namespaces"]').text()).toContain(
             'saved_catalog.reading',

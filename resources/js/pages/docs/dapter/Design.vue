@@ -16,10 +16,10 @@ defineProps({
         <div data-document-content class="flex min-w-0 flex-col gap-10">
             <ProseSection id="proposal-status" title="Proposed contracts and implemented behavior">
                 <p>
-                    These design guides record proposed contracts for the unpublished Dapter
-                    preview. They describe design decisions, constraints, and acceptance criteria.
-                    Unless a section explicitly identifies an implemented contract, its API examples
-                    are unavailable. They are not installation instructions.
+                    These guides record Dapter's proposed contracts and historical design work. They
+                    describe design decisions, constraints, and acceptance criteria. Unless a
+                    section explicitly identifies an implemented contract, its API examples are
+                    unavailable. They are not installation instructions.
                 </p>
                 <p>
                     Begin with the
