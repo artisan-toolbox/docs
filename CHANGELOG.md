@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Document Code Highlighter, Counter, Lightbox, Lightbox Item, and Number Ticker and add interactive examples backed by the Front Awesome wrappers.
+- Install Front Awesome beta.15, Dapter beta.5, and Maintainer 1.14.8. Refresh the corresponding Composer-delivered frontend packages.
+
 ## [1.6.6] - 2026-12-03
 
 ### Fixes

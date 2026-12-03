@@ -15,7 +15,7 @@ final readonly class DapterPackage extends Package
             summary: 'Read, filter, order, and invoke authorized actions through a headless Vue adapter.',
             version: null,
             overview: PageSlug::Dapter,
-            documentedVersion: '1.0.0-beta.4',
+            documentedVersion: '1.0.0-beta.5',
             stability: 'Beta',
             requirements: [
                 'PHP 8.5 minimum within PHP 8.x (tested on PHP 8.5 and 8.6)',

@@ -119,7 +119,7 @@ describe('Front Awesome wrapper catalog', () => {
         }
         expect(
             components.filter((item) => item.implementation.state === 'implemented'),
-        ).toHaveLength(91);
+        ).toHaveLength(96);
         expect(components.find((item) => item.tag === 'wa-rich-text-editor')).toMatchObject({
             edition: 'Pro',
             implementation: { state: 'implemented', export: 'RichTextEditor' },
@@ -134,7 +134,7 @@ describe('Front Awesome wrapper catalog', () => {
             tag: 'wa-code-highlighter',
             edition: 'Core',
             availability: 'Experimental in Web Awesome 3.15.0.',
-            implementation: { state: 'planned' },
+            implementation: { state: 'implemented', export: 'CodeHighlighter' },
         });
         for (const component of components) {
             expect(component.reference).toBe(
@@ -152,7 +152,9 @@ describe('Front Awesome wrapper catalog', () => {
             const cards = wrapper.findAll('[data-component]');
             expect(cards).toHaveLength(group.components.length);
             expect(wrapper.text()).toContain('Beta');
-            expect(wrapper.text()).toContain('Front Awesome exports 73 Core and 18 Pro wrappers');
+            expect(wrapper.text()).toContain(
+                'Front Awesome beta.15 exports 78 Core and 18 Pro wrappers',
+            );
             for (const component of group.components) {
                 const card = wrapper.get(`[data-component="${component.tag}"]`);
                 expect(card.text()).toContain(component.name);

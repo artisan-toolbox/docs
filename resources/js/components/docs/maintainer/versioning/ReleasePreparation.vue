@@ -66,7 +66,7 @@ const integrationHref = computed(
                 terminal.
             </p>
             <p>
-                The Maintainer source preview requires a workflow for
+                Maintainer 1.14.8 and later requires a workflow for
                 <strong>Commit and release</strong>. If <code>release.workflow</code> is
                 <code>null</code> or missing, Maintainer keeps the local work commit and stops
                 before preparing a release. Configure the required workflows before starting the

@@ -14,9 +14,8 @@ import ProseSection from '@/components/docs/ProseSection.vue';
             reviewed on 2026-11-17.
         </p>
         <p>
-            The catalog includes 73 Core wrappers and 18 Pro wrappers, including Rich Text Editor.
-            Five experimental Core elements have an
-            <strong>In future</strong> status.
+            The catalog includes 78 Core wrappers and 18 Pro wrappers, including Rich Text Editor.
+            The Web Awesome 3.15 additions use experimental upstream APIs.
         </p>
     </ProseSection>
 </template>

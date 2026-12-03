@@ -1,4 +1,6 @@
 <script setup>
+import NumberTickerDemo from '@/components/demo/front-awesome/helpers/NumberTickerDemo.vue';
+import CounterDemo from '@/components/demo/front-awesome/helpers/CounterDemo.vue';
 import PopoverDemo from '@/components/demo/front-awesome/helpers/PopoverDemo.vue';
 import AnimationDemo from '@/components/demo/front-awesome/helpers/AnimationDemo.vue';
 import FormatBytesDemo from '@/components/demo/front-awesome/helpers/FormatBytesDemo.vue';
@@ -296,6 +298,59 @@ defineProps({
     page: { type: Object, required: true },
     navigation: { type: Array, required: true },
 });
+const counterDemoSource = `<script setup>
+import { ref } from 'vue';
+import { Button, Counter } from '@artisan-toolbox/front-awesome/components/WebAwesome';
+
+const duration = 5000;
+const run = ref(0);
+const finished = ref(false);
+
+function start() {
+    finished.value = false;
+    run.value++;
+}
+\x3C/script>
+
+<template>
+    <div class="space-y-3">
+        <Button type="button" @click="start">Start countdown</Button>
+        <div v-if="run">
+            <Counter
+                :key="run"
+                :duration="duration"
+                label="Time remaining"
+                largest-unit="seconds"
+                @wa-finish="finished = true" />
+        </div>
+        <output v-if="finished" aria-live="polite">Time is up.</output>
+    </div>
+</template>
+`;
+const numberTickerDemoSource = `<script setup>
+import { ref } from 'vue';
+import { Button, NumberTicker } from '@artisan-toolbox/front-awesome/components/WebAwesome';
+
+const run = ref(0);
+\x3C/script>
+
+<template>
+    <div class="space-y-3">
+        <Button type="button" @click="run++">Count to €1,250</Button>
+        <div v-if="run" class="wa-heading-l">
+            <NumberTicker
+                :key="run"
+                :start-value="1000"
+                :value="1250"
+                :duration="1200"
+                type="currency"
+                currency="EUR"
+                lang="en-US"
+                eager />
+        </div>
+    </div>
+</template>
+`;
 </script>
 
 <template>
@@ -384,6 +439,30 @@ defineProps({
             <p>
                 Expected result. Start animation bounces the Preview box. Stop animation pauses it.
                 The initial state is paused.
+            </p>
+        </ProseSection>
+        <ProseSection id="counter" title="Counter">
+            <p>
+                Count down from a duration in milliseconds or toward an ISO 8601 date. To show
+                elapsed time from a date, set <code>direction="up"</code>. A bound
+                <code>Date</code> and a <code>valueFormatter</code> function pass through as native
+                properties.
+            </p>
+            <DemoFrame
+                data-catalog-demo="Counter"
+                title="Counter example"
+                :sources="[{ label: 'Counter example', language: 'vue', code: counterDemoSource }]">
+                <CounterDemo />
+            </DemoFrame>
+            <p>
+                Expected result. Start countdown begins a five-second countdown. The
+                <code>wa-finish</code> event displays “Time is up.” A date that has already passed
+                starts in the finished state without emitting that event.
+            </p>
+            <p>
+                <DocsLink href="https://webawesome.com/docs/components/counter/"
+                    >See the upstream Counter options and examples</DocsLink
+                >.
             </p>
         </ProseSection>
         <ProseSection id="format-bytes" title="Format Bytes">
@@ -494,6 +573,34 @@ defineProps({
             <p>
                 Expected result. Start observing, then activate Change observed attribute. The
                 native mutation event updates the count. Stop observing disables tracking.
+            </p>
+        </ProseSection>
+        <ProseSection id="number-ticker" title="Number Ticker">
+            <p>
+                Animate a number between two values. The ticker normally starts when it scrolls into
+                view. Set <code>eager</code> to start immediately after mounting.
+            </p>
+            <DemoFrame
+                data-catalog-demo="NumberTicker"
+                title="Number Ticker example"
+                :sources="[
+                    {
+                        label: 'Number Ticker example',
+                        language: 'vue',
+                        code: numberTickerDemoSource,
+                    },
+                ]">
+                <NumberTickerDemo />
+            </DemoFrame>
+            <p>
+                Expected result. Click Count to €1,250. The value counts from €1,000.00 to €1,250.00
+                using US English formatting. Change <code>value</code> to retarget the ticker or
+                call the native <code>restart()</code> method via the wrapper element.
+            </p>
+            <p>
+                <DocsLink href="https://webawesome.com/docs/components/number-ticker/"
+                    >See the upstream Number Ticker options and examples</DocsLink
+                >.
             </p>
         </ProseSection>
         <ProseSection id="popup" title="Popup">

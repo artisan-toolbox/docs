@@ -992,7 +992,12 @@
                     "reference": "https://webawesome.com/docs/components/code-highlighter/",
                     "help": "Present code with syntax highlighting.",
                     "implementation": {
-                        "state": "planned"
+                        "state": "implemented",
+                        "export": "CodeHighlighter",
+                        "anchor": "code-highlighter",
+                        "guide": "front-awesome/web-awesome/components/media",
+                        "guideFragment": "#code-highlighter",
+                        "demoOwner": "CodeHighlighter"
                     },
                     "availability": "Experimental in Web Awesome 3.15.0."
                 },
@@ -1033,7 +1038,12 @@
                     "reference": "https://webawesome.com/docs/components/lightbox/",
                     "help": "Open images and videos in a full-screen gallery.",
                     "implementation": {
-                        "state": "planned"
+                        "state": "implemented",
+                        "export": "Lightbox",
+                        "anchor": "lightbox",
+                        "guide": "front-awesome/web-awesome/components/media",
+                        "guideFragment": "#lightbox",
+                        "demoOwner": "Lightbox"
                     },
                     "since": "3.15",
                     "availability": "Experimental in Web Awesome 3.15.0."
@@ -1045,7 +1055,12 @@
                     "reference": "https://webawesome.com/docs/components/lightbox-item/",
                     "help": "Connect a thumbnail to its full-size image or video in a lightbox.",
                     "implementation": {
-                        "state": "planned"
+                        "state": "implemented",
+                        "export": "LightboxItem",
+                        "anchor": "lightbox-item",
+                        "guide": "front-awesome/web-awesome/components/media",
+                        "guideFragment": "#lightbox-item",
+                        "demoOwner": "Lightbox"
                     },
                     "since": "3.15",
                     "availability": "Experimental in Web Awesome 3.15.0."
@@ -1327,7 +1342,12 @@
                     "reference": "https://webawesome.com/docs/components/counter/",
                     "help": "Count down to a date or show the time elapsed since it.",
                     "implementation": {
-                        "state": "planned"
+                        "state": "implemented",
+                        "export": "Counter",
+                        "anchor": "counter",
+                        "guide": "front-awesome/web-awesome/components/helpers",
+                        "guideFragment": "#counter",
+                        "demoOwner": "Counter"
                     },
                     "since": "3.15",
                     "availability": "Experimental in Web Awesome 3.15.0."
@@ -1429,7 +1449,12 @@
                     "reference": "https://webawesome.com/docs/components/number-ticker/",
                     "help": "Animate a number to its target value when it scrolls into view.",
                     "implementation": {
-                        "state": "planned"
+                        "state": "implemented",
+                        "export": "NumberTicker",
+                        "anchor": "number-ticker",
+                        "guide": "front-awesome/web-awesome/components/helpers",
+                        "guideFragment": "#number-ticker",
+                        "demoOwner": "NumberTicker"
                     },
                     "since": "3.15",
                     "availability": "Experimental in Web Awesome 3.15.0."

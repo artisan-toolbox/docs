@@ -40,6 +40,8 @@ describe('Core wrapper live examples', () => {
                     'wa-animated-image',
                     'wa-zoomable-frame',
                     'wa-include',
+                    'wa-counter',
+                    'wa-number-ticker',
                     'wa-toast-item',
                     'wa-icon',
                 ].includes(item.tag)
@@ -51,7 +53,7 @@ describe('Core wrapper live examples', () => {
     }
 
     it('provides an executable public import for every newly implemented Core component', () => {
-        expect(wrappers).toHaveLength(65);
+        expect(wrappers).toHaveLength(70);
         for (const item of wrappers) {
             const name = item.implementation.demoOwner;
             expect(demos[`./${item.group}/${name}Demo.vue`]).toBeTypeOf('function');

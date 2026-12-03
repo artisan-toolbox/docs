@@ -1,4 +1,6 @@
 <script setup>
+import LightboxDemo from '@/components/demo/front-awesome/media/LightboxDemo.vue';
+import CodeHighlighterDemo from '@/components/demo/front-awesome/media/CodeHighlighterDemo.vue';
 import DocsLink from '@/components/docs/DocsLink.vue';
 import IconContent from '@/components/docs/front-awesome/IconContent.vue';
 import VideoDemo from '@/components/demo/front-awesome/media/VideoDemo.vue';
@@ -311,6 +313,50 @@ defineProps({
     page: { type: Object, required: true },
     navigation: { type: Array, required: true },
 });
+const codeHighlighterDemoSource = `<script setup>
+import { CodeHighlighter } from '@artisan-toolbox/front-awesome/components/WebAwesome';
+
+const code = '<wa-button variant="brand">Launch</wa-button>';
+\x3C/script>
+
+<template>
+    <CodeHighlighter language="html" label="Launch button source" :code="code" />
+</template>
+`;
+const lightboxDemoSource = `<script setup>
+import { ref } from 'vue';
+import { Lightbox, LightboxItem } from '@artisan-toolbox/front-awesome/components/WebAwesome';
+
+const open = ref(false);
+const index = ref(0);
+const images = [
+    {
+        src: '/images/brand/artisan-toolbox-icon.png',
+        alt: 'Artisan Toolbox icon',
+        caption: 'Artisan Toolbox icon',
+    },
+    {
+        src: '/images/brand/social-card.png',
+        alt: 'Artisan Toolbox social card',
+        caption: 'Artisan Toolbox social card',
+    },
+];
+\x3C/script>
+
+<template>
+    <Lightbox
+        v-model:open="open"
+        v-model:index="index"
+        class="wa-cluster"
+        label="Artisan Toolbox artwork"
+        with-thumbnails
+        loop>
+        <LightboxItem v-for="image in images" :key="image.src" v-bind="image">
+            <img :src="image.src" :alt="image.alt" class="size-28 object-contain" />
+        </LightboxItem>
+    </Lightbox>
+</template>
+`;
 </script>
 
 <template>
@@ -392,6 +438,39 @@ defineProps({
             <p>CarouselItem supplies slides. Carousel owns navigation, pagination, and autoplay.</p>
             <p><DocsLink href="#carousel">See the Carousel example and source</DocsLink>.</p>
         </ProseSection>
+        <ProseSection id="code-highlighter" title="Code Highlighter">
+            <p>
+                Show syntax-highlighted source with the native copy control. Bind
+                <code>code</code> to preserve indentation and markup when the source is dynamic.
+            </p>
+            <DemoFrame
+                data-catalog-demo="CodeHighlighter"
+                title="Code Highlighter example"
+                :sources="[
+                    {
+                        label: 'Code Highlighter example',
+                        language: 'vue',
+                        code: codeHighlighterDemoSource,
+                    },
+                ]">
+                <CodeHighlighterDemo />
+            </DemoFrame>
+            <p>
+                Expected result. The example highlights the HTML for a Launch button. Activate Copy
+                to copy the HTML verbatim. Use <code>without-copy</code> to hide the copy control
+                and <code>wrap</code> to wrap long lines.
+            </p>
+            <p>
+                Configure the Web Awesome asset base path for grammars loaded on demand. To add a
+                custom grammar, import <code>registerCodeGrammar()</code> from the Web Awesome
+                edition selected in Vite.
+            </p>
+            <p>
+                <DocsLink href="https://webawesome.com/docs/components/code-highlighter/"
+                    >See the upstream Code Highlighter options and examples</DocsLink
+                >.
+            </p>
+        </ProseSection>
         <ProseSection id="comparison" title="Comparison">
             <p>Compare two overlaid images.</p>
             <DemoFrame
@@ -409,6 +488,44 @@ defineProps({
             <p>
                 Expected result. Drag the comparison handle to reveal more of Before or After. The
                 content uses local colored panels.
+            </p>
+        </ProseSection>
+        <ProseSection id="lightbox" title="Lightbox">
+            <p>
+                Open images or videos in an accessible, full-screen gallery. Put the items inside
+                <code>Lightbox</code> and give the gallery a label. Bind
+                <code>v-model:open</code> and <code>v-model:index</code> to track visibility and the
+                zero-based item index.
+            </p>
+            <DemoFrame
+                data-catalog-demo="Lightbox"
+                title="Lightbox example"
+                :sources="[
+                    { label: 'Lightbox example', language: 'vue', code: lightboxDemoSource },
+                ]">
+                <LightboxDemo />
+            </DemoFrame>
+            <p>
+                Expected result. Open a thumbnail, move between the two images with the arrow keys
+                or thumbnail strip, and press Escape to close. Focus returns to the current item's
+                thumbnail. The native <code>actions</code> slot accepts toolbar controls.
+            </p>
+            <p>
+                <DocsLink href="https://webawesome.com/docs/components/lightbox/"
+                    >See the upstream Lightbox options and examples</DocsLink
+                >.
+            </p>
+        </ProseSection>
+        <ProseSection id="lightbox-item" title="Lightbox Item">
+            <p>
+                Each item pairs a default-slot thumbnail with full-size media from <code>src</code>.
+                Set <code>type="video"</code> for a video, or supply <code>srcset</code> and
+                <code>sizes</code> for responsive images. The thumbnail links to the source before
+                JavaScript loads. See the <DocsLink href="#lightbox">Lightbox example</DocsLink> and
+                the
+                <DocsLink href="https://webawesome.com/docs/components/lightbox-item/"
+                    >upstream item reference</DocsLink
+                >.
             </p>
         </ProseSection>
         <ProseSection id="markdown" title="Markdown">

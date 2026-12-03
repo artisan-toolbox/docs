@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "307cc91347fe170eb474780352de1a4d",
+    "content-hash": "d1a7feb7d696892cb9595730659d8517",
     "packages": [
         {
             "name": "artisan-toolbox/core",
@@ -90,16 +90,16 @@
         },
         {
             "name": "artisan-toolbox/dapter",
-            "version": "1.0.0-beta.4",
+            "version": "1.0.0-beta.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/dapter.git",
-                "reference": "14e7ac3f979081eec8557fc37988ad5ca4220a41"
+                "reference": "9c4056c534a37ace3d49d1558df516339ce94939"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/dapter/zipball/14e7ac3f979081eec8557fc37988ad5ca4220a41",
-                "reference": "14e7ac3f979081eec8557fc37988ad5ca4220a41",
+                "url": "https://api.github.com/repos/artisan-toolbox/dapter/zipball/9c4056c534a37ace3d49d1558df516339ce94939",
+                "reference": "9c4056c534a37ace3d49d1558df516339ce94939",
                 "shasum": ""
             },
             "require": {
@@ -180,10 +180,10 @@
             ],
             "support": {
                 "issues": "https://github.com/artisan-toolbox/dapter/issues",
-                "source": "https://github.com/artisan-toolbox/dapter/tree/1.0.0-beta.4"
+                "source": "https://github.com/artisan-toolbox/dapter/tree/1.0.0-beta.5"
             },
-            "time": "2026-11-20T23:33:42+00:00",
-            "published-time": "2026-11-20T23:40:06+00:00"
+            "time": "2026-12-03T18:45:19+00:00",
+            "published-time": "2026-12-03T18:51:04+00:00"
         },
         {
             "name": "artisan-toolbox/dump-to-console",
@@ -353,23 +353,23 @@
         },
         {
             "name": "artisan-toolbox/front-awesome",
-            "version": "1.0.0-beta.14",
+            "version": "1.0.0-beta.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/front-awesome.git",
-                "reference": "a454597161f41f9e086ad39861feb3aa391beb03"
+                "reference": "3b7fb997f527b1d8dc98b28381176a085aaf2e2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/front-awesome/zipball/a454597161f41f9e086ad39861feb3aa391beb03",
-                "reference": "a454597161f41f9e086ad39861feb3aa391beb03",
+                "url": "https://api.github.com/repos/artisan-toolbox/front-awesome/zipball/3b7fb997f527b1d8dc98b28381176a085aaf2e2b",
+                "reference": "3b7fb997f527b1d8dc98b28381176a085aaf2e2b",
                 "shasum": ""
             },
             "require": {
-                "artisan-toolbox/dapter": "^1.0.0-beta.3",
-                "artisan-toolbox/maintainer": "^1.14.3",
-                "artisan-toolbox/mosaicast": "^1.3.1",
-                "artisan-toolbox/qztray": "^1.5.1",
+                "artisan-toolbox/dapter": "^1.0.0-beta.5",
+                "artisan-toolbox/maintainer": "^1.14.8",
+                "artisan-toolbox/mosaicast": "^1.3.2",
+                "artisan-toolbox/qztray": "^1.5.2",
                 "illuminate/support": "^13.0",
                 "illuminate/translation": "^13.36",
                 "inertiajs/inertia-laravel": "^3.0",
@@ -425,7 +425,7 @@
             ],
             "support": {
                 "issues": "https://github.com/artisan-toolbox/front-awesome/issues",
-                "source": "https://github.com/artisan-toolbox/front-awesome/tree/1.0.0-beta.14"
+                "source": "https://github.com/artisan-toolbox/front-awesome/tree/1.0.0-beta.15"
             },
             "funding": [
                 {
@@ -433,21 +433,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T22:32:59+00:00",
-            "published-time": "2026-12-02T22:37:37+00:00"
+            "time": "2026-12-03T19:14:46+00:00",
+            "published-time": "2026-12-03T19:22:35+00:00"
         },
         {
             "name": "artisan-toolbox/maintainer",
-            "version": "1.14.7",
+            "version": "1.14.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/maintainer.git",
-                "reference": "a2b7dd9ef5a4516fc606d4d7571573c1b1db4ef5"
+                "reference": "2cda2427f61fca0a2e476db8d092927d844def15"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/maintainer/zipball/a2b7dd9ef5a4516fc606d4d7571573c1b1db4ef5",
-                "reference": "a2b7dd9ef5a4516fc606d4d7571573c1b1db4ef5",
+                "url": "https://api.github.com/repos/artisan-toolbox/maintainer/zipball/2cda2427f61fca0a2e476db8d092927d844def15",
+                "reference": "2cda2427f61fca0a2e476db8d092927d844def15",
                 "shasum": ""
             },
             "require": {
@@ -519,8 +519,8 @@
                 "issues": "https://github.com/artisan-toolbox/maintainer/issues",
                 "source": "https://github.com/artisan-toolbox/maintainer"
             },
-            "time": "2026-12-02T15:22:13+00:00",
-            "published-time": "2026-12-02T15:34:23+00:00"
+            "time": "2026-12-03T17:41:23+00:00",
+            "published-time": "2026-12-03T17:53:43+00:00"
         },
         {
             "name": "artisan-toolbox/mosaicast",

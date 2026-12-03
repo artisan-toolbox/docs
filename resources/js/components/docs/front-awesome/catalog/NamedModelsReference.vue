@@ -16,6 +16,7 @@ const models = [
     ['Dialog', 'open'],
     ['Drawer', 'open'],
     ['Dropdown', 'open'],
+    ['Lightbox', 'open, index'],
     ['Pagination', 'page'],
     ['Popover', 'open'],
     ['Select', 'open'],

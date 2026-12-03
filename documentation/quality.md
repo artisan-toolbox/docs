@@ -1423,3 +1423,55 @@ On the Dapter roadmap, the phase summary computed a 12px gap at 390 pixels and
 a 16px gap at 1440 pixels. The card kept its native 20px padding and its slot's
 14px Tailwind gap at both widths. These checks exercise the same installed
 Front Awesome entry point and application branding used by the released site.
+
+## Web Awesome 3.15 wrapper verification on 2026-12-03
+
+The Front Awesome source preview adds Code Highlighter, Counter, Lightbox,
+Lightbox Item, and Number Ticker. The Media and Helpers catalog pages use the
+public wrappers and the shared demo frame. Lightbox Item shares the gallery
+example and retains its own anchor. The gallery uses local package artwork.
+
+The beginner path starts in an existing Laravel, Inertia, Vue, and Vite
+application. Install Front Awesome with Composer, add its vendor-file
+dependency with npm, then configure the Vite plugin and styles. The Installation
+guide's exact welcome component rendered a branded **Hello from Front Awesome**
+button and 32px of padding with Web Awesome Core 3.15.0. Continue to the Button
+guide or the component catalog.
+
+The package compares 66 new upstream examples with their Vue wrappers in
+Chromium. The PNG comparisons matched at 280 and 640 pixels in light and dark
+modes with both standard Web Awesome CSS and the shared Tailwind theme. The
+open gallery with thumbnails also matched in the shared dark theme. The
+interaction checks cover copying source, countdown completion, number
+formatting and restarting, keyboard gallery navigation, cancellation, and
+focus restoration. External images, videos, and the Pro Sparkline dependency in
+the upstream stat-card example remain separate prerequisites for those samples.
+
+The documentation build and catalog browser test used a local Composer path
+installation of the Front Awesome preview and Web Awesome Pro 3.15.0. The
+catalog checked 96 exports and 86 owner frames, including all four new demos.
+The frontend and PHP suites, source synchronization, and search index checks
+passed in the preview. The browser chain completed after the live tests resumed
+with a loopback Reverb server and a disposable Redis queue. The optional
+PostgreSQL comparisons verified their unavailable state.
+
+The targeted `composer update` dry run with `--with-all-dependencies` and
+`--minimal-changes` resolved Laravel 13.45.0, Maintainer 1.14.8, Boost 2.11.1,
+Roster 1.1.0, PHPDoc Parser 2.6.1, and a new Orchestra Sidekick 1.2.23
+dependency. The targeted `npm update --dry-run --package-lock-only` found the
+selected Web Awesome, Vue, Inertia, and Vite Plus packages current. Both
+simulations left the tracked documentation locks in place. For the preview,
+Composer installed the local source before the frontend copy was refreshed from
+its npm archive. The live examples require a Front Awesome distribution that
+includes the new exports.
+
+### Published package verification
+
+The [work commit](https://github.com/artisan-toolbox/front-awesome/actions/runs/47181847702)
+and the [release commit](https://github.com/artisan-toolbox/front-awesome/actions/runs/47183096314)
+passed their required GitHub Actions workflows before the tag was published.
+This documentation checkout installs Front Awesome 1.0.0-beta.15, Dapter
+1.0.0-beta.5, and Maintainer 1.14.8 from public Composer archives. The
+Composer-installed Front Awesome and Dapter packages match the npm copies and
+their lock entries. Laravel Boost discovers the released
+`front-awesome-development` skill.

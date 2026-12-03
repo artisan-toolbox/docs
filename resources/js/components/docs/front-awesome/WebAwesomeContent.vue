@@ -27,6 +27,11 @@ const example3 = `import "@artisan-toolbox/front-awesome/web-awesome.css";`;
             Front Awesome wraps Web Awesome custom elements. It includes Web Awesome Core and
             VueUse. The application supplies Vue, Inertia, and Tailwind CSS.
         </p>
+        <p>
+            Front Awesome beta.15 includes Web Awesome Core 3.15.0 or later. Code Highlighter,
+            Counter, Lightbox, Lightbox Item, and Number Ticker require Web Awesome 3.15.0 or later
+            in the selected edition.
+        </p>
         <h2
             id="configure-vite"
             class="scroll-mt-28 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">

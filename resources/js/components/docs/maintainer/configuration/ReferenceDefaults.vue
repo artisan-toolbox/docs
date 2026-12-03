@@ -128,8 +128,8 @@ return [
             </p>
             <p>
                 In Maintainer 1.14.7 and later, <strong>Commit and release</strong> also requires
-                these workflows to pass on the exact work commit before version selection. The
-                Maintainer source preview requires at least one workflow for this command.
+                these workflows to pass on the exact work commit before version selection.
+                Maintainer 1.14.8 and later requires at least one workflow for this command.
             </p>
         </ProseSection>
     </div>

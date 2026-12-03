@@ -255,7 +255,10 @@ try {
             await frame.waitFor({ state: 'visible' });
             assert.equal(await frame.count(), 1, `${item.name} has one shared frame`);
             const viewport = frame.locator('[data-demo-viewport]');
-            const source = await frame.locator('pre code').textContent();
+            const source = await frame
+                .locator('details [data-code-language] pre code')
+                .first()
+                .textContent();
             assert(
                 source.includes('@artisan-toolbox/front-awesome'),
                 `${item.name} source uses public exports`,
@@ -281,6 +284,40 @@ try {
             );
             const full = await viewport.boundingBox();
             assert(full.width >= compact.width, `${item.name} restores the available width`);
+            if (item.implementation.export === 'CodeHighlighter') {
+                const code = frame.getByRole('region', { name: 'Launch button source' });
+                await code.waitFor({ state: 'visible' });
+                assert.equal(
+                    await code.locator('code').textContent(),
+                    '<wa-button variant="brand">Launch</wa-button>',
+                );
+            }
+            if (item.implementation.export === 'Counter') {
+                await frame.getByRole('button', { name: 'Start countdown' }).click();
+                await frame.locator('wa-counter').waitFor({ state: 'visible' });
+                await frame.getByText('Time is up.', { exact: true }).waitFor();
+            }
+            if (item.implementation.export === 'NumberTicker') {
+                await frame.getByRole('button', { name: 'Count to €1,250' }).click();
+                await frame.getByText('€1,250.00', { exact: true }).waitFor();
+            }
+            if (item.implementation.export === 'Lightbox') {
+                const first = frame.getByRole('link', { name: 'Artisan Toolbox icon' });
+                const second = frame.getByRole('link', { name: 'Artisan Toolbox social card' });
+                const lightbox = frame.locator('wa-lightbox');
+                const dialog = page.getByRole('dialog', { name: 'Artisan Toolbox artwork' });
+                await first.click();
+                await dialog.waitFor({ state: 'visible' });
+                await page.keyboard.press('ArrowRight');
+                await dialog
+                    .getByRole('tab', { name: 'Go to slide 2 of 2', selected: true })
+                    .waitFor();
+                await nativeTransition(lightbox, 'wa-after-hide', () =>
+                    page.keyboard.press('Escape'),
+                );
+                await dialog.waitFor({ state: 'hidden' });
+                assert.equal(await second.evaluate((link) => link.matches(':focus')), true);
+            }
             if (item.implementation.export === 'Select') {
                 const select = frame.locator('wa-select');
                 const search = select.locator('wa-input input');
@@ -600,7 +637,7 @@ try {
         const supplemental = page.locator('[data-demo-frame]:not([data-catalog-demo])');
         for (const frame of await supplemental.all()) {
             assert(
-                (await frame.locator('pre code').count()) > 0,
+                (await frame.locator('details [data-code-language] pre code').count()) > 0,
                 'Every supplemental scenario displays its source.',
             );
             await frame.getByRole('button', { name: 'Compact', exact: true }).click();
