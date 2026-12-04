@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2] - 2026-12-04
+
+### Documentation
+
+- **Keep the Dapter share example and its sources together** (`2d6e741`)
+  Open View source in the catalog frame to inspect the Vue listing, Laravel controller, data source, and fictional records used by the live example.
+
 ## [1.7.1] - 2026-12-04
 
 ### Documentation
