@@ -1550,9 +1550,9 @@ The GitHub Actions setup uses Maintainer 1.14.8, pinned to its release commit.
 
 The [Core installation guide](https://atb.dev.br/docs/core/installation) starts
 with PHP 8.5 or later and a Laravel 13 application. Install Core with Composer,
-then run the overview's conditional payload example. It includes the role for
-an authenticated user and omits it for a guest. For version retention, install
-the optional Flysystem S3 adapter and configure a test bucket before running
+then run the overview's conditional payload example. It returns Ada's name
+and omits the email field. For version retention, install the optional Flysystem
+S3 adapter and configure a test bucket before running
 the new guide's first command. The status command should show `Unversioned` on
 a bucket that has never had versioning enabled. The guide uses Core's public
 Artisan command, S3 facade, and queued pruning job. The Filoquent storage guide
