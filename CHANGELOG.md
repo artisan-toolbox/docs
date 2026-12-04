@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1] - 2026-12-04
+
+### Documentation
+
+- **Manage S3 object versions with Core 1.6.0** (`1de6508`)
+  Enable or suspend versioning on AWS S3 and DigitalOcean Spaces, inspect history, and recover a previous file. Preview retention before applying it. Schedule one root job per disk and split larger trees by folder depth, including Filoquent uploads. The documentation app installs Core 1.6.0 from its published Composer archive.
+
 ## [1.7.0] - 2026-12-03
 
 ### Documentation
