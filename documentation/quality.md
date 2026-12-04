@@ -1563,3 +1563,13 @@ constraints for the other packages. It installed Core 1.6.0, Whoops 2.19.4,
 and PHPUnit Code Coverage 14.6.0. The eight other Artisan Toolbox releases,
 Laravel 13.45.0, Inertia, and Boost 2.11.1 were current within the constraints.
 The frontend lock still points to the same four Composer-delivered packages.
+
+### Dapter share example source preview
+
+The Vue navigation guide renders the share demo with its own source panel.
+Open **View source** before starting the catalog to see the Vue frame and
+listing, Laravel controller and data source, and the shared fictional records.
+The browser check opens each of those sources in the frame, then compares the
+four generated links and their results in fresh sessions. The compatible
+Composer refresh found the nine package versions and other selected
+dependencies current. The frontend keeps the same Composer-delivered sources.

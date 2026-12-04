@@ -20,6 +20,18 @@ async function open(url) {
 
 try {
     const { page, demo } = await open(guide);
+    const source = demo.locator('details').filter({ hasText: 'View source' });
+    await source.locator('summary').click();
+    for (const file of [
+        'ServerShareDemo.vue',
+        'ShareCatalog.vue',
+        'ServerShareController.php',
+        'ServerShareCatalog.php',
+        'FieldRecords.php',
+    ]) {
+        await source.getByText(file, { exact: true }).waitFor();
+    }
+    await source.locator('summary').click();
     await start(demo);
     await demo.locator('[data-share-rows]').getByText('Notebook 10', { exact: true }).waitFor();
     const sent = page.waitForResponse((response) =>
