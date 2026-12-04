@@ -8,6 +8,7 @@ use App\Documentation\Pages\CoreConditionalArraysPage;
 use App\Documentation\Pages\CoreInstallationPage;
 use App\Documentation\Pages\CoreMultiDomainInertiaPage;
 use App\Documentation\Pages\CorePage;
+use App\Documentation\Pages\CoreS3VersioningPage;
 use App\Documentation\Pages\CoreTranslatedAttributesPage;
 use App\Documentation\Pages\DapterAccessPage;
 use App\Documentation\Pages\DapterActionDeclarationsPage;
@@ -199,6 +200,7 @@ enum PageSlug: string
     case CoreMultiDomainInertia = 'core/multi-domain-inertia';
     case CoreTranslatedAttributes = 'core/translated-attributes';
     case CoreBrasilianValues = 'core/brazilian-values';
+    case CoreS3Versioning = 'core/s3-versioning';
 
     case Dapter = 'dapter';
     case DapterInstallation = 'dapter/installation';
@@ -489,6 +491,7 @@ enum PageSlug: string
             self::CoreMultiDomainInertia => new CoreMultiDomainInertiaPage,
             self::CoreTranslatedAttributes => new CoreTranslatedAttributesPage,
             self::CoreBrasilianValues => new CoreBrasilianValuesPage,
+            self::CoreS3Versioning => new CoreS3VersioningPage,
             self::DumpToConsole => new DumpToConsolePage,
             self::Filoquent => new FiloquentPage,
             self::FiloquentInstallation => new FiloquentInstallationPage,

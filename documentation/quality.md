@@ -1545,3 +1545,21 @@ Artisan Toolbox frontend packages still come from the Composer distributions.
 The Composer and npm advisory checks passed. Composer still reports the
 abandoned Rector development dependency `symplify/rule-doc-generator-contracts`.
 The GitHub Actions setup uses Maintainer 1.14.8, pinned to its release commit.
+
+## Core 1.6.0 documentation verification
+
+The [Core installation guide](https://atb.dev.br/docs/core/installation) starts
+with PHP 8.5 or later and a Laravel 13 application. Install Core with Composer,
+then run the overview's conditional payload example. It includes the role for
+an authenticated user and omits it for a guest. For version retention, install
+the optional Flysystem S3 adapter and configure a test bucket before running
+the new guide's first command. The status command should show `Unversioned` on
+a bucket that has never had versioning enabled. The guide uses Core's public
+Artisan command, S3 facade, and queued pruning job. The Filoquent storage guide
+links to the same job example for its upload tree.
+
+The Composer refresh used the public archives and kept the application
+constraints for the other packages. It installed Core 1.6.0, Whoops 2.19.4,
+and PHPUnit Code Coverage 14.6.0. The eight other Artisan Toolbox releases,
+Laravel 13.45.0, Inertia, and Boost 2.11.1 were current within the constraints.
+The frontend lock still points to the same four Composer-delivered packages.

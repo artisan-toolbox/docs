@@ -47,6 +47,15 @@ defineProps({ navigation: { type: Array, required: true } });
                     with typed values and Laravel rules.
                 </p>
             </li>
+            <li>
+                <p>
+                    <DocsLink :href="findNavigationItem(navigation, 'core/s3-versioning').href"
+                        >Manage S3 object versions</DocsLink
+                    >
+                    with Core 1.6.0 or later. Inspect bucket history and apply retention to versions
+                    of overwritten or deleted files.
+                </p>
+            </li>
         </ul>
     </ProseSection>
 </template>

@@ -350,6 +350,17 @@ const states = [
                     root and database deliberately.
                 </p>
                 <p>
+                    For Filoquent uploads on a versioned S3 disk, follow the
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'core/s3-versioning').href +
+                            '#queue-large-trees'
+                        "
+                        >Core guide to queued retention</DocsLink
+                    >. Filoquent's garbage collector handles upload ownership. Core manages
+                    historical versions retained by the bucket after a write or deletion.
+                </p>
+                <p>
                     See the
                     <DocsLink :href="findNavigationItem(navigation, 'filoquent/configuration').href"
                         >configuration reference</DocsLink
