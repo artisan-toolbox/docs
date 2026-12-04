@@ -14,6 +14,7 @@ import RenameOwners from '@/pages/docs/filoquent/RenameOwners.vue';
 import { installationCommands } from '../installationFixture';
 
 const slugs = [
+    'core/s3-versioning',
     'filoquent',
     'filoquent/installation',
     'filoquent/files',
@@ -455,6 +456,9 @@ describe('Filoquent beta documentation', () => {
                 .findAll('a')
                 .map((link) => link.attributes('href')),
         ).toContain('/docs/filoquent/rename-owners');
+        expect(storage.get('a[href="/docs/core/s3-versioning#queue-large-trees"]').text()).toBe(
+            'Core guide to queued retention',
+        );
     });
 
     it('preserves PostgreSQL schema ownership and explains ambiguous imported metadata', () => {

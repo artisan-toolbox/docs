@@ -20,6 +20,7 @@ const guideIcons = {
     [`${dataViewSlug}/live-updates`]: 'arrows-rotate',
     [`${dataViewSlug}/reference`]: 'file-code',
     'core/brazilian-values': 'id-card',
+    'core/s3-versioning': 'clock-rotate-left',
     'filoquent/files': 'file-arrow-up',
     'filoquent/middleware': 'filter',
     'filoquent/assets': 'layer-group',

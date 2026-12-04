@@ -12,8 +12,7 @@ defineProps({
     navigation: { type: Array, required: true },
 });
 
-const inspect = `composer require league/flysystem-aws-s3-v3:^3.25.1
-php artisan core:s3-versioning status --disk=s3`;
+const inspect = 'php artisan core:s3-versioning status --disk=s3';
 
 const enable = `php artisan core:s3-versioning enable --disk=s3
 php artisan core:s3-versioning status --disk=s3`;
@@ -96,13 +95,18 @@ const actions = [
 
             <ProseSection id="connect-a-bucket" title="Connect a bucket">
                 <p>
-                    Configure a Laravel filesystem disk with the <code>s3</code> driver, a bucket
-                    name, and credentials. For Spaces, set the endpoint to the regional API
-                    endpoint, such as <code>https://nyc3.digitaloceanspaces.com</code>. Use a test
-                    bucket when following these steps for the first time.
+                    Follow
+                    <DocsLink
+                        href="https://laravel.com/php/docs/13.x/filesystem#s3-driver-configuration"
+                        >Laravel's S3 driver setup</DocsLink
+                    >. Use <code>league/flysystem-aws-s3-v3</code> version <code>^3.25.1</code>.
+                    Configure the disk with the <code>s3</code> driver, a bucket name, and
+                    credentials. For Spaces, set the endpoint to the regional API endpoint, such as
+                    <code>https://nyc3.digitaloceanspaces.com</code>. Use a test bucket when
+                    following these steps for the first time.
                 </p>
                 <CodeExample
-                    label="Install the S3 adapter and check status"
+                    label="Check bucket versioning status"
                     language="bash"
                     :code="inspect" />
                 <p>

@@ -20,6 +20,7 @@ const allowedExtraLinks = {
     core: [
         { slug: 'core/installation', text: 'Install Core' },
         { slug: 'core/brazilian-values', text: 'Validate Brazilian documents and phone numbers' },
+        { slug: 'core/s3-versioning', text: 'Manage S3 object versions' },
     ],
     'dump-to-console': [
         {
@@ -198,6 +199,7 @@ describe('Core, Dump to Console, and Mosaicast documentation', () => {
             if (fixture.slug === 'core') {
                 extraParagraphs.push(
                     'Validate Brazilian documents and phone numbers with typed values and Laravel rules.',
+                    'Manage S3 object versions with Core 1.6.0 or later. Inspect bucket history and apply retention to versions of overwritten or deleted files.',
                     'Run the checks from the Core checkout with PHP 8.5 or 8.6, Composer, and Git. The distribution check also needs the PHP Zip extension and access to the Composer dependency registry.',
                     "The commands below describe the Maintainer 1.14.4 integration on Core's 1.x branch.",
                     "composer test runs composer quality:check and type coverage. The quality check uses Maintainer's strict mode for PHPStan, Pint, and Pest. It fails if a required tool cannot run. Pest runs serially by default for this small suite. Set MAINTAINER_PEST_PARALLEL=true to try two workers on Unix.",
