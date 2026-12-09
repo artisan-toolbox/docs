@@ -1,7 +1,9 @@
 <?php
 
 use App\Documentation\Documentation;
+use App\Documentation\InstallationCommands;
 use App\Documentation\PageSlug;
+use Illuminate\Support\Facades\Artisan;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('serves the scrollbar guide and relocates the shared theme fragment', function () {
@@ -45,7 +47,7 @@ test('orders package guides by learning prerequisites rather than their titles',
 })->with([
     'maintainer' => ['maintainer', ['installation', 'configuration', 'ci', 'versioning', 'deployment', 'commands', 'development']],
     'core' => ['core', ['installation', 'conditional-arrays', 'multi-domain-inertia', 'translated-attributes', 'brazilian-values', 's3-versioning']],
-    'filoquent' => ['filoquent', ['installation', 'files', 'middleware', 'assets', 'configuration', 'health', 'garbage-collection', 'storage', 'rename-owners', 'development']],
+    'filoquent' => ['filoquent', ['installation', 'how-it-works', 'files', 'storage', 'configuration', 'development']],
     'dump-to-console' => ['dump-to-console', ['installation', 'usage']],
     'mosaicast' => ['mosaicast', ['installation', 'vue-plugin', 'inertia-delivery', 'session-channels', 'roadmap']],
     'front-awesome' => ['front-awesome', ['installation', 'web-awesome', 'setup', 'localization', 'masker', 'preferences', 'styling', 'toasts', 'printing', 'data-view', 'user-permission-editor', 'development']],
@@ -61,15 +63,26 @@ test('serves the Brazilian values guide under Core', function () {
 
 test('serves the S3 versioning guide under Core', function () {
     $guide = PageSlug::CoreS3Versioning;
+    $version = InstallationCommands::composerVersion('artisan-toolbox/core');
 
     expect($guide->parent())->toBe(PageSlug::Core);
 
     $this->withoutVite()->get($guide->url())->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('docs/core/S3Versioning')
         ->where('page.slug', 'core/s3-versioning')
-        ->where('page.title', 'Manage S3 object versions')
-        ->where('page.package.documentedVersion', '1.6.0')
+        ->where('page.title', 'Enable or suspend S3 bucket versioning')
+        ->where('page.package.documentedVersion', $version)
+        ->where('page.package.installationCommands.composer.code', 'composer require artisan-toolbox/core:'.$version)
+        ->where('page.fragmentDestinations.queue-large-trees', $guide->url().'#upgrade-from-core-1-6')
     );
+});
+
+test('installs the Core bucket versioning command documented by the guide', function () {
+    expect(Artisan::call('help', ['command_name' => 'core:s3-versioning']))->toBe(0)
+        ->and(Artisan::output())->toContain('enable or suspend', '--disk')
+        ->and(Artisan::output())->not->toContain('--queued', '--apply')
+        ->and(Artisan::call('core:s3-versioning', ['action' => 'prune']))->toBe(1)
+        ->and(Artisan::output())->toContain('Choose enable or suspend.');
 });
 
 test('serves the Masker guide with its own title in Front Awesome', function () {

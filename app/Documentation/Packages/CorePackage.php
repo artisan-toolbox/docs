@@ -2,6 +2,7 @@
 
 namespace App\Documentation\Packages;
 
+use App\Documentation\InstallationCommands;
 use App\Documentation\Package;
 use App\Documentation\PageSlug;
 
@@ -15,7 +16,7 @@ final readonly class CorePackage extends Package
             summary: 'Use focused Laravel helpers that do not need separate packages, including conditional arrays and translated attributes.',
             version: '1.x',
             overview: PageSlug::Core,
-            documentedVersion: '1.6.0',
+            documentedVersion: InstallationCommands::composerVersion('artisan-toolbox/core'),
             stability: 'Stable',
             requirements: [
                 'PHP 8.5 minimum within PHP 8.x (tested on PHP 8.5 and 8.6)',

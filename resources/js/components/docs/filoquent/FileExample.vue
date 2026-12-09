@@ -12,15 +12,13 @@ const model = `<?php
 
 namespace App\\Models;
 
-use ArtisanToolbox\\Filoquent\\Casts\\AsFile;
 use ArtisanToolbox\\Filoquent\\Assets;
+use ArtisanToolbox\\Filoquent\\Casts\\AsFile;
 use ArtisanToolbox\\Filoquent\\Concerns\\HasFiloquent;
 use Illuminate\\Database\\Eloquent\\Model;
-use Illuminate\\Http\\UploadedFile;
 
 /**
  * @property-read Assets|null $attachment
- * @property-write UploadedFile|string|null $attachment
  */
 class Document extends Model
 {
@@ -48,35 +46,35 @@ dump(Storage::disk($asset->filesystem)->get($asset->path));`;
 
 <template>
     <ProseSection id="first-file" title="Save your first file">
-        <p>
-            Start in the installed Laravel application with a configured writable default filesystem
-            and a database connection. Filoquent has no frontend dependency. Generate a model and
-            migration from the application root:
-        </p>
+        <p>From the application root, generate a model and migration.</p>
         <CodeExample label="Create the example model" :code="scaffold" />
         <p>
-            In the generated migration, import <code>Illuminate\Database\Schema\Blueprint</code> and
-            <code>Illuminate\Support\Facades\Schema</code>. Use this table definition in
-            <code>up()</code>. Keep the generated <code>down()</code> method.
+            Use this table definition in the generated migration's <code>up()</code> method. Keep
+            the generated imports and <code>down()</code> method.
         </p>
-        <CodeExample label="Define the file column" language="php" :code="migration" />
-        <p>Replace the generated <code>app/Models/Document.php</code> with this model:</p>
         <CodeExample
-            label="Enable the file cast and persistence trait"
+            label="Create the file column and its upload UUID index"
             language="php"
-            :code="model" />
+            :code="migration" />
         <p>
-            Run <code>php artisan migrate</code> from the application root. This creates the example
-            table, Filoquent's upload ledger, namespace metadata, and ownership gates on the default
-            connection. Each additional model connection needs the package migrations too. Redis is
-            optional and is not required for this example.
+            On MySQL, PostgreSQL, and SQLite, <code>filoquent()</code> creates both the JSON column
+            and the upload UUID index. The database updates this index whenever the column changes.
         </p>
-        <p>Run this PHP example in <code>php artisan tinker</code>:</p>
+        <p>Replace <code>app/Models/Document.php</code> with this model.</p>
+        <CodeExample label="Declare the file cast" language="php" :code="model" />
+        <p>
+            Run <code>php artisan migrate</code>. Open <code>php artisan tinker</code> and run this
+            example.
+        </p>
         <CodeExample label="Save and read a file" language="php" :code="example" />
         <p>
-            The dumps are <code>true</code> and <code>Hello Filoquent</code>. The source file
-            remains in place. The stored file has a new UUID filename inside
-            <code>assets/&lt;sha1 of App\Models\Document::attachment&gt;/&lt;UUIDv7&gt;/</code>.
+            The dumps show <code>true</code> and <code>Hello Filoquent</code>. The model holds the
+            asset's metadata. The configured disk holds its bytes.
+        </p>
+        <p>
+            If your IDE flags assignment to an <code>@property-read</code> attribute, use
+            <code>$document-&gt;setAttribute('attachment', $source)</code> before
+            <code>save()</code>.
         </p>
     </ProseSection>
 </template>

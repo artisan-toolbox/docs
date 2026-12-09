@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+- Document the MySQL UUID index upgrade and the shared MySQL and PostgreSQL test matrix for Filoquent.
+- Add an illustrated Filoquent lifecycle guide and group the file and maintenance guides by task. Explain automatic UUID indexing at the point of use, and show how to search and page through dashboard findings.
+- Add a visual guide to Filoquent uploads, indexed owner lookups, and the two directions of maintenance. Group file workflows and storage operations in the package menu while keeping existing guide URLs.
+- Document automatic UUID indexing on new Filoquent columns, the helper for existing columns, and the rollback helper.
+- Rewrite the Filoquent guides around one working upload. Add a JPEG middleware example, persisted variant regeneration, and walkthroughs for quarantine, the dashboard, and owner renames. Derive installation commands and version labels from the installed package.
+- Document Filoquent 1.0.0-beta.9 from its published Composer archive. The installation guide uses the version installed by the documentation site and covers the upgrade from earlier betas.
+- Show how to enable and suspend S3 bucket versioning with Core 1.6.1. Explain how to retire Core 1.6.0 pruning schedules, queued jobs, and obsolete configuration before upgrading.
+
+### Maintenance
+
+- Refresh the locked passkey dependencies to resolve the reported Composer security advisories.
+
 ## [1.7.2] - 2026-12-04
 
 ### Documentation

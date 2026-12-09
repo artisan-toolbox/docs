@@ -2,10 +2,11 @@
 import PackageGuideHeader from '@/components/docs/PackageGuideHeader.vue';
 import ProseSection from '@/components/docs/ProseSection.vue';
 import DocsLink from '@/components/docs/DocsLink.vue';
-import { findNavigationItem } from '@/lib/docsNavigation';
 import Requirements from '@/components/docs/Requirements.vue';
-import InstallCommand from '@/components/docs/InstallCommand.vue';
+import FiloquentInstall from '@/components/docs/filoquent/FiloquentInstall.vue';
 import FileExample from '@/components/docs/filoquent/FileExample.vue';
+import { findNavigationItem } from '@/lib/docsNavigation';
+
 defineProps({
     page: { type: Object, required: true },
     navigation: { type: Array, required: true },
@@ -18,76 +19,42 @@ defineProps({
         <div data-document-content class="flex min-w-0 flex-col gap-10">
             <ProseSection>
                 <p>
-                    Filoquent connects Laravel's filesystem to Eloquent model attributes. Assign an
-                    uploaded file, a local path, or a stream to a cast attribute. Saving the model
-                    stores the file and its metadata together with an indexed upload ownership
-                    record.
+                    Filoquent gives an Eloquent attribute a file. Assign an upload, local file, or
+                    stream, then save the model. Filoquent stores the bytes and writes their
+                    references to the model's JSON column. On MySQL, PostgreSQL, and SQLite, the
+                    migration helper also creates the index that lets the collector find the owner
+                    of a stored file.
                 </p>
                 <p>
-                    Filoquent is in beta. The documented release,
-                    <code>{{ page.package.documentedVersion }}</code>, is available on
-                    <DocsLink href="https://packagist.org/packages/artisan-toolbox/filoquent"
-                        >Packagist</DocsLink
-                    >. APIs may change before the stable release.
-                </p>
-                <p>
-                    This release includes a consolidated schema for new installations, variant
-                    regeneration, and the <code>filoquent:status</code> operational overview. It
-                    also includes native PHP configuration attributes and an upload middleware
-                    generator. The first file example uses an explicit cast. See the
-                    <DocsLink
-                        :href="
-                            findNavigationItem(navigation, 'filoquent/configuration').href +
-                            '#native-attributes'
-                        "
-                        >native attribute reference</DocsLink
-                    >
-                    for the optional declaration syntax and compatibility.
+                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/how-it-works').href">
+                        How Filoquent works, from an upload to its owner record
+                    </DocsLink>
                 </p>
             </ProseSection>
             <Requirements :items="page.requirements" />
             <ProseSection id="installation" title="Install Filoquent">
+                <p>Start in a Laravel 13 application. Run Composer from the application root.</p>
+                <FiloquentInstall :metadata="page.package" />
                 <p>
-                    Start with a Laravel 13 application. Run this command from the application root
-                    to install the published prerelease:
-                </p>
-                <InstallCommand :package="page.package" label="Install Filoquent from Packagist" />
-                <p>
-                    Follow
                     <DocsLink :href="findNavigationItem(navigation, 'filoquent/installation').href"
-                        >Install Filoquent</DocsLink
+                        >Installation and upgrades</DocsLink
                     >
-                    for prerequisites, automatic discovery, and optional Boost setup. No filename
-                    configuration is required for the first example.
                 </p>
             </ProseSection>
             <FileExample />
             <ProseSection id="guides" title="Next steps">
-                <p>
-                    Continue with
-                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/files').href"
-                        >file attributes and variants</DocsLink
-                    >. Development builds also have a guide to
-                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/assets').href"
-                        >typed assets and missing-variant regeneration</DocsLink
-                    >. Read the
-                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/configuration').href"
-                        >configuration reference</DocsLink
-                    >
-                    for naming and storage options. Use
-                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/health').href"
-                        >file health checks</DocsLink
-                    >
-                    to audit referenced files without modifying them. See
-                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/storage').href"
-                        >storage lifecycle and recovery</DocsLink
-                    >
-                    for transaction guarantees and bounded cleanup. See
-                    <DocsLink :href="findNavigationItem(navigation, 'filoquent/development').href"
-                        >Develop Filoquent</DocsLink
-                    >
-                    for contributor checks, skills, and version metadata.
-                </p>
+                <ul>
+                    <li>
+                        <DocsLink :href="findNavigationItem(navigation, 'filoquent/files').href"
+                            >Assign, read, replace, and clear files</DocsLink
+                        >
+                    </li>
+                    <li>
+                        <DocsLink :href="findNavigationItem(navigation, 'filoquent/storage').href"
+                            >Recover from a failed save or investigate a storage mismatch</DocsLink
+                        >
+                    </li>
+                </ul>
             </ProseSection>
         </div>
     </article>

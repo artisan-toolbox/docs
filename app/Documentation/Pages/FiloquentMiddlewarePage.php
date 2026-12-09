@@ -16,7 +16,7 @@ final readonly class FiloquentMiddlewarePage extends Page
             slug: self::SLUG,
             component: 'docs/filoquent/Middleware',
             title: 'Create upload middleware',
-            description: 'Generate Filoquent upload middleware, register it on a file field, and prepare named assets safely.',
+            description: 'Name an upload, keep its original bytes, and generate a smaller JPEG variant with Filoquent middleware.',
             sourcePath: 'resources/js/pages/docs/filoquent/Middleware.vue',
             package: new FiloquentPackage,
         );

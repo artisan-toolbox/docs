@@ -83,6 +83,7 @@ use App\Documentation\Pages\FiloquentDevelopmentPage;
 use App\Documentation\Pages\FiloquentFilesPage;
 use App\Documentation\Pages\FiloquentGarbageCollectionPage;
 use App\Documentation\Pages\FiloquentHealthPage;
+use App\Documentation\Pages\FiloquentHowItWorksPage;
 use App\Documentation\Pages\FiloquentInstallationPage;
 use App\Documentation\Pages\FiloquentMiddlewarePage;
 use App\Documentation\Pages\FiloquentPage;
@@ -273,14 +274,15 @@ enum PageSlug: string
 
     case Filoquent = 'filoquent';
     case FiloquentInstallation = 'filoquent/installation';
+    case FiloquentHowItWorks = 'filoquent/how-it-works';
     case FiloquentFiles = 'filoquent/files';
     case FiloquentMiddleware = 'filoquent/middleware';
     case FiloquentAssets = 'filoquent/assets';
-    case FiloquentConfiguration = 'filoquent/configuration';
+    case FiloquentStorage = 'filoquent/storage';
     case FiloquentHealth = 'filoquent/health';
     case FiloquentGarbageCollection = 'filoquent/garbage-collection';
-    case FiloquentStorage = 'filoquent/storage';
     case FiloquentRenameOwners = 'filoquent/rename-owners';
+    case FiloquentConfiguration = 'filoquent/configuration';
     case FiloquentDevelopment = 'filoquent/development';
 
     case FrontAwesome = 'front-awesome';
@@ -495,6 +497,7 @@ enum PageSlug: string
             self::DumpToConsole => new DumpToConsolePage,
             self::Filoquent => new FiloquentPage,
             self::FiloquentInstallation => new FiloquentInstallationPage,
+            self::FiloquentHowItWorks => new FiloquentHowItWorksPage,
             self::FiloquentFiles => new FiloquentFilesPage,
             self::FiloquentMiddleware => new FiloquentMiddlewarePage,
             self::FiloquentAssets => new FiloquentAssetsPage,
@@ -593,6 +596,8 @@ enum PageSlug: string
             self::DapterLiveAuthorization, self::DapterRevisionRaces, self::DapterPolling => self::DapterLiveUpdates,
             self::DapterActionDeclarations, self::DapterActionOutcomes => self::DapterActions,
             self::DapterResearch, self::DapterRoadmap, self::DapterDesign => self::DapterDevelopment,
+            self::FiloquentMiddleware, self::FiloquentAssets => self::FiloquentFiles,
+            self::FiloquentHealth, self::FiloquentGarbageCollection, self::FiloquentRenameOwners => self::FiloquentStorage,
             self::FrontAwesomeVuePlugin, self::FrontAwesomeConfiguration => self::FrontAwesomeSetup,
             self::FrontAwesomeSharedTheme, self::FrontAwesomeBranding, self::FrontAwesomeScrollbar,
             self::FrontAwesomePrimevue, self::FrontAwesomeThemeMaintenance => self::FrontAwesomeStyling,

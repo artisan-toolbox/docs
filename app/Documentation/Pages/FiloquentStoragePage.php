@@ -21,4 +21,10 @@ final readonly class FiloquentStoragePage extends Page
             package: new FiloquentPackage,
         );
     }
+
+    /** @return array<string, string> */
+    public function fragmentDestinations(): array
+    {
+        return ['s3-versioning' => 'scale'];
+    }
 }

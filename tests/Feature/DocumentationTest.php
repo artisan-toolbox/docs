@@ -421,7 +421,7 @@ test('keeps every editorial parent registered and every ancestor walk acyclic', 
     }
 });
 
-test('preserves URL ancestry and the declared Dapter editorial groups outside Front Awesome', function () {
+test('preserves URL ancestry and declared editorial groups outside Front Awesome', function () {
     $editorial = [
         'dapter/source-registration' => PageSlug::from('dapter/sources'),
         'dapter/source-boundaries' => PageSlug::from('dapter/sources'),
@@ -460,6 +460,11 @@ test('preserves URL ancestry and the declared Dapter editorial groups outside Fr
         'dapter/research' => PageSlug::from('dapter/development'),
         'dapter/roadmap' => PageSlug::from('dapter/development'),
         'dapter/design' => PageSlug::from('dapter/development'),
+        'filoquent/middleware' => PageSlug::FiloquentFiles,
+        'filoquent/assets' => PageSlug::FiloquentFiles,
+        'filoquent/health' => PageSlug::FiloquentStorage,
+        'filoquent/garbage-collection' => PageSlug::FiloquentStorage,
+        'filoquent/rename-owners' => PageSlug::FiloquentStorage,
     ];
     foreach (PageSlug::cases() as $slug) {
         if (str_starts_with($slug->value, 'front-awesome')) {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Documentation\Documentation;
+use App\Documentation\InstallationCommands;
 use App\Documentation\PageSlug;
 use Composer\InstalledVersions;
 use Illuminate\Support\Facades\Artisan;
@@ -8,25 +9,33 @@ use Inertia\Testing\AssertableInertia as Assert;
 
 test('registers Filoquent beta status with installation before reference and development', function () {
     $this->withoutVite();
-    $version = InstalledVersions::getPrettyVersion('artisan-toolbox/filoquent');
+    $package = 'artisan-toolbox/filoquent';
+    $version = InstallationCommands::composerVersion($package);
+    $path = InstalledVersions::getInstallPath($package);
+    $source = $path !== null && is_link($path) ? 'local-path' : 'composer';
 
     $this->get('/docs/filoquent')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('docs/filoquent/Index')
         ->where('page.package.id', 'filoquent')
         ->where('page.package.stability', 'Beta')
-        ->where('page.package.documentedVersion', '1.0.0-beta.8')
+        ->where('page.package.documentedVersion', $version)
         ->where('page.package.installedVersion', $version)
-        ->where('page.package.installationSource', 'composer')
+        ->where('page.package.installationSource', $source)
         ->where('page.package.installationCommands.composer.code', 'composer require artisan-toolbox/filoquent:'.$version)
+        ->missing('page.package.installationCommands.setup')
         ->where('page.package.artwork.icon', '/images/packages/filoquent/filoquent-icon.svg')
     );
 
     $node = collect(resolve(Documentation::class)->navigation(PageSlug::Index))->firstWhere('slug', 'filoquent');
     expect(array_column($node->children, 'slug'))->toBe([
-        'filoquent/installation', 'filoquent/files', 'filoquent/middleware', 'filoquent/assets', 'filoquent/configuration', 'filoquent/health', 'filoquent/garbage-collection', 'filoquent/storage', 'filoquent/rename-owners', 'filoquent/development',
+        'filoquent/installation', 'filoquent/how-it-works', 'filoquent/files', 'filoquent/storage', 'filoquent/configuration', 'filoquent/development',
     ]);
 
-    foreach (['installation', 'files', 'middleware', 'assets', 'configuration', 'health', 'garbage-collection', 'storage', 'rename-owners', 'development'] as $slug) {
+    $groups = collect($node->children)->keyBy('slug');
+    expect(array_column($groups['filoquent/files']->children, 'slug'))->toBe(['filoquent/middleware', 'filoquent/assets'])
+        ->and(array_column($groups['filoquent/storage']->children, 'slug'))->toBe(['filoquent/health', 'filoquent/garbage-collection', 'filoquent/rename-owners']);
+
+    foreach (['installation', 'how-it-works', 'files', 'middleware', 'assets', 'configuration', 'health', 'garbage-collection', 'storage', 'rename-owners', 'development'] as $slug) {
         $this->get('/docs/filoquent/'.$slug)->assertOk();
     }
 
@@ -42,13 +51,15 @@ test('registers the health audit as a discoverable guide before cleanup', functi
         ->where('page.package.stability', 'Beta')
     );
 
-    expect(PageSlug::FiloquentHealth->parent())->toBe(PageSlug::Filoquent);
+    expect(PageSlug::FiloquentHealth->parent())->toBe(PageSlug::FiloquentStorage);
 });
 
-test('installs the published Filoquent status command used by the documentation', function () {
-    expect(version_compare(InstalledVersions::getPrettyVersion('artisan-toolbox/filoquent'), '1.0.0-beta.3', '>='))->toBeTrue()
+test('installs Filoquent with the published passive maintenance commands', function () {
+    expect(version_compare(InstalledVersions::getPrettyVersion('artisan-toolbox/filoquent'), '1.0.0-beta.9', '>='))->toBeTrue()
         ->and(Artisan::call('help', ['command_name' => 'filoquent:status']))->toBe(0)
-        ->and(Artisan::output())->toContain('filoquent:status', '--connection');
+        ->and(Artisan::output())->toContain('filoquent:status', '--routes', '--connection')
+        ->and(Artisan::call('help', ['command_name' => 'filoquent:verify-quarantine']))->toBe(0)
+        ->and(Artisan::output())->toContain('filoquent:verify-quarantine');
 });
 
 test('renders Filoquent metadata through the shared server head', function () {
@@ -59,7 +70,7 @@ test('renders Filoquent metadata through the shared server head', function () {
 
     expect($xpath->evaluate('string(//head/title)'))->toContain('Install Filoquent')
         ->and($xpath->evaluate('string(//head/link[@rel="canonical"]/@href)'))->toEndWith('/docs/filoquent/installation')
-        ->and($xpath->evaluate('string(//head/meta[@name="description"]/@content)'))->toContain('Install Filoquent from Packagist');
+        ->and($xpath->evaluate('string(//head/meta[@name="description"]/@content)'))->toContain('save your first file');
 });
 
 test('registers owner rename guidance under the shared package ancestry', function () {
@@ -68,18 +79,29 @@ test('registers owner rename guidance under the shared package ancestry', functi
         ->where('page.title', 'Rename file owners safely')
         ->where('page.package.id', 'filoquent')
         ->where('page.package.stability', 'Beta')
+        ->where('page.fragmentDestinations.removal', fn (string $url): bool => str_ends_with($url, '/docs/filoquent/rename-owners#table-migration'))
     );
 
-    expect(PageSlug::FiloquentRenameOwners->parent())->toBe(PageSlug::Filoquent);
+    expect(PageSlug::FiloquentRenameOwners->parent())->toBe(PageSlug::FiloquentStorage);
+});
+
+test('keeps historical maintenance fragments reachable after rewriting their guides', function () {
+    $this->withoutVite()->get('/docs/filoquent/installation')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('page.fragmentDestinations.redis-journal', fn (string $url): bool => str_ends_with($url, '/docs/filoquent/installation#migration-baseline'))
+    );
+    $this->get('/docs/filoquent/storage')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('page.fragmentDestinations.s3-versioning', fn (string $url): bool => str_ends_with($url, '/docs/filoquent/storage#scale'))
+    );
 });
 
 test('registers upload middleware as a task guide under the shared package ancestry', function () {
+    $version = InstallationCommands::composerVersion('artisan-toolbox/filoquent');
     $this->withoutVite()->get('/docs/filoquent/middleware')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('docs/filoquent/Middleware')
         ->where('page.title', 'Create upload middleware')
         ->where('page.package.id', 'filoquent')
-        ->where('page.package.documentedVersion', '1.0.0-beta.8')
+        ->where('page.package.documentedVersion', $version)
     );
 
-    expect(PageSlug::FiloquentMiddleware->parent())->toBe(PageSlug::Filoquent);
+    expect(PageSlug::FiloquentMiddleware->parent())->toBe(PageSlug::FiloquentFiles);
 });

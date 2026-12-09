@@ -13,7 +13,7 @@ abstract readonly class Page
         public ?Package $package = null,
     ) {}
 
-    /** @return array<string, PageSlug> */
+    /** @return array<string, PageSlug|string> A destination page or a new anchor on this page. */
     public function fragmentDestinations(): array
     {
         return [];

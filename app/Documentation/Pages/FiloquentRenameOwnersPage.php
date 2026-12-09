@@ -16,9 +16,15 @@ final readonly class FiloquentRenameOwnersPage extends Page
             slug: self::SLUG,
             component: 'docs/filoquent/RenameOwners',
             title: 'Rename file owners safely',
-            description: 'Rename Filoquent models, file columns, and physical tables, then resolve durable missing-table groups without guessing ownership or moving files.',
+            description: 'Rename Filoquent model declarations and file columns while preserving stored paths.',
             sourcePath: 'resources/js/pages/docs/filoquent/RenameOwners.vue',
             package: new FiloquentPackage,
         );
+    }
+
+    /** @return array<string, string> */
+    public function fragmentDestinations(): array
+    {
+        return ['removal' => 'table-migration'];
     }
 }

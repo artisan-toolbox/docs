@@ -16,7 +16,7 @@ final readonly class FiloquentFilesPage extends Page
             slug: self::SLUG,
             component: 'docs/filoquent/Files',
             title: 'Work with file attributes',
-            description: 'Assign files, consume stored assets, and generate variants with Filoquent middleware.',
+            description: 'Assign, read, replace, and clear a file on an Eloquent model.',
             sourcePath: 'resources/js/pages/docs/filoquent/Files.vue',
             package: new FiloquentPackage,
         );

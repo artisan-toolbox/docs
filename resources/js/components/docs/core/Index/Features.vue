@@ -50,10 +50,9 @@ defineProps({ navigation: { type: Array, required: true } });
             <li>
                 <p>
                     <DocsLink :href="findNavigationItem(navigation, 'core/s3-versioning').href"
-                        >Manage S3 object versions</DocsLink
+                        >Enable or suspend S3 bucket versioning</DocsLink
                     >
-                    with Core 1.6.0 or later. Inspect bucket history and apply retention to versions
-                    of overwritten or deleted files.
+                    from Artisan with a Laravel S3 disk.
                 </p>
             </li>
         </ul>

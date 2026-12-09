@@ -111,7 +111,7 @@ Boost discovers third-party skills from direct application dependencies. A trans
 | `core-development`            | Build a conditional payload with synthetic input and verify which keys remain.                                                       |
 | `dapter-development`          | Install the published beta and load an authorized listing. Use protocol 2 for browser snapshots and sharing.                         |
 | `dump-to-console-development` | Start the local listener and dump selected values. Use synthetic input or safe fields from a real record.                            |
-| `filoquent-development`       | Store a file through an Eloquent attribute on a clean beta.5 database. Review existing migration histories separately.               |
+| `filoquent-development`       | Store a file through an Eloquent attribute, then verify the stored asset on its Laravel disk.                                        |
 | `front-awesome-development`   | Render a DataView and choose sorting instructions that match the installed Front Awesome version.                                    |
 | `maintainer-development`      | List CLI commands and run the checks configured by the project. Availability begins with source distributions containing this skill. |
 | `mosaicast-development`       | Receive an Inertia event first. Add Echo and a broadcaster for private channels when needed.                                         |

@@ -25,6 +25,10 @@ Core, Dapter, Dump to Console, Filoquent, Front Awesome, Mosaicast, Permit, QZ T
 
 The PHP compatibility matrices test PHP 8.5 and 8.6 on each existing operating system and dependency lane. The Dapter, Filoquent, and Permit service jobs also test both runtimes. The documentation application runs its full Ubuntu workflow on both. Front Awesome tests both runtimes in its locked quality and compatibility jobs and uses PHP 8.5 for the separate browser and coverage job.
 
+Filoquent runs MySQL 8.4 and PostgreSQL 18 in one native database matrix. Each lane keeps its engine-specific check name and runs the complete Pest suite, including the UUID lookup query plan.
+
+In migration tests, pass `Schema::getCurrentSchemaName()` to `Schema::getTableListing()` when asserting which tables exist in the current schema. On MySQL, an unscoped listing can include the test databases of other workers.
+
 Dapter's compatibility job uses `composer-mode: none` to provision the tools and validate the manifest before it checks the Git archive. The job resolves Composer dependencies only after that check succeeds. In jobs that install npm dependencies separately, run npm after Composer and keep any package-specific prerequisite checks before `npm ci`.
 
 - For new jobs that run only Maintainer checks, use the [reusable Maintainer CI workflow](https://atb.dev.br/docs/maintainer/ci#github-actions) when a compatible Git revision is available. Use the [setup action](https://atb.dev.br/docs/maintainer/ci#custom-ci-jobs) within an existing job when it owns services, required check names, private registry installation, or extra checks.

@@ -28,6 +28,7 @@ describe('documentation navigation icons', () => {
         ['front-awesome/web-awesome/components/helpers', 'toolbox'],
         ['qztray/zpl-previews', 'barcode'],
         ['qztray/security', 'shield-halved'],
+        ['filoquent/how-it-works', 'diagram-project'],
         ['filoquent/rename-owners', 'file-pen'],
         ['front-awesome/preferences/language', 'language'],
         ['mosaicast/inertia-delivery', 'paper-plane'],

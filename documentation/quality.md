@@ -1573,3 +1573,138 @@ The browser check opens each of those sources in the frame, then compares the
 four generated links and their results in fresh sessions. The compatible
 Composer refresh found the nine package versions and other selected
 dependencies current. The frontend keeps the same Composer-delivered sources.
+
+## Filoquent documentation verification
+
+Start with PHP 8.5 or later, Laravel 13, a database, and a writable Laravel
+disk. The shared installation recipe reads the installed package from Composer
+and selects the source-checkout command when the installed archive lacks the
+current owner API. The overview and Installation guide share the first-file
+example. It creates a text input, assigns it to a model, and reads back
+`Hello Filoquent`. The upload and middleware guides follow it. They reuse the
+shared package headers, navigation, installation commands, and code examples.
+
+The source-checkout recipe resolves Filoquent from the local path in a
+disposable Laravel consumer. The quickstart, named upload, JPEG conversion, and
+explicit and read-triggered regeneration ran against the working package in
+Testbench. The generated preview measured 320 × 240 pixels, and regenerating
+it preserved the original location. A separate consumer discovered and
+refreshed the bundled Boost skill.
+
+The compatible Composer dry run found no Artisan Toolbox updates. It offered
+Laravel 13.46.0, Pest 5.4.0, and transitive updates. The guides were checked
+against the existing application locks. The npm vendor-path dry run offered
+no new Artisan Toolbox versions, and the four installed frontend packages
+matched their Composer copies' versions and public exports.
+
+The first-file migration now creates the JSON column and the UUID index in
+one schema declaration. Testbench ran the documented SQLite example and
+verified the index before saving the first file. The Filoquent test suites
+covered new tables, existing tables, duplicate helper calls, and rollback on
+SQLite, PostgreSQL 18, and MySQL 9.7. The guides retain a separate example for
+adding the index to an already deployed column.
+
+The compatible Composer and npm vendor-path dry runs proposed no Artisan
+Toolbox package updates for this change. The documentation checks used the
+existing dependency locks.
+
+### Filoquent dashboard and lifecycle guide
+
+The beginner path still starts with Laravel 13, a writable disk and the
+Composer installation recipe. The first-file example creates the file column
+and automatic UUID index before reading back `Hello Filoquent`. The next
+guide, How Filoquent works, explains upload and maintenance with ordered
+diagrams and a responsive illustration. The documents reuse the shared
+headers, navigation, code examples and SiteIcon. The dashboard itself uses
+standalone Blade views so consuming applications can open it without the
+documentation frontend.
+
+Chromium verified the lifecycle guide at 390 and 1440 pixels and the dashboard
+at 390 and 1440 pixels with fictional findings. The dashboard check covered
+filename and path search, the disk filter, independent cursors, expanded paths
+and acknowledgement. The database checks use disposable fixtures. Native
+query plans over 30,000 findings confirmed indexed exact name and path lookups
+on PostgreSQL and MySQL. The PHP package suite passed on SQLite, PostgreSQL 18
+and MySQL 9.7. The focused documentation PHP and Vue suites, production build,
+search index check and Boost consumer discovery passed.
+
+The compatible Composer dry run proposed Laravel 13.46.0 and Pest 5.4.0,
+with no Artisan Toolbox package updates. The npm vendor-path check proposed
+no new Artisan Toolbox versions. The checks used the existing lockfiles.
+
+### Filoquent MySQL UUID lookup and native CI
+
+GitHub Actions run 48346201303 failed on MySQL 8.4.13. A lookup for 250 UUIDs
+over 20,000 records returned the correct owner but read the table without the
+UUID index. The same regression test reproduced the failure locally on
+MySQL 8.4.13. It passed with the indexed invisible virtual column. The
+migration tests also replaced the earlier preview index and verified that the
+stored JSON was preserved.
+
+The shared native matrix retains all 16 workflow check names. Workspace
+workflow lint passed. Filoquent passed `composer test` on SQLite and the
+two-worker Pest suite on MySQL 8.4.13 and PostgreSQL 18. A workspace search
+found no other package using the same MySQL functional-index lookup pattern.
+
+The beginner path still uses the shared Installation guide and its indexed
+migration to save and read `Hello Filoquent` on Laravel 13. The storage and
+quarantine guides cover the MySQL index and its upgrade. The focused PHP and
+Vue documentation suites, production build, search freshness check, and Boost
+skill refresh passed. The compatible Composer dry run offered Laravel 13.46.0,
+Pest 5.4.0, and transitive updates. Composer and the subsequent npm vendor-path
+check offered no Artisan Toolbox package updates. The checks used the existing
+lockfiles.
+
+### Filoquent MySQL worker isolation
+
+GitHub Actions run 48349998176 failed in the two MySQL `prefer-stable` jobs.
+The dashboard migration test listed tables across schemas and counted the
+other worker's findings tables. A disposable neighboring schema reproduced
+the duplicate table names on MySQL 8.4.13 with both dependency sets. Passing
+the current schema fixed the assertion and preserved all rollback checks.
+No other workspace package used an unscoped table listing in its tests.
+
+On PHP 8.5.13, the GitHub Actions Pest command ran with two workers and passed
+on MySQL 8.4.13 with Laravel 13.46.0 and 13.44.1. The focused rollback test
+passed on PostgreSQL 18. The SQLite `composer test` and workspace workflow
+lint passed. The consumer skill still matches the public API and requires no
+edit for this test change. The documentation dependency dry runs ran Composer
+before npm and offered no Artisan Toolbox package changes. The existing locks
+were used.
+
+### Published Core 1.6.1 and Filoquent 1.0.0-beta.9
+
+Composer installed both versions from their public archives. The Core journey
+starts in a Laravel 13 application with PHP 8.5 or later. Install Core with
+Composer and build the first conditional payload. The example returned
+`['name' => 'Ada']`. Continue to the conditional arrays guide. The optional
+S3 guide covers the published bucket commands and the upgrade from Core 1.6.0.
+The command test verified the documented actions and rejection of the retired
+prune action without connecting to a bucket.
+
+The Filoquent journey adds a database and writable disk to the same starting
+environment. Install the published beta with Composer and run the quickstart
+migration before assigning a file to the model. The current examples ran
+against the release archive and read back `Hello Filoquent`. The named
+middleware, 320 × 240 JPEG, variant regeneration, and on-read fallback also
+passed. The SQLite upgrade test kept the beta.8 tables and applied the beta.9
+maintenance migrations. The next guide, How Filoquent works, keeps the layout
+and storage explanations together. The guides use the shared installation
+commands, package headers, and code examples. Chromium loaded the Filoquent
+installation and lifecycle guides and Core's S3 upgrade at 390 and 1440 pixels.
+Boost discovered and refreshed both published consumer skills.
+
+The compatible Composer dry run offered additional Laravel and Pest updates.
+The applied update kept the existing direct framework and test versions and
+refreshed the reported passkey dependencies within their constraints. The
+locked Composer audit reported no security advisories and still listed the
+abandoned development dependency `symplify/rule-doc-generator-contracts`.
+After Composer, `npm ci` refreshed the four Composer-delivered frontend
+packages. Their versions and exports match the vendor copies, and the
+frontend dependency audit passed. The lock remains portable. The production
+build, search index publication and freshness, standards, and workflow lint
+also passed. The full CI check passed 1,081 PHP tests and 1,369 frontend tests.
+The navigation checks cover the retained URLs, the grouped Filoquent guides,
+and the shared Font Awesome icon for the lifecycle page. Font Awesome
+returned the registered SVG for the public site origin. The loopback
+Chromium session did not confirm rendering of that external icon.

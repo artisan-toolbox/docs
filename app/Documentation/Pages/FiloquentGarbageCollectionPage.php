@@ -16,7 +16,7 @@ final readonly class FiloquentGarbageCollectionPage extends Page
             slug: self::SLUG,
             component: 'docs/filoquent/GarbageCollection',
             title: 'Collect orphaned uploads',
-            description: 'Consolidate optional Redis upload intents and reconcile indexed SQL receipts with bounded batches and a minimum 24-hour grace period.',
+            description: 'Discover orphaned files in storage, verify consecutive daily absences, and remove qualified files.',
             sourcePath: 'resources/js/pages/docs/filoquent/GarbageCollection.vue',
             package: new FiloquentPackage,
         );

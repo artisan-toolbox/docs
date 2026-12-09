@@ -4,6 +4,7 @@ namespace App\Http\Resources\Documentation;
 
 use App\Documentation\Documentation;
 use App\Documentation\Page;
+use App\Documentation\PageSlug;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,8 +19,10 @@ final class PageResource extends JsonResource
     public function toArray(Request $request): array
     {
         $destinations = [];
-        foreach ($this->page->fragmentDestinations() as $fragment => $slug) {
-            $destinations[$fragment] = $slug->url().'#'.$fragment;
+        foreach ($this->page->fragmentDestinations() as $fragment => $destination) {
+            $destinations[$fragment] = $destination instanceof PageSlug
+                ? $destination->url().'#'.$fragment
+                : $this->page->slug->url().'#'.$destination;
         }
 
         return [

@@ -16,9 +16,15 @@ final readonly class FiloquentInstallationPage extends Page
             slug: self::SLUG,
             component: 'docs/filoquent/Installation',
             title: 'Install Filoquent',
-            description: 'Install Filoquent from Packagist and save a file through a cast Eloquent attribute.',
+            description: 'Install Filoquent, save your first file, and prepare an upgrade from an earlier beta.',
             sourcePath: 'resources/js/pages/docs/filoquent/Installation.vue',
             package: new FiloquentPackage,
         );
+    }
+
+    /** @return array<string, string> */
+    public function fragmentDestinations(): array
+    {
+        return ['redis-journal' => 'migration-baseline'];
     }
 }

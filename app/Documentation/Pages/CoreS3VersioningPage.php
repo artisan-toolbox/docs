@@ -15,10 +15,25 @@ final readonly class CoreS3VersioningPage extends Page
         parent::__construct(
             slug: self::SLUG,
             component: 'docs/core/S3Versioning',
-            title: 'Manage S3 object versions',
-            description: 'Enable bucket versioning, inspect object history, and manage retention on Laravel S3 disks.',
+            title: 'Enable or suspend S3 bucket versioning',
+            description: 'Enable or suspend bucket versioning from Artisan with a Laravel S3 disk.',
             sourcePath: 'resources/js/pages/docs/core/S3Versioning.vue',
             package: new CorePackage,
         );
+    }
+
+    /** @return array<string, string> */
+    public function fragmentDestinations(): array
+    {
+        $upgrade = 'upgrade-from-core-1-6';
+
+        return [
+            'command-actions' => 'enable-versioning',
+            'inspect-and-recover' => $upgrade,
+            'configure-retention' => $upgrade,
+            'prune-and-schedule' => $upgrade,
+            'queue-large-trees' => $upgrade,
+            'use-the-facade' => $upgrade,
+        ];
     }
 }
