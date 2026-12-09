@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.0] - 2026-12-09
+
+### Documentation
+
+- **Document Filoquent’s per-field storage options** (`2a57cfe`)
+  Document how to configure storage for an individual file field with `AsFile::using()`, including the disk and visibility used when writing files. Distinguish S3 object metadata (`cacheControl` and `contentDisposition`) from signed `temporaryUrl()` response overrides (`ResponseCacheControl` and `ResponseContentDisposition`), which do not change the stored object’s metadata. Add documentation tests for the field-storage links and examples.
+
+- **Update the Filoquent and Core upgrade guides** (`644766b`)
+  Update the documentation site for Core `^1.6.1` and Filoquent `^1.0.0-beta.10`, and display installed package versions in the docs. Share the Composer install command and releases link across Filoquent pages, and update the quickstart to migrate the database, save a file, and read it back in Tinker. Add an illustrated lifecycle guide covering the first upload, database-maintained upload UUID indexes on MySQL, PostgreSQL, and SQLite, owner lookups in batches of 250 UUIDs on the database writer, and maintenance through `filoquent_assetless` and `filoquent_quarantine` with a 30-full-day quarantine. Refresh the standalone dashboard, file attributes and cast precedence, naming, typed asset variants, GD middleware, and backfill examples. Show how to use `setAttribute()` when an IDE flags direct assignment, and explain when regenerating a missing asset can write to storage during a read. Update the navigation icon and documentation tests to cover the new guide, installed versions, middleware scaffolding, maintenance commands, contributor checks, and disposable database testing. Rewrite the Core S3 guide for 1.6.1: `core:s3-versioning` now only enables or suspends bucket-wide versioning on a writable S3 disk with no root or prefix. Explain the adapter and AWS permission requirements, the default disk, the 15-minute wait after first enabling versioning, and why suspension leaves existing versions intact. Before upgrading from Core 1.6.0, replace scripts that use `status`, `list`, `summary`, or `prune`; remove references to the `S3Versioning` facade and `PruneS3Versions` job; stop scheduling or dispatching pruning jobs; finish or remove pending jobs; and delete `edited_days` and `deleted_days` from published configuration.
+
+### Maintenance
+
+- **Record the 1.7.3 release** (`daa736f`)
+  Prepare the 1.7.3 release and record its Filoquent 1.0.0-beta.9 documentation updates in the changelog. This historical entry is separate from the documentation site’s beta.10 requirement for 1.8.0.
+
 ## [1.7.3] - 2026-12-09
 
 ### Documentation
