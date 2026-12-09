@@ -13,7 +13,7 @@
         "artisan-toolbox/core": "^1.6.1",
         "artisan-toolbox/dapter": "^1.0.0-beta.5",
         "artisan-toolbox/dump-to-console": "^1.2.2",
-        "artisan-toolbox/filoquent": "^1.0.0-beta.9",
+        "artisan-toolbox/filoquent": "^1.0.0-beta.10",
         "artisan-toolbox/front-awesome": "^1.0.0-beta.16@beta",
         "artisan-toolbox/maintainer": "^1.14.8",
         "artisan-toolbox/mosaicast": "^1.3.2",

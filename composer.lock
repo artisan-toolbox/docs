@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6490009a529de671eb282963de2b89ae",
+    "content-hash": "f72d42596aefeec138441e4bb6b90581",
     "packages": [
         {
             "name": "artisan-toolbox/core",
@@ -273,16 +273,16 @@
         },
         {
             "name": "artisan-toolbox/filoquent",
-            "version": "1.0.0-beta.9",
+            "version": "1.0.0-beta.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/filoquent.git",
-                "reference": "975701954d4d1535bd1c07ded5ab9bd90f9e6195"
+                "reference": "f05a1ff11ad269eb1517abd8b8dadf25fd46ea17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/filoquent/zipball/975701954d4d1535bd1c07ded5ab9bd90f9e6195",
-                "reference": "975701954d4d1535bd1c07ded5ab9bd90f9e6195",
+                "url": "https://api.github.com/repos/artisan-toolbox/filoquent/zipball/f05a1ff11ad269eb1517abd8b8dadf25fd46ea17",
+                "reference": "f05a1ff11ad269eb1517abd8b8dadf25fd46ea17",
                 "shasum": ""
             },
             "require": {
@@ -348,10 +348,10 @@
             ],
             "support": {
                 "issues": "https://github.com/artisan-toolbox/filoquent/issues",
-                "source": "https://github.com/artisan-toolbox/filoquent/tree/1.0.0-beta.9"
+                "source": "https://github.com/artisan-toolbox/filoquent/tree/1.0.0-beta.10"
             },
-            "time": "2026-12-09T16:59:26+00:00",
-            "published-time": "2026-12-09T17:02:40+00:00"
+            "time": "2026-12-09T23:23:35+00:00",
+            "published-time": "2026-12-09T23:25:45+00:00"
         },
         {
             "name": "artisan-toolbox/front-awesome",

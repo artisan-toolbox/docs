@@ -103,6 +103,18 @@ dump($document->fresh()->attachment->get('preview')->exists());`;
                     the requested new variant immediately and keeps the original path. Repeating it
                     for the same key leaves the existing preview in place.
                 </p>
+                <p>
+                    Regeneration writes to the disk recorded for the upload. With the
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/configuration').href +
+                            '#field-storage'
+                        "
+                        >field storage options preview</DocsLink
+                    >, it reuses the visibility and S3 headers explicitly saved with the original
+                    upload. For options the original upload did not record, including older uploads,
+                    the saved disk supplies its current defaults.
+                </p>
             </ProseSection>
             <ProseSection id="fallback" title="Opt in to generation when reading a missing key">
                 <p>

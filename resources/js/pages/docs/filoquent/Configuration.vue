@@ -3,6 +3,7 @@ import PackageGuideHeader from '@/components/docs/PackageGuideHeader.vue';
 import ProseSection from '@/components/docs/ProseSection.vue';
 import DocsLink from '@/components/docs/DocsLink.vue';
 import CodeExample from '@/components/docs/CodeExample.vue';
+import DocsCallout from '@/components/docs/DocsCallout.vue';
 import DocsTable from '@/components/docs/DocsTable.vue';
 import { findNavigationItem } from '@/lib/docsNavigation';
 
@@ -72,6 +73,36 @@ class Document extends Model
 {
     use HasFiloquent;
 }`;
+const storage = [
+    [
+        'disk',
+        'filoquent.filesystem, then filesystems.default',
+        'A disk named in config/filesystems.php.',
+    ],
+    ['visibility', 'Disk default', 'FileVisibility::Public or FileVisibility::Private.'],
+    ['cacheControl', 'Disk default', 'S3 Cache-Control header value.'],
+    ['contentDisposition', 'Disk default', 'S3 Content-Disposition header value.'],
+];
+const privateCast = `protected function casts(): array
+{
+    return [
+        'attachment' => AsFile::using(disk: 'local', visibility: FileVisibility::Private),
+    ];
+}`;
+const s3Attribute = `use ArtisanToolbox\\Filoquent\\Attributes\\File;
+use ArtisanToolbox\\Filoquent\\Concerns\\HasFiloquent;
+use Illuminate\\Database\\Eloquent\\Model;
+
+#[File(
+    'attachment',
+    disk: 's3',
+    cacheControl: 'private, max-age=300',
+    contentDisposition: 'attachment',
+)]
+class Document extends Model
+{
+    use HasFiloquent;
+}`;
 </script>
 
 <template>
@@ -131,12 +162,88 @@ class Document extends Model
                     language="php"
                     :code="attribute" />
             </ProseSection>
+            <ProseSection id="field-storage" title="Storage options for each file field">
+                <DocsCallout variant="note">
+                    <template #title>Development preview</template>
+                    <p>These options require a Filoquent development build that includes them.</p>
+                </DocsCallout>
+                <p>
+                    Both <code>AsFile::using()</code> and <code>#[File]</code> accept the same named
+                    options. All files produced by the upload middleware use the field's options on
+                    the initial write.
+                </p>
+                <DocsTable
+                    caption="Options for file writes"
+                    :columns="['Option', 'Default when omitted', 'Value']"
+                    :rows="storage" />
+                <p>
+                    For a private local upload, keep the <code>local</code> disk root outside
+                    web-served directories and storage links. Laravel's disk adapter and server
+                    configuration determine access. On the <code>Document</code> model from the
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/installation').href +
+                            '#first-file'
+                        "
+                        >first upload example</DocsLink
+                    >, import <code>ArtisanToolbox\Filoquent\Enums\FileVisibility</code> and replace
+                    <code>casts()</code> with this method.
+                </p>
+                <CodeExample
+                    label="Save new attachments to the local disk"
+                    language="php"
+                    :code="privateCast" />
+                <p>
+                    Save a new attachment and reload the model. The default asset's
+                    <code>filesystem</code> is <code>local</code>, and
+                    <code>Storage::disk('local')-&gt;getVisibility($asset-&gt;path)</code> returns
+                    <code>private</code> with Laravel's default local permissions on macOS and
+                    Linux.
+                </p>
+                <p>
+                    To set HTTP headers, install <code>league/flysystem-aws-s3-v3</code> and
+                    configure a writable native Laravel S3 disk named <code>s3</code>. On other
+                    adapters, either header option causes the upload to fail before Filoquent writes
+                    a file. Use nonblank UTF-8 header values without control characters. Replace the
+                    <code>Document</code> model with this class in its existing namespace.
+                </p>
+                <CodeExample
+                    label="Set headers for a new S3 attachment"
+                    language="php"
+                    :code="s3Attribute" />
+                <p>
+                    Upload another file. Filoquent saves <code>cacheControl</code> and
+                    <code>contentDisposition</code> as S3 object metadata. S3 uses those saved
+                    values as the default <code>Cache-Control</code> and
+                    <code>Content-Disposition</code> response headers when it serves the object. To
+                    change a header for one download, set
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/files').href +
+                            '#temporary-urls'
+                        "
+                        >response options on a temporary URL</DocsLink
+                    >.
+                </p>
+                <p>
+                    On a native S3 disk, explicit field visibility overrides the disk's
+                    <code>options.ACL</code>. The bucket's policy and ACL settings still govern
+                    which writes it accepts and who can read the object.
+                </p>
+            </ProseSection>
             <ProseSection id="subpaths" title="Upload paths">
                 <p>
                     New uploads live under
                     <code>assets/&lt;model-column-hash&gt;/&lt;UUIDv4&gt;/</code>. Changing the base
                     path or disk affects new writes. Existing files use the disk and path recorded
-                    in their JSON. Preserve an alias for old roots that maintenance must still scan.
+                    in their JSON. Keep a
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/storage').href +
+                            '#move-subpath'
+                        "
+                        >maintenance alias for each previous route you still scan</DocsLink
+                    >.
                 </p>
             </ProseSection>
             <ProseSection id="next-steps" title="Related guides">

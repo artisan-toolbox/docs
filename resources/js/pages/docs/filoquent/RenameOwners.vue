@@ -72,6 +72,20 @@ const alias = `'aliases' => [
                 <CodeExample
                     label="Preview the Document attachment to Article file rename"
                     :code="preview" />
+                <p>
+                    Pass <code>--disk</code> and <code>--base-path</code> when the defaults differ
+                    from the historical route. With the
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/configuration').href +
+                            '#field-storage'
+                        "
+                        >field storage options preview</DocsLink
+                    >, the command can infer the original disk from a source model that still
+                    declares the old field. Review <strong>Original prefix</strong> for the
+                    historical location and <strong>Current prefix</strong> for the destination
+                    field's current disk and base path.
+                </p>
             </ProseSection>
             <ProseSection id="select-resolution" title="Register the historical alias">
                 <p>
@@ -112,7 +126,9 @@ const alias = `'aliases' => [
                 <p>
                     After running the migration, replace <code>42</code> with a known owner key that
                     still references a file from the original hash. Verify the historical route and
-                    its stored file before applying cleanup.
+                    its stored file before applying cleanup. Pass the original disk and base path
+                    with <code>--disk</code> and <code>--base-path</code> if the route requires
+                    them.
                 </p>
                 <CodeExample label="Verify the old route for a known owner" :code="verify" />
             </ProseSection>

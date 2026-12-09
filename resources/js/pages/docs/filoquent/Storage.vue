@@ -15,6 +15,19 @@ assets/<model-column-hash>/<upload-uuid-v4>/preview.jpg
 assets/<model-column-hash>/<upload-uuid-v4>/variants/<write-uuid-v4>/thumbnail.jpg`;
 const prepare = `php artisan filoquent:prepare-index SCOPE --limit=1000
 php artisan filoquent:prepare-index SCOPE --limit=1000 --apply`;
+const previousDisk = `use App\\Models\\Document;
+use ArtisanToolbox\\Filoquent\\Filoquent;
+
+// Add to the maintenance array in config/filoquent.php.
+'aliases' => [
+    Filoquent::ownerAlias(
+        Document::class,
+        'attachment',
+        Document::class,
+        'attachment',
+        disk: 'local',
+    ),
+],`;
 </script>
 
 <template>
@@ -96,6 +109,29 @@ php artisan filoquent:prepare-index SCOPE --limit=1000 --apply`;
                         >Register the historical owner route</DocsLink
                     >
                     when a model or column name changes. New writes use the new hash.
+                </p>
+                <p>
+                    With the
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/configuration').href +
+                            '#field-storage'
+                        "
+                        >field storage options preview</DocsLink
+                    >, maintenance discovers the disk configured for each field. If you change
+                    <code>attachment</code> on <code>Document</code> from <code>local</code> to
+                    <code>s3</code>, add this entry to <code>filoquent.maintenance.aliases</code> to
+                    keep scanning <code>local</code> for that field. Keep both disks configured
+                    while stored files still use them.
+                </p>
+                <CodeExample
+                    label="Keep maintenance discovery on the previous disk"
+                    language="php"
+                    :code="previousDisk" />
+                <p>
+                    From the application root, run
+                    <code>php artisan filoquent:status --routes</code>. The route list includes the
+                    field on both disks.
                 </p>
             </ProseSection>
             <ProseSection id="missing-tables" title="Handle unavailable owner scopes">

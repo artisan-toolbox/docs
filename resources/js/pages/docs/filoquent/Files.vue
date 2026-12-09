@@ -47,6 +47,16 @@ if ($asset?->exists()) {
         fclose($stream);
     }
 }`;
+const temporary = `$asset = $document->attachment?->default();
+
+if ($asset !== null) {
+    $url = $asset->temporaryUrl(now()->addMinutes(5), [
+        'ResponseCacheControl' => 'private, no-store',
+        'ResponseContentDisposition' => 'attachment; filename="report.pdf"',
+    ]);
+
+    dump($url);
+}`;
 const clear = `$document->attachment = null;
 $document->save();
 
@@ -79,6 +89,16 @@ dump($document->fresh()->attachment); // null`;
                     The last assignment wins. <code>save()</code> runs the upload middleware and
                     writes the files before it stores the JSON. A failed write interrupts the save.
                 </p>
+                <p>
+                    To choose a disk, visibility, or S3 headers for one field, see the
+                    <DocsLink
+                        :href="
+                            findNavigationItem(navigation, 'filoquent/configuration').href +
+                            '#field-storage'
+                        "
+                        >field storage options preview</DocsLink
+                    >.
+                </p>
             </ProseSection>
             <ProseSection id="read" title="Read the saved file">
                 <p>
@@ -91,9 +111,27 @@ dump($document->fresh()->attachment); // null`;
                     language="php"
                     :code="read" />
                 <p>
-                    <code>url()</code> uses the recorded disk. Use <code>temporaryUrl()</code> when
-                    the disk supports signed URLs and the user has permission to read the file.
-                    <code>toArray()</code> returns the public metadata for every variant.
+                    <code>url()</code> and <code>temporaryUrl()</code> use the disk recorded with
+                    the asset. <code>toArray()</code> returns the public metadata for every variant.
+                </p>
+            </ProseSection>
+            <ProseSection id="temporary-urls" title="Create a temporary download URL">
+                <p>
+                    Authorize access to the saved document before you create a temporary URL. The
+                    disk must support signing URLs. If the attachment is on a native Laravel S3
+                    disk, pass <code>ResponseCacheControl</code> and
+                    <code>ResponseContentDisposition</code> as the second argument to
+                    <code>Asset::temporaryUrl()</code> to override the object's response headers for
+                    this URL.
+                </p>
+                <CodeExample
+                    label="Sign an S3 download URL for a saved attachment"
+                    language="php"
+                    :code="temporary" />
+                <p>
+                    The link expires after five minutes. When S3 serves the download, it sends
+                    <code>private, no-store</code> and suggests <code>report.pdf</code> as the
+                    filename. S3 retains the object's saved metadata for other requests.
                 </p>
             </ProseSection>
             <ProseSection id="clear" title="Replace or clear a field">

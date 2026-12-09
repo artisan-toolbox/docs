@@ -115,6 +115,29 @@ describe('Filoquent documentation', () => {
         expect(section(guide, 'naming')).toContain('FileNaming::Original');
     });
 
+    it('distinguishes preview write options from signed URL response overrides', () => {
+        const guide = render(Configuration, 'configuration');
+        const options = section(guide, 'field-storage');
+        expect(options).toContain('Development preview');
+        expect(options).toContain(
+            "AsFile::using(disk: 'local', visibility: FileVisibility::Private)",
+        );
+        expect(options).toContain("cacheControl: 'private, max-age=300'");
+        expect(options).toContain("contentDisposition: 'attachment'");
+        expect(options).toContain('S3 object metadata');
+        expect(guide.find('a[href="/docs/filoquent/files#temporary-urls"]').exists()).toBe(true);
+        const files = render(Files, 'files');
+        expect(files.find('a[href="/docs/filoquent/configuration#field-storage"]').exists()).toBe(
+            true,
+        );
+        const urls = section(files, 'temporary-urls');
+        expect(urls).toContain('temporaryUrl(now()->addMinutes(5)');
+        expect(urls).toContain("'ResponseCacheControl' => 'private, no-store'");
+        expect(urls).toContain(
+            "'ResponseContentDisposition' => 'attachment; filename=\"report.pdf\"'",
+        );
+    });
+
     it('shows contributor checks and the README regeneration command', () => {
         const guide = render(Development, 'development');
         expect(section(guide, 'checks')).toContain('composer test');
@@ -230,6 +253,8 @@ describe('Filoquent documentation', () => {
         expect(section(guide, 'file-column')).toContain(
             "renameFiloquentColumn('attachment', 'file')",
         );
+        expect(section(guide, 'detect')).toContain('Current prefix');
+        expect(section(guide, 'detect')).toContain('--disk');
         expect(section(guide, 'select-resolution')).toContain('filoquent.maintenance.aliases');
         expect(section(guide, 'rename-resolution')).toContain('--owner-key=42');
     });
