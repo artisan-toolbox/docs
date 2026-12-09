@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.7.3] - 2026-12-09
+
+### Documentation
+
+- **Update the Core 1.6.1 and Filoquent beta.9 upgrade guides** (`644766b`)
+  Clarifies that Core 1.6.1 supports only enabling or suspending S3 bucket versioning through `core:s3-versioning`. The guide explains disk selection, the optional S3 adapter, and the need for a writable disk without a root or prefix. For upgrades from 1.6.0, it documents the removal of the `status`, `list`, `summary`, and `prune` actions, the `S3Versioning` facade, and the `PruneS3Versions` job. Before upgrading, remove pruning schedules and dispatches, finish or remove queued pruning jobs, delete the obsolete `edited_days` and `deleted_days` settings from published config, and update scripts to use `enable` or `suspend`. Use provider tools for version inspection and retention. The quality notes record a check that the published commands reject `prune`.
+
+Updates the documentation site's package requirements to Core `^1.6.1` and Filoquent `^1.0.0-beta.9`, derives displayed versions from installed Composer packages, and adds a shared, version-pinned Filoquent install command with a link to published releases. The Filoquent guides cover upgrades from earlier betas, automatic upload UUID indexing for new `filoquent()` columns on MySQL, PostgreSQL, and SQLite, and upgrade and rollback helpers for existing columns. They add a runnable first-file example and a JPEG upload middleware walkthrough, and explain how typed `Assets` variants can be backfilled with `regenerateMissing(['preview'])` without replacing the original or an existing preview. The guides distinguish opt-in regeneration that writes to storage on read from a passive `isset()` check, and explain why missing stored bytes require a health check rather than a metadata check. Maintenance configuration replaces the Redis upload-journal guidance while retaining the old anchor and the config publishing command.
+
+Adds an illustrated Filoquent “How It Works” guide, links to it from the overview and installation pages, and groups the Files and Storage guides without changing their URLs. Adds support for same-page anchor redirects alongside existing cross-page redirects so legacy links reach the replacement sections. Refreshes documentation tests to check current examples, ownership lookup and cleanup guidance, installed-version display, metadata-driven install commands, contributor workflows, and navigation.
+
 ## [Unreleased]
 
 ### Documentation
