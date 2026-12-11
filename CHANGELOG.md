@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0] - 2026-12-11
+
+### Documentation
+
+- **Document Front Awesome beta.17 and Web Awesome 3.16** (`4ab39c0`)
+  Updates the Front Awesome documentation to beta.17 and the Web Awesome catalog baseline to 3.16.0. The catalog now distinguishes the 99 upstream elements (81 Core and 18 Pro) from the 96 exported wrappers (78 Core and 18 Pro). Ambiance, Timeline, and Timeline Item are listed as experimental native Core elements with planned wrappers; they are not yet available as Front Awesome wrappers. The theme compatibility record reports passing Core 3.16.0 checks for the base theme, optional PrimeVue integration, and legacy spacing, including native spacing on both sides of Input adornments. The Include demo shows how to load either the #install section of an external HTML file or the whole file using without-fragment. That prop requires Front Awesome beta.17 and Web Awesome 3.16 or later in the selected edition, and it does not change how same-page #id references resolve. Browser tests verify that section mode excludes content outside the fragment, whole-file mode includes it, and resetting removes the Include element. Documentation search tests are updated for the new catalog baseline. Upgrade guidance notes that VueUse moves from v12 to v15, that beta.17 requires VueUse 15.1 or later within v15, and that users should check Vue and Node.js compatibility before upgrading.
+
 ## [1.8.0] - 2026-12-09
 
 ### Documentation
