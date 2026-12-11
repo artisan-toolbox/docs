@@ -127,25 +127,37 @@ const includeDemoSource = `<script setup>
 import { ref } from 'vue';
 import { Include, Button } from '@artisan-toolbox/front-awesome/components/WebAwesome';
 
-const loaded = ref(false);
+const selection = ref(null);
 const status = ref('Ready');
+
+function load(selectionMode) {
+    selection.value = selectionMode;
+    status.value = 'Loading local content...';
+}
+
+function reset() {
+    selection.value = null;
+    status.value = 'Ready';
+}
 \x3C/script>
 
 <template>
     <div class="flex min-w-0 flex-col gap-4" data-docs-outline-exclude>
-        <div class="min-w-0">
-            <Button
-                @click="
-                    loaded = !loaded;
-                    status = loaded ? 'Loading local content...' : 'Ready';
-                "
-                >{{ loaded ? 'Reset include' : 'Load local content' }}</Button
-            >
+        <div class="flex flex-wrap gap-2">
+            <Button type="button" :disabled="selection === 'section'" @click="load('section')">
+                Load selected section
+            </Button>
+            <Button type="button" :disabled="selection === 'whole'" @click="load('whole')">
+                Load whole file
+            </Button>
+            <Button v-if="selection" type="button" @click="reset">Reset include</Button>
         </div>
         <div class="min-w-0">
             <Include
-                v-if="loaded"
-                src="/examples/front-awesome/include.html"
+                v-if="selection"
+                :key="selection"
+                src="/examples/front-awesome/include.html#install"
+                :without-fragment="selection === 'whole'"
                 @wa-load="status = 'Local content loaded'"
                 @wa-error="status = 'Content unavailable. Reset and try again.'" />
         </div>
@@ -527,13 +539,24 @@ const run = ref(0);
                 data-catalog-demo="Include"
                 title="Include example"
                 :sources="[
-                    { label: 'Include basic example', language: 'vue', code: includeDemoSource },
+                    {
+                        label: 'Select an HTML fragment or load the whole file',
+                        language: 'vue',
+                        code: includeDemoSource,
+                    },
                 ]">
                 <IncludeDemo />
             </DemoFrame>
             <p>
-                Expected result. Load local content requests the local HTML fixture and displays
-                Local package guide. Errors appear in the status. Include only trusted HTML.
+                Choose Load selected section to show the local package guide. Choose Load whole file
+                to also show the note outside the section. Both actions request the same URL with
+                the <code>#install</code> fragment. Include only trusted HTML.
+            </p>
+            <p>
+                Front Awesome beta.17 supports <code>without-fragment</code> with Web Awesome 3.16
+                or later. For a fetched file, it loads the whole file even when
+                <code>src</code> includes a hash. A same-page <code>#id</code> still selects that
+                element.
             </p>
         </ProseSection>
         <ProseSection id="intersection-observer" title="Intersection Observer">

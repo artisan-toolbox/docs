@@ -1491,6 +1491,27 @@ from the refreshed lock and `boost:list-skills` confirmed the package and its
 consumer skill. Installing the Composer-delivered npm package updated only
 the Front Awesome version in the npm lock.
 
+### Web Awesome 3.16 release verification
+
+The Composer lock installs Front Awesome `1.0.0-beta.17` from the public archive
+at `c155fea2f916707412fdd4910bd240bc689af873`. The targeted Composer update
+changed only Front Awesome. A wider `composer update --dry-run` proposed 26
+other updates.
+
+After Composer, the vendor-file npm install and `npm ci` refreshed the frontend
+copy. Its version, exports, and Include source match the Composer archive.
+The site resolves Web Awesome Core and Pro `3.16.0` and VueUse `15.1.0`.
+Laravel Boost discovers the `front-awesome-development` skill from the release.
+
+The beginner path starts in an existing Laravel application with Inertia, Vue,
+and Vite. The overview links to Installation, which displays the beta.17 Composer
+command before the vendor-file npm command. The installation example shows a
+branded button. The Vue plugin guide supplies the setup for the overview's first
+toast. Chromium verified the overview version, the Installation link, and the
+rendered Composer command. The Helpers guide demonstrates fragment selection
+and `without-fragment`. Chromium verified that the first action loads only the
+selected section, the second loads the whole file, and Reset removes the result.
+
 ## Dapter beta.5 documentation verification
 
 The documentation installs the published Dapter `1.0.0-beta.5` Composer archive

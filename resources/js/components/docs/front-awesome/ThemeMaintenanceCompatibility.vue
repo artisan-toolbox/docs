@@ -13,7 +13,7 @@ defineProps({ navigation: { type: Array, required: true } });
             Compatibility record
         </h2>
         <p>
-            Front Awesome beta.13's <code>tests/theme-compatibility.json</code> records the versions
+            Front Awesome beta.17's <code>tests/theme-compatibility.json</code> records the versions
             used for the Core theme checks.
         </p>
         <DocsTable caption="Compatibility record reference 1"
@@ -26,7 +26,7 @@ defineProps({ navigation: { type: Array, required: true } });
             <tbody>
                 <tr>
                     <td>Web Awesome Core</td>
-                    <td><code>3.15.0</code></td>
+                    <td><code>3.16.0</code></td>
                 </tr>
                 <tr>
                     <td>Tailwind CSS</td>
@@ -58,6 +58,11 @@ defineProps({ navigation: { type: Array, required: true } });
         <p>
             A separate Chromium run with Web Awesome Pro <code>3.15.0</code> passed the base theme,
             optional PrimeVue, and legacy spacing checks for beta.13.
+        </p>
+        <p>
+            Front Awesome beta.17 passed the base theme, optional PrimeVue, and legacy spacing
+            checks with Web Awesome Core <code>3.16.0</code>. The shared Tailwind theme preserves
+            native spacing on both sides of the <code>Input</code> adornment slots.
         </p>
         <p>
             The record includes upstream file hashes and a derived inventory of owned, inherited,

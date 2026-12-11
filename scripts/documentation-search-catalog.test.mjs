@@ -67,7 +67,7 @@ describe('catalog semantic search adapter', () => {
             'Button Implemented A changed purpose from the shared catalog. wa-button Core',
         );
         expect(cards.body).toContain('Copy Button In future');
-        expect(cards.body).toContain('Reviewed baseline 3.15.0');
+        expect(cards.body).toContain('Reviewed baseline 3.16.0');
         expect(cards.body).toContain('Basic example Web Awesome reference');
         expect(cards.body).toContain('This Vue wrapper is planned.');
         expect(result.find((document) => document.anchor === 'button').body).toBe(
@@ -130,7 +130,7 @@ describe('catalog semantic search adapter', () => {
         }).extract();
         expect(media[1].body).toContain('Code Highlighter In future');
         expect(media[1].body).toContain(
-            'wa-lightbox Core Since 3.15 Reviewed baseline 3.15.0 Experimental in Web Awesome 3.15.0.',
+            'wa-lightbox Core Since 3.15 Reviewed baseline 3.16.0 Experimental in Web Awesome 3.15.0.',
         );
         expect(pro.map((document) => document.anchor)).toEqual([null, 'components']);
     });

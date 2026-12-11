@@ -114,7 +114,7 @@ const publishedFixtures = fixtures.map((source) => {
         const updatedRecord = new Map([
             [
                 "The package's tests/theme-compatibility.json records these initial fixture dependencies:",
-                "Front Awesome beta.13's tests/theme-compatibility.json records the versions used for the Core theme checks.",
+                "Front Awesome beta.17's tests/theme-compatibility.json records the versions used for the Core theme checks.",
             ],
             [
                 'Web Awesome Pro was absent from that study. The edition resolver can select an installed Pro package, but an untested Pro version has no adapter verification claim.',
@@ -128,7 +128,7 @@ const publishedFixtures = fixtures.map((source) => {
             table[0][1] === 'Recorded version'
                 ? [
                       table[0],
-                      ['Web Awesome Core', '3.15.0'],
+                      ['Web Awesome Core', '3.16.0'],
                       ['Tailwind CSS', '4.3.5'],
                       ['PrimeVue', '4.5.5'],
                       ['@primeuix/themes', '2.0.3'],

@@ -1,6 +1,6 @@
 {
-    "reviewedOn": "2026-11-17",
-    "coreBaseline": "3.15.0",
+    "reviewedOn": "2026-12-11",
+    "coreBaseline": "3.16.0",
     "upstream": "https://webawesome.com/docs/",
     "statuses": {
         "implemented": {
@@ -603,6 +603,26 @@
                         "guideFragment": "",
                         "demoOwner": "SplitPanel"
                     }
+                },
+                {
+                    "name": "Timeline",
+                    "tag": "wa-timeline",
+                    "edition": "Core",
+                    "reference": "https://webawesome.com/docs/components/timeline/",
+                    "help": "Present events in chronological order.",
+                    "implementation": { "state": "planned" },
+                    "since": "3.16",
+                    "availability": "Experimental in Web Awesome 3.16.0."
+                },
+                {
+                    "name": "Timeline Item",
+                    "tag": "wa-timeline-item",
+                    "edition": "Core",
+                    "reference": "https://webawesome.com/docs/components/timeline-item/",
+                    "help": "Describe one event in a timeline.",
+                    "implementation": { "state": "planned" },
+                    "since": "3.16",
+                    "availability": "Experimental in Web Awesome 3.16.0."
                 }
             ]
         },
@@ -1320,6 +1340,16 @@
             "title": "Helpers",
             "help": "Format values and coordinate browser behavior.",
             "components": [
+                {
+                    "name": "Ambiance",
+                    "tag": "wa-ambiance",
+                    "edition": "Core",
+                    "reference": "https://webawesome.com/docs/components/ambiance/",
+                    "help": "Use colors from an image to tint a region.",
+                    "implementation": { "state": "planned" },
+                    "since": "3.16",
+                    "availability": "Experimental in Web Awesome 3.16.0."
+                },
                 {
                     "name": "Animation",
                     "tag": "wa-animation",

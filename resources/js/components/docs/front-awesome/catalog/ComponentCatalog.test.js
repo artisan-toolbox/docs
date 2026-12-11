@@ -95,7 +95,7 @@ describe('Front Awesome wrapper catalog', () => {
             'Data Viz',
             'Helpers',
         ]);
-        expect(components).toHaveLength(96);
+        expect(components).toHaveLength(99);
         expect(new Set(components.map((item) => item.tag)).size).toBe(components.length);
         expect(
             components
@@ -153,7 +153,7 @@ describe('Front Awesome wrapper catalog', () => {
             expect(cards).toHaveLength(group.components.length);
             expect(wrapper.text()).toContain('Beta');
             expect(wrapper.text()).toContain(
-                'Front Awesome beta.15 exports 78 Core and 18 Pro wrappers',
+                'The beta API can change before the first stable release.',
             );
             for (const component of group.components) {
                 const card = wrapper.get(`[data-component="${component.tag}"]`);
@@ -273,7 +273,7 @@ describe('Front Awesome wrapper catalog', () => {
             expect(panel.attributes('role')).toBeUndefined();
             expect(panel.get('h3').text()).toBeTruthy();
             expect(panel.findAll('dt').map((term) => term.text())).toContain('Reviewed baseline');
-            expect(panel.findAll('dd').map((value) => value.text())).toContain('3.15.0');
+            expect(panel.findAll('dd').map((value) => value.text())).toContain('3.16.0');
             expect(panel.get('a[href^="https://webawesome.com/"]').attributes('data-popover')).toBe(
                 'close',
             );
@@ -422,8 +422,9 @@ describe('Front Awesome wrapper catalog', () => {
                 `${implemented} implemented · 0 in progress · ${group.components.length - implemented} in future`,
             );
         }
-        expect(wrapper.text()).toContain('2026-11-17');
-        expect(wrapper.text()).toContain('78 Core elements');
+        expect(wrapper.text()).toContain('December 11, 2026');
+        expect(wrapper.text()).toContain('81 Core elements');
+        expect(wrapper.text()).toContain('Front Awesome beta.17 exports 78 Core wrappers');
         const reordered = navigation();
         reordered.at(-1).children.reverse();
         await wrapper.setProps({ navigation: reordered });

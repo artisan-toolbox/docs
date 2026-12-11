@@ -22,6 +22,15 @@ npm ci`;
         </p>
         <CodeExample label="Develop Front Awesome example 1" language="sh" :code="example1" />
         <p>
+            Front Awesome beta.17 uses VueUse 15.1 or later within version 15. Check the Vue and
+            Node.js versions in the installation requirements before installing dependencies.
+        </p>
+        <p>
+            The Core wrapper and example generators use the component exports in
+            <code>package.json</code>. An upstream release can add native elements before Front
+            Awesome publishes wrappers for them.
+        </p>
+        <p>
             Larastan <code>^3.12.1</code> and Pest Type Coverage <code>^5.1.1</code> resolve PHPStan
             <code>^2.3.5</code> for development. The updated coverage plugin supports the
             collected-data API used by PHPStan 2.3.6 and later.
@@ -150,6 +159,11 @@ npm ci`;
             public-wrapper scenario.
         </p>
         <p>
+            Register a listener for <code>wa-after-show</code> before opening a dialog in a browser
+            test. Wait for the event before moving focus to a control and sending a keystroke. The
+            dialog can still assign its initial focus after a control becomes visible.
+        </p>
+        <p>
             Keep tests that require an unregistered custom element in their own browser test files.
             Registration lasts for the document. Run
             <code>npm test -- localization-vite</code> to run the localization build, configuration
@@ -258,6 +272,9 @@ npm ci`;
                     Use <code>vueuse-functions</code> to choose VueUse composables. The checkout
                     includes a snapshot for VueUse 14.4.0.
                     <DocsLink href="https://vueuse.org/guide/work-with-ai">VueUse skills</DocsLink>
+                </p>
+                <p>
+                    Check the installed VueUse version before using a composable from the snapshot.
                 </p>
             </li>
             <li>

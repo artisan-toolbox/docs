@@ -28,9 +28,9 @@ const example3 = `import "@artisan-toolbox/front-awesome/web-awesome.css";`;
             VueUse. The application supplies Vue, Inertia, and Tailwind CSS.
         </p>
         <p>
-            Front Awesome beta.15 includes Web Awesome Core 3.15.0 or later. Code Highlighter,
-            Counter, Lightbox, Lightbox Item, and Number Ticker require Web Awesome 3.15.0 or later
-            in the selected edition.
+            Front Awesome beta.17 installs Web Awesome Core 3.16.0 or later within version 3. Use
+            Web Awesome 3.16.0 or later in the selected edition to use
+            <code>Include</code> with <code>without-fragment</code>.
         </p>
         <h2
             id="configure-vite"

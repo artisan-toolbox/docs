@@ -6,16 +6,17 @@ import ProseSection from '@/components/docs/ProseSection.vue';
 <template>
     <ProseSection id="catalog-scope" title="Catalog scope">
         <p>
-            The Web Awesome 3.15.0 manifests list 78 Core elements and 18 that require Pro. This
+            The Web Awesome 3.16.0 manifests list 81 Core elements and 18 that require Pro. This
             catalog follows the
             <DocsLink href="https://webawesome.com/docs/components/"
                 >Web Awesome component groups</DocsLink
             >
-            reviewed on 2026-11-17.
+            reviewed on December 11, 2026.
         </p>
         <p>
-            The catalog includes 78 Core wrappers and 18 Pro wrappers, including Rich Text Editor.
-            The Web Awesome 3.15 additions use experimental upstream APIs.
+            Front Awesome beta.17 exports 78 Core wrappers and 18 Pro wrappers. The native Ambiance,
+            Timeline, and Timeline Item elements are available in Web Awesome Core 3.16.0. Their
+            Front Awesome wrappers are planned.
         </p>
     </ProseSection>
 </template>

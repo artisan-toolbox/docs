@@ -224,7 +224,6 @@ describe('Core wrapper live examples', () => {
         ['Spinner', 'wa-spinner'],
         ['AnimatedImage', 'wa-animated-image'],
         ['ZoomableFrame', 'wa-zoomable-frame'],
-        ['Include', 'wa-include'],
         ['ToastItem', 'wa-toast-item'],
     ]) {
         it(`waits for a reader action before starting ${name} and supports reset`, async () => {
@@ -237,6 +236,27 @@ describe('Core wrapper live examples', () => {
             expect(wrapper.find(tag).exists()).toBe(false);
         });
     }
+
+    it('starts Include on demand, chooses how to handle the fragment, and supports reset', async () => {
+        const wrapper = mount(await demoFor('Include'));
+        const include = () => wrapper.get('wa-include');
+        const click = (label) =>
+            wrapper
+                .findAll('wa-button')
+                .find((button) => button.text() === label)
+                .trigger('click');
+
+        expect(wrapper.find('wa-include').exists()).toBe(false);
+        await click('Load selected section');
+        expect(include().attributes('src')).toBe('/examples/front-awesome/include.html#install');
+        expect(include().attributes('without-fragment')).toBeUndefined();
+        await click('Load whole file');
+        expect(include().attributes('src')).toBe('/examples/front-awesome/include.html#install');
+        expect(include().attributes('without-fragment')).toBeDefined();
+        await click('Reset include');
+        expect(wrapper.find('wa-include').exists()).toBe(false);
+        expect(wrapper.get('output').text()).toBe('Ready');
+    });
 
     it('handles include failures as visible recoverable status', async () => {
         const wrapper = mount(await demoFor('Include'));

@@ -301,6 +301,20 @@ try {
                 await frame.getByRole('button', { name: 'Count to €1,250' }).click();
                 await frame.getByText('€1,250.00', { exact: true }).waitFor();
             }
+            if (item.implementation.export === 'Include') {
+                const include = viewport.locator('wa-include');
+                const status = viewport.getByText('Local content loaded', { exact: true });
+                const note = include.getByText('This note is outside the selected section.');
+                assert.equal(await include.count(), 0);
+                await viewport.getByRole('button', { name: 'Load selected section' }).click();
+                await status.waitFor();
+                await include.getByRole('heading', { name: 'Local package guide' }).waitFor();
+                assert.equal(await note.count(), 0);
+                await viewport.getByRole('button', { name: 'Load whole file' }).click();
+                await note.waitFor();
+                await viewport.getByRole('button', { name: 'Reset include' }).click();
+                await include.waitFor({ state: 'detached' });
+            }
             if (item.implementation.export === 'Lightbox') {
                 const first = frame.getByRole('link', { name: 'Artisan Toolbox icon' });
                 const second = frame.getByRole('link', { name: 'Artisan Toolbox social card' });

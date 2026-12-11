@@ -18,10 +18,9 @@ defineProps({ navigation: { type: Array, required: true } });
             >. Keep its Vite plugin and styles. Add examples to a Vue page.
         </p>
         <p>
-            <strong>Beta.</strong> Front Awesome beta.15 exports 78 Core and 18 Pro wrappers. The
-            beta API can change before the first stable release. Wrappers forward native properties
-            and events. Data-entry controls share <code>v-model</code> and Inertia form binding,
-            including server errors and manual <code>failed</code> states. See
+            <strong>Beta.</strong> The beta API can change before the first stable release. Wrappers
+            forward native properties and events. Data-entry controls share <code>v-model</code> and
+            Inertia form binding, including server errors and manual <code>failed</code> states. See
             <DocsLink
                 :href="`${findNavigationItem(navigation, 'front-awesome/web-awesome/components/forms').href}#use-v-model`"
                 >Forms binding</DocsLink

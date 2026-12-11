@@ -28,8 +28,14 @@ Adds an illustrated Filoquent “How It Works” guide, links to it from the ove
 
 ## [Unreleased]
 
+### Dependencies
+
+- Update the documentation site's direct VueUse dependency to 15.1.0.
+- Install Front Awesome 1.0.0-beta.17 and Web Awesome Core and Pro 3.16.0.
+
 ### Documentation
 
+- Document the published Front Awesome beta.17, update the component catalog and theme compatibility record, and show how `Include` selects a fragment or loads a whole file.
 - Document the MySQL UUID index upgrade and the shared MySQL and PostgreSQL test matrix for Filoquent.
 - Add an illustrated Filoquent lifecycle guide and group the file and maintenance guides by task. Explain automatic UUID indexing at the point of use, and show how to search and page through dashboard findings.
 - Add a visual guide to Filoquent uploads, indexed owner lookups, and the two directions of maintenance. Group file workflows and storage operations in the package menu while keeping existing guide URLs.
