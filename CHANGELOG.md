@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1] - 2026-12-15
+
+### Documentation
+
+- **Document the Maintainer 1.15.0 release workflow** (`d55b43f`)
+  Record the installation of Maintainer 1.15.0 from its published Composer archive and update the package documentation and version assertions. Explain that `php vendor/bin/maintainer commit --release` creates separate work and release commits locally, offers to rerun local checks after updating the version and changelog, and pushes both commits to `origin` in one branch push. The work commit no longer has a separate CI gate: configured `release.workflow` checks must pass on the exact release commit before Maintainer pushes the tag and publishes with `gh release create`. If `release.workflow` is missing or null, Maintainer pushes the tag after the branch push without waiting for CI. When workflow checks are configured, `origin` must have exactly one fetch URL and one push URL, both pointing to the same GitHub repository. Document the shared 900-second workflow timeout, including on resume, and clarify that `release.workflow_timeout_seconds` must be a positive integer even when no workflows are configured. Timeout diagnostics report pending workflows, their last observed statuses, and available run links. Maintainer saves the prepared commit, tag, title, notes, and repository resolved by the GitHub CLI before pushing the branch, so operators can use `php vendor/bin/maintainer release:create --resume`, optionally with `--no-interaction`, after a branch push, workflow wait, tag push, or publication failure.
+
 ## [1.9.0] - 2026-12-11
 
 ### Documentation
