@@ -440,16 +440,16 @@
         },
         {
             "name": "artisan-toolbox/maintainer",
-            "version": "1.14.8",
+            "version": "1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/maintainer.git",
-                "reference": "2cda2427f61fca0a2e476db8d092927d844def15"
+                "reference": "98bb884440f3416d645faedf4299b15eddb8061f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/maintainer/zipball/2cda2427f61fca0a2e476db8d092927d844def15",
-                "reference": "2cda2427f61fca0a2e476db8d092927d844def15",
+                "url": "https://api.github.com/repos/artisan-toolbox/maintainer/zipball/98bb884440f3416d645faedf4299b15eddb8061f",
+                "reference": "98bb884440f3416d645faedf4299b15eddb8061f",
                 "shasum": ""
             },
             "require": {
@@ -464,7 +464,7 @@
                 "larastan/larastan": "^v3.10.0",
                 "laravel-zero/foundation": "^13.23",
                 "laravel-zero/framework": "^13.0",
-                "laravel/ai": "^v0.10.3",
+                "laravel/ai": "^0.11.3",
                 "laravel/pint": "^1.30.4",
                 "laravel/prompts": "^0.3.22",
                 "league/commonmark": "^2.7",
@@ -521,8 +521,8 @@
                 "issues": "https://github.com/artisan-toolbox/maintainer/issues",
                 "source": "https://github.com/artisan-toolbox/maintainer"
             },
-            "time": "2026-12-03T17:41:23+00:00",
-            "published-time": "2026-12-03T17:53:43+00:00"
+            "time": "2026-12-15T13:09:38+00:00",
+            "published-time": "2026-12-15T13:23:22+00:00"
         },
         {
             "name": "artisan-toolbox/mosaicast",

@@ -46,6 +46,7 @@ return [
     ],
     'release' => [
         'workflow' => null,
+        'workflow_timeout_seconds' => 900,
     ],
     'quality' => [
         'fix' => [
@@ -82,7 +83,7 @@ return [
                 <DocsLink :href="publishingHref">Publish Configuration</DocsLink>
                 to create these files with per-file overwrite protection.
             </p>
-            <p>Maintainer 1.14.0 publishes this configuration by default.</p>
+            <p>Maintainer 1.15.0 publishes this configuration by default.</p>
             <CodeExample
                 label="Default Maintainer configuration"
                 language="php"
@@ -127,9 +128,17 @@ return [
                 release commit. Prefer filenames to identify workflows.
             </p>
             <p>
-                In Maintainer 1.14.7 and later, <strong>Commit and release</strong> also requires
-                these workflows to pass on the exact work commit before version selection.
-                Maintainer 1.14.8 and later requires at least one workflow for this command.
+                Starting with Maintainer 1.15.0,
+                <code>release.workflow_timeout_seconds</code> defaults to <code>900</code> seconds.
+                The value must be a positive integer, even when no workflows are configured. All
+                required workflows share this wait, and the setting also applies when resuming a
+                prepared release.
+            </p>
+            <p>
+                These rules apply to both a standalone release and
+                <strong>Commit and release</strong>. When <code>release.workflow</code> is
+                <code>null</code> or missing, Maintainer proceeds to publication after the branch
+                push.
             </p>
         </ProseSection>
     </div>

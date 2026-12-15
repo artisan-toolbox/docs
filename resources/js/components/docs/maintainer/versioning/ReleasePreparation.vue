@@ -40,37 +40,38 @@ const integrationHref = computed(
                 for the version class, lifecycle hooks, and managed README header.
             </p>
         </ProseSection>
-        <ProseSection id="check-the-work-commit" title="Check the work commit before release">
+        <ProseSection id="check-the-work-commit" title="Commit and release with one branch push">
             <p>
-                This workflow is available in Maintainer 1.14.7 and later. To use it, configure
-                <DocsLink href="#release-workflow">required push workflows</DocsLink> under
-                <code>release.workflow</code>. Choose <strong>Commit and release</strong> from the
-                commit menu or after interactive quality checks. You can also run
+                In Maintainer 1.15.0, choose <strong>Commit and release</strong> from the commit
+                menu or after interactive quality checks. You can also run
                 <code>php vendor/bin/maintainer commit --release</code> from the project root.
+                Select all pending changes so release preparation starts with a clean working tree.
+            </p>
+            <ol>
+                <li>Maintainer creates the work commit locally.</li>
+                <li>
+                    Choose the version and review the changelog and release notes. Maintainer offers
+                    to run the configured local checks after updating the release files.
+                </li>
+                <li>
+                    Maintainer creates a separate release commit and pushes both commits together.
+                    If you configured
+                    <DocsLink href="#release-workflow">required workflows</DocsLink>, they must pass
+                    on the release commit before Maintainer pushes its tag.
+                </li>
+            </ol>
+            <p>
+                If preparation fails before the release commit, the work commit stays local. Fix the
+                problem and run <code>php vendor/bin/maintainer release:create</code>. If the push,
+                a required workflow, or publication fails after Maintainer saves the prepared
+                release, follow the <DocsLink href="#release-workflow">resume steps</DocsLink>.
             </p>
             <p>
-                Maintainer pushes the work commit and waits for every required workflow to pass on
-                that exact commit SHA. Maintainer opens the version picker and prepares the release
-                files only after the workflows pass. It then pushes the separate release commit and
-                waits for the same required workflows to pass on that commit's SHA before tagging or
-                publishing. All required workflows share one 15-minute wait per commit.
-            </p>
-            <p>
-                If the first wait fails, Maintainer keeps the work commit and the pending release
-                request. Rerun any failed workflows for that commit as needed. Stay on the same
-                branch with that commit at <code>HEAD</code> and a clean working tree. Choose
-                <strong>Versioning › GitHub releases</strong> and confirm the resume prompt, or run
-                <code>php vendor/bin/maintainer release:create --resume</code> interactively from
-                the project root. Maintainer resumes the first stage without creating another work
-                commit. After the workflows pass, select a version and review the release in the
-                terminal.
-            </p>
-            <p>
-                Maintainer 1.14.8 and later requires a workflow for
-                <strong>Commit and release</strong>. If <code>release.workflow</code> is
-                <code>null</code> or missing, Maintainer keeps the local work commit and stops
-                before preparing a release. Configure the required workflows before starting the
-                release.
+                Maintainer 1.14.8 requires CI for this action and waits twice, once for the work
+                commit and once for the release commit. If Maintainer 1.14.7 or 1.14.8 saved a
+                pending work commit, upgrade to 1.15.0 and run
+                <code>php vendor/bin/maintainer release:create --resume</code> from the same clean
+                branch and commit.
             </p>
         </ProseSection>
         <ProseSection id="find-the-release-baseline" title="Find the release baseline">

@@ -38,17 +38,13 @@ import ProseSection from '@/components/docs/ProseSection.vue';
                 Maintainer reuses completed diff summaries, changelog batches, and notes from the
                 local Git directory when the request inputs, provider, and model match. Review the
                 release through the usual prompts. Maintainer clears the saved AI results after it
-                records a prepared release or publishes directly.
+                records a prepared release.
             </p>
             <p>
-                For a release that requires GitHub Actions, Maintainer keeps the prepared commit and
-                reviewed notes once it records them. Run
+                Starting with Maintainer 1.15.0, Maintainer keeps the prepared commit and reviewed
+                notes once it records them, including for releases without required workflows. Run
                 <code>php vendor/bin/maintainer release:create --resume</code> from that commit if
-                the push, workflow wait, or publication fails.
-            </p>
-            <p>
-                After a successful push, Maintainer does not attempt local rollback because local
-                changes cannot safely undo remote state.
+                the branch push, workflow wait, tag push, or publication fails.
             </p>
         </ProseSection>
     </div>

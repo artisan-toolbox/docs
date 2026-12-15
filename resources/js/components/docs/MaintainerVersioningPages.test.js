@@ -62,7 +62,7 @@ const guideCases = [
         slug: 'maintainer/versioning/releases',
         headings: [
             [2, 'Requirements', 'requirements'],
-            [2, 'Check the work commit before release', 'check-the-work-commit'],
+            [2, 'Commit and release with one branch push', 'check-the-work-commit'],
             [2, 'Find the release baseline', 'find-the-release-baseline'],
             [2, 'Version transitions', 'version-transitions'],
             [2, 'Release workflow', 'release-workflow'],
@@ -71,7 +71,7 @@ const guideCases = [
         ],
         examples: [
             'vendor/bin/maintainer release:create',
-            "<?php\n\nreturn [\n    'release' => [\n        'workflow' => ['tests.yml', 'coverage.yml'],\n    ],\n];",
+            "<?php\n\nreturn [\n    'release' => [\n        'workflow' => ['tests.yml', 'coverage.yml'],\n        'workflow_timeout_seconds' => 1800,\n    ],\n];",
             '{\n  "maintainer": {\n    "syncVersion": true\n  }\n}',
         ],
         languages: ['bash', 'php', 'json'],
@@ -239,8 +239,8 @@ describe('Maintainer Versioning guides', () => {
             'Commit and release before selecting files.',
             'Versioning › New Git commit',
             'commit --no-release',
-            'required GitHub Actions workflows before publishing the tag.',
-            'exact work commit before version selection',
+            'One branch push sends both commits.',
+            'Configured workflows must pass on the release commit before the tag is pushed.',
             'complete working-tree contents',
             'previously staged files that are not selected remain in the working tree but become unstaged',
             'ai.providers.commit_message',
@@ -303,7 +303,7 @@ describe('Maintainer Versioning guides', () => {
             'inserts a missing version as the first property in package.json.',
             'If the property already exists, Maintainer updates it in place.',
             'Omit the setting or set it to false to keep the confirmation prompt.',
-            'rolls back the changes',
+            'aborts the release and restores the working tree',
             'Automatic fixes run after CHANGELOG.md is written',
             'defaulting to yes',
             'restores the original worktree',
@@ -327,37 +327,36 @@ describe('Maintainer Versioning guides', () => {
             'run php vendor/bin/maintainer release:create again from the same project',
             'completed diff summaries, changelog batches, and notes from the local Git directory',
             'SIGTERM performs the same rollback and exits with status 143',
-            'After a successful push, Maintainer does not attempt local rollback',
+            'including for releases without required workflows',
         ]) {
             expect(text).toContain(phrase);
         }
         const steps = render(guideCases[3]).findAll('ol li');
-        expect(steps.slice(-3).map((step) => step.text())).toEqual([
-            'pushes the commit to origin;',
-            'waits for all required GitHub Actions workflows;',
+        expect(steps.slice(-4).map((step) => step.text())).toEqual([
+            'pushes the release branch to origin;',
+            'waits for any required GitHub Actions workflows on the release commit;',
+            'pushes the tag after any required workflows pass;',
             'publishes with gh release create.',
         ]);
     });
 
-    it('explains both workflow waits and how to resume each stage', () => {
+    it('explains the single branch push and recovery for the release commit', () => {
         const wrapper = render(guideCases[3]);
         const workCommit = wrapper.get('[aria-labelledby="check-the-work-commit"]').text();
         const releaseCommit = wrapper.get('[aria-labelledby="release-workflow"]').text();
 
-        expect(workCommit).toContain('Maintainer 1.14.7 and later');
+        expect(workCommit).toContain('In Maintainer 1.15.0');
         expect(workCommit).toContain('php vendor/bin/maintainer commit --release');
-        expect(workCommit).toContain('only after the workflows pass');
-        expect(workCommit).toContain("that commit's SHA before tagging or publishing");
-        expect(workCommit).toContain('one 15-minute wait per commit');
-        expect(workCommit).toContain('same branch with that commit at HEAD');
+        expect(workCommit).toContain('creates the work commit locally');
+        expect(workCommit).toContain('pushes both commits together');
         expect(workCommit).toContain(
-            'php vendor/bin/maintainer release:create --resume interactively',
+            'must pass on the release commit before Maintainer pushes its tag',
         );
-        expect(workCommit).toContain('without creating another work commit');
-        expect(workCommit).toContain('If release.workflow is null or missing');
-        expect(workCommit).toContain(
-            'keeps the local work commit and stops before preparing a release',
-        );
+        expect(workCommit).toContain('php vendor/bin/maintainer release:create --resume');
+        expect(releaseCommit).toContain('Maintainer pushes the tag at the prepared commit');
+        expect(releaseCommit).toContain('release.workflow_timeout_seconds');
+        expect(releaseCommit).toContain('one 900-second wait by default');
+        expect(releaseCommit).toContain('the version in packages[""]');
         expect(releaseCommit).toContain('check the 20 most recent runs');
         expect(releaseCommit).toContain(
             'The most recent push run for the exact commit and branch must pass.',

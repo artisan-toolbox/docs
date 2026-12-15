@@ -36,8 +36,16 @@ const example1 = 'vendor/bin/maintainer';
                 language="bash"
                 :code="example1" />
             <p>
-                Starting in Maintainer 1.14.3, the menu shows a five-line wordmark with the version
-                on the middle line. Narrow terminals get a single-line header.
+                Starting with Maintainer 1.15.0, the frame centers the monogram, the running
+                version, and the slogan “Check it. Ship it.” above the main menu. The monogram turns
+                when the menu opens in a supported terminal. You can select an option during the
+                animation. The header stays static on later menu screens. The frame aligns with the
+                standard menu box in terminals at least 66 columns wide. Below that width, the
+                header shows the name and version on one line.
+            </p>
+            <p>
+                Maintainer 1.14.3 through 1.14.8 show a five-line wordmark with the version on the
+                middle line. Narrow terminals also use a one-line header in those versions.
             </p>
             <p>
                 Press <code>Ctrl+C</code> inside a submenu to return to <strong>Main Menu</strong>.

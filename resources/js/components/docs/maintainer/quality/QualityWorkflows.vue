@@ -54,21 +54,10 @@ vendor/bin/maintainer quality:check --tool=vite-plus-test`;
                 because release preparation requires a clean working tree.
             </p>
             <p>
-                Starting with Maintainer 1.14.6, the release workflow reads the current
-                <code>release.workflow</code> setting after the work commit. Maintainer waits for
-                the configured workflows to pass on the prepared release commit before publishing
-                its tag.
-            </p>
-            <p>
-                In Maintainer 1.14.7 and later, when you choose
-                <strong>Commit and release</strong> with <code>release.workflow</code> configured,
-                Maintainer also pushes the work commit and waits for the required workflows to pass
-                on its exact SHA before asking for the release version.
-            </p>
-            <p>
-                Starting with Maintainer 1.14.8, configure at least one required workflow before
-                choosing <strong>Commit and release</strong>. Without that setting, Maintainer keeps
-                the local work commit and stops before preparing the release.
+                Starting with Maintainer 1.15.0, the release workflow offers to run local checks
+                again after it updates the version and changelog. It then sends the work and release
+                commits in one branch push and waits for any workflows listed in
+                <code>release.workflow</code> on the release commit before pushing its tag.
             </p>
             <h3
                 id="github-actions"

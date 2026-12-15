@@ -92,17 +92,16 @@ const example3 = 'vendor/bin/maintainer push --branch=1.x --yes --no-interaction
             <p>
                 When you choose <strong>Commit and release</strong>, the release workflow starts
                 after the commit succeeds. Select all pending changes so the release starts with a
-                clean working tree. In Maintainer 1.14.6, the release workflow handles the push and
-                waits for any required GitHub Actions workflows before publishing the tag.
+                clean working tree.
             </p>
             <p>
-                In Maintainer 1.14.7 and later, if you configure <code>release.workflow</code>, the
-                required workflows must also pass on the exact work commit before version selection.
-                Follow
+                Starting with Maintainer 1.15.0, the release workflow keeps the work commit local
+                until it prepares the release commit. One branch push sends both commits. Configured
+                workflows must pass on the release commit before the tag is pushed. Follow the
                 <DocsLink :href="`${releasesHref}#check-the-work-commit`"
-                    >Check the work commit before release</DocsLink
+                    >combined release workflow</DocsLink
                 >
-                to see when each commit is pushed and how to resume a failed wait.
+                to see how to prepare the release and resume publication.
             </p>
             <p>
                 Use <code>commit --release</code> in Maintainer 1.14.0 or later to select the

@@ -77,6 +77,7 @@ return [
     ],
     'release' => [
         'workflow' => null,
+        'workflow_timeout_seconds' => 900,
     ],
     'quality' => [
         'fix' => [

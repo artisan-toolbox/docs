@@ -7,6 +7,7 @@ const requiredWorkflows = String.raw`<?php
 return [
     'release' => [
         'workflow' => ['tests.yml', 'coverage.yml'],
+        'workflow_timeout_seconds' => 1800,
     ],
 ];`;
 
@@ -24,7 +25,7 @@ const automaticPackageVersion = String.raw`{
             <ol class="flex list-decimal flex-col gap-3 pl-5">
                 <li>
                     writes the selected version to the PHP version constant and can sync the root
-                    <code>package.json</code>;
+                    <code>package.json</code> and tracked <code>package-lock.json</code>;
                 </li>
                 <li>runs the optional before-versioning callback;</li>
                 <li>builds context from commits and the diff since the baseline;</li>
@@ -41,10 +42,19 @@ const automaticPackageVersion = String.raw`{
                 <li>stages the generated and automatically formatted files;</li>
                 <li>optionally opens an HTML review of the proposal;</li>
                 <li>creates <code>chore(release): prepare VERSION</code>;</li>
-                <li>pushes the commit to <code>origin</code>;</li>
-                <li>waits for all required GitHub Actions workflows;</li>
+                <li>saves the prepared commit, tag, title, and notes for recovery;</li>
+                <li>pushes the release branch to <code>origin</code>;</li>
+                <li>waits for any required GitHub Actions workflows on the release commit;</li>
+                <li>pushes the tag after any required workflows pass;</li>
                 <li>publishes with <code>gh release create</code>.</li>
             </ol>
+            <p>
+                Starting with Maintainer 1.15.0, if <code>release.workflow</code> is
+                <code>null</code> or missing, Maintainer pushes the tag at the prepared commit
+                immediately after the branch push. The branch goes to <code>origin</code>. The tag
+                and release go to the repository resolved by GitHub CLI, which Maintainer saves with
+                the prepared release.
+            </p>
             <p>
                 After publication, Maintainer runs the optional after-versioning callback. Alpha and
                 beta versions use GitHub's prerelease flag. Maintainer creates a changelog if needed
@@ -61,8 +71,9 @@ const automaticPackageVersion = String.raw`{
             <p>
                 Set <code>release.workflow</code> in <code>config/maintainer.php</code> to a
                 workflow filename such as <code>tests.yml</code>. The workflow must run on pushes to
-                the release branch. Maintainer waits for success on the exact prepared commit before
-                publishing a tag for that commit.
+                the release branch. Set a single fetch URL and push URL for <code>origin</code>
+                that point to the same GitHub repository. Maintainer waits for success on the exact
+                prepared commit before pushing its tag.
             </p>
             <p>
                 Maintainer 1.14.0 accepts a list of required workflows. If coverage runs in its own
@@ -82,6 +93,14 @@ const automaticPackageVersion = String.raw`{
                 successful result from that job.
             </p>
             <p>
+                Starting with Maintainer 1.15.0, the workflows share one 900-second wait by default.
+                Set
+                <code>release.workflow_timeout_seconds</code> to a positive integer to change it.
+                The example above gives both workflows 30 minutes in total. If the wait expires,
+                Maintainer reports the pending workflows, their last observed status, and links to
+                the runs it found.
+            </p>
+            <p>
                 During the wait, Maintainer shows the workflow, branch, commit, elapsed time, and
                 run link when it becomes available. It reports whether GitHub has created the run,
                 queued it, started it, or finished it. When GitHub provides job details, Maintainer
@@ -93,14 +112,14 @@ const automaticPackageVersion = String.raw`{
                 recent push run for the exact commit and branch must pass.
             </p>
             <p>
-                If the wait or publication fails, stay on the release branch with the prepared
-                commit at <code>HEAD</code>. Choose
+                If the branch push, workflow wait, tag push, or publication fails, stay on the
+                release branch with the prepared commit at <code>HEAD</code>. Choose
                 <strong>Versioning › GitHub releases</strong> from the menu. Maintainer shows the
                 pending version and asks whether to resume. To resume directly, run
                 <code>php vendor/bin/maintainer release:create --resume</code>. Rerun the workflows
                 for that commit if the runner or network interrupted CI. If CI found a defect, fix
-                it and prepare a new release commit. The required workflows share a 15-minute wait.
-                Maintainer reuses the reviewed title and notes when resuming. For a prepared
+                it and prepare a new release commit. This recovery also works for releases without
+                required workflows. Maintainer reuses the reviewed title and notes. For a prepared
                 release, you can combine <code>--resume</code> with <code>--no-interaction</code>.
             </p>
             <p>
@@ -109,9 +128,12 @@ const automaticPackageVersion = String.raw`{
                 default. The default answer is no. If you accept, Maintainer sets the top-level
                 <code>version</code> field to the exact release version, such as
                 <code>1.2.0-beta.1</code>. The update runs before the before-versioning callback and
-                becomes part of the release commit. The prompt covers only
-                <code>package.json</code>. If the manifest is invalid or the write fails, Maintainer
-                aborts the release and rolls back the changes.
+                becomes part of the release commit. Starting with Maintainer 1.15.0, the same choice
+                updates a regular root <code>package-lock.json</code> tracked by Git. Maintainer
+                updates its top-level version and the version in <code>packages[""]</code> when that
+                entry exists. The dependency versions stay as recorded in the lockfile. If either
+                file is invalid or the write fails, Maintainer aborts the release and restores the
+                working tree.
             </p>
             <p>
                 Maintainer 1.14.0 inserts a missing <code>version</code> as the first property in
