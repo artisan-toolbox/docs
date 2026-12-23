@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.2] - 2026-12-23
+
+### Documentation
+
+- **Document Core 1.7.0 utilities** (`d2ec30a`)
+  Adds four guides and links them from the Core overview. The key-value guide explains how to reshape arrays and objects, preserve or alias fields, and convert backed enums into filterable, sortable option lists. The number-formatting guide covers localized currency spelling, including Spanish labels and translation overrides, and rounding to a multiple with optional bounds. The string-formatting guide shows static and fluent calls for character masks and personal names, including UTF-8 input, partial masks, and name particles. The regex guide demonstrates format validation, ordered hashtag extraction, and character filtering through the facade or injectable service. The documentation app now requires artisan-toolbox/core ^1.7.0, and the guides identify which features require Intl or BCMath. The Brazilian Values guide also documents Spanish validation messages for the es locale. Feature tests verify the guide pages, navigation order, installed-version labels, Composer install commands, and documented examples. The app also scopes parse5 ^8.1.1 overrides to @lit-labs/ssr and @parse5/tools to address GHSA-wp8c-jm64-5g84, without affecting the separate Front Awesome lockfile or removing the npm audit check. No application API migration is documented.
+
 ## [Unreleased]
 
 ### Documentation
