@@ -19,6 +19,10 @@ import { expectLegacyLinks } from './front-awesome/legacyParity';
 const allowedExtraLinks = {
     core: [
         { slug: 'core/installation', text: 'Install Core' },
+        { slug: 'core/key-value', text: 'Build key/value lists' },
+        { slug: 'core/number-formatting', text: 'Spell and round numbers' },
+        { slug: 'core/string-formatting', text: 'Format strings' },
+        { slug: 'core/regex', text: 'Validate and filter text' },
         { slug: 'core/brazilian-values', text: 'Validate Brazilian documents and phone numbers' },
         { slug: 'core/s3-versioning', text: 'Enable or suspend S3 bucket versioning' },
     ],
@@ -198,6 +202,10 @@ describe('Core, Dump to Console, and Mosaicast documentation', () => {
                 );
             if (fixture.slug === 'core') {
                 extraParagraphs.push(
+                    'Build key/value lists. Convert collection and enum data into structured options.',
+                    'Spell and round numbers. Spell currency amounts and round decimal values.',
+                    'Format strings. Apply masks and format personal names.',
+                    'Validate and filter text. Check common formats and extract characters or hashtags.',
                     'Validate Brazilian documents and phone numbers with typed values and Laravel rules.',
                     'Enable or suspend S3 bucket versioning from Artisan with a Laravel S3 disk.',
                     'Run the checks from the Core checkout with PHP 8.5 or 8.6, Composer, and Git. The distribution check also needs the PHP Zip extension and access to the Composer dependency registry.',

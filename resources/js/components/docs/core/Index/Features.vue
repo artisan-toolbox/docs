@@ -23,6 +23,34 @@ defineProps({ navigation: { type: Array, required: true } });
             </li>
             <li>
                 <p>
+                    <DocsLink :href="findNavigationItem(navigation, 'core/key-value').href"
+                        >Build key/value lists</DocsLink
+                    >. Convert collection and enum data into structured options.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <DocsLink :href="findNavigationItem(navigation, 'core/number-formatting').href"
+                        >Spell and round numbers</DocsLink
+                    >. Spell currency amounts and round decimal values.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <DocsLink :href="findNavigationItem(navigation, 'core/string-formatting').href"
+                        >Format strings</DocsLink
+                    >. Apply masks and format personal names.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <DocsLink :href="findNavigationItem(navigation, 'core/regex').href"
+                        >Validate and filter text</DocsLink
+                    >. Check common formats and extract characters or hashtags.
+                </p>
+            </li>
+            <li>
+                <p>
                     <DocsLink
                         :href="findNavigationItem(navigation, 'core/multi-domain-inertia').href"
                         >Multi-domain Inertia visits</DocsLink

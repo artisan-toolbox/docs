@@ -46,7 +46,7 @@ test('orders package guides by learning prerequisites rather than their titles',
     expect(packageGuideSlugs($package))->toBe(array_map(fn (string $guide): string => $package.'/'.$guide, $guides));
 })->with([
     'maintainer' => ['maintainer', ['installation', 'configuration', 'ci', 'versioning', 'deployment', 'commands', 'development']],
-    'core' => ['core', ['installation', 'conditional-arrays', 'multi-domain-inertia', 'translated-attributes', 'brazilian-values', 's3-versioning']],
+    'core' => ['core', ['installation', 'conditional-arrays', 'key-value', 'number-formatting', 'string-formatting', 'regex', 'multi-domain-inertia', 'translated-attributes', 'brazilian-values', 's3-versioning']],
     'filoquent' => ['filoquent', ['installation', 'how-it-works', 'files', 'storage', 'configuration', 'development']],
     'dump-to-console' => ['dump-to-console', ['installation', 'usage']],
     'mosaicast' => ['mosaicast', ['installation', 'vue-plugin', 'inertia-delivery', 'session-channels', 'roadmap']],

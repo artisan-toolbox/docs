@@ -6,6 +6,36 @@ import { join, resolve } from 'node:path';
 import { afterEach, expect, test } from 'vite-plus/test';
 import { checkAuditResult, evaluateAudit } from './check-npm-audit.mjs';
 
+test('the patched HTML parser remains compatible with both Lit SSR dependencies', () => {
+    const program = `
+        import assert from 'node:assert/strict';
+        import { createRequire } from 'node:module';
+        import { pathToFileURL } from 'node:url';
+        import { render } from '@lit-labs/ssr';
+        import { html } from 'lit';
+        import { createElement, createTextNode } from '@parse5/tools';
+
+        for (const consumer of ['@lit-labs/ssr', '@parse5/tools']) {
+            const require = createRequire(import.meta.resolve(consumer));
+            const parser = await import(pathToFileURL(require.resolve('parse5')));
+            const input = String.fromCharCode(0xdc00, 0xdc00);
+            assert.equal(parser.serialize(parser.parseFragment(input)), input);
+        }
+
+        assert.equal(createElement('p', {title: 'Example'}).attrs[0].value, 'Example');
+        assert.equal(createTextNode('Hello').value, 'Hello');
+        const rendered = [...render(html\`<p title=\${'A&B'}>\${'<unsafe>'}</p>\`)].join('');
+        assert(rendered.includes('title="A&amp;B"'));
+        assert(rendered.includes('&lt;unsafe&gt;'));
+    `;
+    const execution = spawnSync(process.execPath, ['--input-type=module', '-e', program], {
+        encoding: 'utf8',
+    });
+
+    expect(execution.stderr).toBe('');
+    expect(execution.status).toBe(0);
+});
+
 const now = new Date('2026-11-18T03:00:00Z');
 const advisory = {
     name: 'picomatch',

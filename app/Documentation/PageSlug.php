@@ -6,9 +6,13 @@ use App\Documentation\Pages\ChoosePackagePage;
 use App\Documentation\Pages\CoreBrasilianValuesPage;
 use App\Documentation\Pages\CoreConditionalArraysPage;
 use App\Documentation\Pages\CoreInstallationPage;
+use App\Documentation\Pages\CoreKeyValuePage;
 use App\Documentation\Pages\CoreMultiDomainInertiaPage;
+use App\Documentation\Pages\CoreNumberFormattingPage;
 use App\Documentation\Pages\CorePage;
+use App\Documentation\Pages\CoreRegexPage;
 use App\Documentation\Pages\CoreS3VersioningPage;
+use App\Documentation\Pages\CoreStringFormattingPage;
 use App\Documentation\Pages\CoreTranslatedAttributesPage;
 use App\Documentation\Pages\DapterAccessPage;
 use App\Documentation\Pages\DapterActionDeclarationsPage;
@@ -198,6 +202,10 @@ enum PageSlug: string
     case Core = 'core';
     case CoreInstallation = 'core/installation';
     case CoreConditionalArrays = 'core/conditional-arrays';
+    case CoreKeyValue = 'core/key-value';
+    case CoreNumberFormatting = 'core/number-formatting';
+    case CoreStringFormatting = 'core/string-formatting';
+    case CoreRegex = 'core/regex';
     case CoreMultiDomainInertia = 'core/multi-domain-inertia';
     case CoreTranslatedAttributes = 'core/translated-attributes';
     case CoreBrasilianValues = 'core/brazilian-values';
@@ -490,6 +498,10 @@ enum PageSlug: string
             self::DapterDevelopment => new DapterDevelopmentPage,
             self::Core => new CorePage,
             self::CoreConditionalArrays => new CoreConditionalArraysPage,
+            self::CoreKeyValue => new CoreKeyValuePage,
+            self::CoreNumberFormatting => new CoreNumberFormattingPage,
+            self::CoreStringFormatting => new CoreStringFormattingPage,
+            self::CoreRegex => new CoreRegexPage,
             self::CoreMultiDomainInertia => new CoreMultiDomainInertiaPage,
             self::CoreTranslatedAttributes => new CoreTranslatedAttributesPage,
             self::CoreBrasilianValues => new CoreBrasilianValuesPage,

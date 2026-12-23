@@ -104,6 +104,11 @@ const phoneTypes = [
                     digits. The rules accept strings, preserving leading zeros in the input.
                 </p>
                 <p>
+                    Core provides English validation messages. Core 1.7.0 adds Spanish messages for
+                    the
+                    <code>es</code> application locale.
+                </p>
+                <p>
                     To customize the rule messages, set
                     <code>document</code> or <code>phone</code> in
                     <code>lang/vendor/core/&lt;locale&gt;/validation.php</code>. Include

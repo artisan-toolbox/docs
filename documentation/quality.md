@@ -32,6 +32,20 @@ high, and critical advisories, failed npm commands, registry errors, and unsuppo
 or inconsistent reports. Low and informational advisories retain npm's existing
 threshold behavior. GitHub Actions runs this command after `npm ci`.
 
+### Patched HTML parser dependency
+
+Web Awesome 3.16.0 depends on Lit SSR 4.1.0, which still declares parse5 7.x.
+[GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+affects parse5 versions before 8.1.1. The documentation application uses scoped
+npm overrides for Lit SSR and `@parse5/tools` to install parse5 8.1.1 or later
+within the 8.x series. Both consumers import the same public ESM parser APIs.
+The regression test in `scripts/check-npm-audit.test.mjs` exercises both parser
+instances and verifies that Lit SSR still escapes HTML and attributes.
+
+Remove the overrides when Lit SSR and its parser tools declare a dependency on
+a patched parse5 release. Run `npm ci`, `npm run audit:check`, and the complete
+documentation checks before accepting that change.
+
 ### Temporary picomatch exception
 
 The approved exception accepts only
@@ -1729,3 +1743,47 @@ The navigation checks cover the retained URLs, the grouped Filoquent guides,
 and the shared Font Awesome icon for the lifecycle page. Font Awesome
 returned the registered SVG for the public site origin. The loopback
 Chromium session did not confirm rendering of that external icon.
+
+### Published Core 1.7.0 on 2026-12-23
+
+The documentation application installs the published Core 1.7.0 archive from
+Packagist. The beginner journey starts in a Laravel 13 application with PHP
+8.5 or later. Install Core through Composer before running the conditional
+array example. Its expected and observed result is `['name' => 'Ada']`.
+Continue to the Conditional arrays guide, or use the new key/value, number
+formatting, string formatting, and Regex guides. The guides use the same
+registered package headers, installation recipes, navigation, and code examples
+as the previous guides. They identify Core 1.7.0 as their minimum version and
+explain the feature-specific Intl and BCMath requirements.
+
+The Core upgrade used `composer require artisan-toolbox/core:^1.7.0
+--minimal-changes --no-scripts`. The subsequent compatible dependency refresh
+updated Laravel to 13.49.0, Fortify to 1.45.0, Reverb to 1.15.0, Boost to 2.11.2,
+Pest to 5.4.0, Larastan to 3.16.0, PHPStan to 2.4.1, and their resolved
+transitive dependencies. Rector 2.9.2 failed while resolving generic PHPDoc
+aliases against PHPStan 2.4.1. Updating Rector to 2.9.4 within the declared
+constraint resolved the failure without changing the Rector configuration.
+The other direct Artisan Toolbox package versions were already current within
+their declared constraints. Composer reported no security advisories, and its
+lock uses portable archive locations.
+
+After Composer, `npm ci --ignore-scripts --no-audit --no-fund` refreshed the
+Composer-delivered frontend packages. The parse5 advisory was resolved with the
+scoped overrides described above. A fresh `npm ci` and `npm run audit:check`
+passed with Node 24.24.0. The separate Front Awesome package lock still
+contains parse5 7.3.0. The documentation application override applies to its own
+root installation only.
+
+The public examples are exercised by `CoreUtilityExamplesTest.php` against the
+installed release. Chromium displayed the Core overview, installation recipe,
+and all four new guides at 390 and 1440 pixels, including the 1.7.0 version and
+installation command. The workspace workflow lint, shared standards,
+portable Composer lock, production assets, search index, and the complete
+`composer ci:check` passed. On PHP 8.5.14 and Node 24.24.0, the quality check
+ran 1,096 PHP tests and 1,375 frontend tests, with Rector and all six
+Maintainer checks successful.
+The full `npm run test:browser` command completed successfully using Chromium,
+Reverb, an isolated Redis instance, and a disposable SQLite application database
+on loopback. The optional PostgreSQL comparison branches were unavailable, as
+expected with the default disabled configuration. All four Core utility routes
+and their installation prerequisites were verified against the published package.

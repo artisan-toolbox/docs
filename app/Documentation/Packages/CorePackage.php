@@ -13,7 +13,7 @@ final readonly class CorePackage extends Package
         parent::__construct(
             id: 'core',
             title: 'Core',
-            summary: 'Use focused Laravel helpers that do not need separate packages, including conditional arrays and translated attributes.',
+            summary: 'Use focused Laravel helpers for conditional arrays, enum and collection options, number and string formatting, and translated attributes.',
             version: '1.x',
             overview: PageSlug::Core,
             documentedVersion: InstallationCommands::composerVersion('artisan-toolbox/core'),

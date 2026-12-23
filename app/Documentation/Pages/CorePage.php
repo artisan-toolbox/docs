@@ -16,7 +16,7 @@ final readonly class CorePage extends Page
             slug: self::SLUG,
             component: 'docs/core/Index',
             title: 'Core',
-            description: 'Focused Laravel helpers for conditional arrays, translated model attributes, and cross-domain Inertia visits.',
+            description: 'Focused Laravel helpers for conditional arrays, enum and collection options, number and string formatting, validation, and translated model attributes.',
             sourcePath: 'resources/js/pages/docs/core/Index.vue',
             package: new CorePackage,
         );

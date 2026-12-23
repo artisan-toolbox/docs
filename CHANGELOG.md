@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+- Document the published Core 1.7.0 release and install its Composer archive. Add guides for enum and collection key/value lists, number and string formatting, and Regex validation and character filtering. Document Spanish currency labels and Brazilian validation messages.
+- Refresh the compatible Laravel and testing dependencies and install the patched parse5 8.1.1 dependency for Lit SSR and its parser tools. Verify their integration and retain the frontend audit gate.
+
 ## [1.9.1] - 2026-12-15
 
 ### Documentation
