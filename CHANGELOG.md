@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.3] - 2026-12-28
+
+### Documentation
+
+- **Document the stable Filoquent 1.0.0 release** (`4fb2740`)
+  Marks Filoquent 1.0.0 as Stable in the catalog, switches the site's Composer requirement from the beta series to stable 1.x, and updates the installation guide to pin `artisan-toolbox/filoquent:1.0.0`. The guides clarify that field storage options on `AsFile::using()` and `#[File]`, along with dashboard controls, are stable despite preview wording in the bundled Boost skill. Installations upgrading from beta.10 need no new migrations if they already use maintenance tables and managed UUID indexes. Customized dashboard views must pass the filtered `total` to each report and retain `$activeConnection` for temporary-link forms. Older upload-ledger or Redis recovery-journal deployments must migrate each writer, add managed UUID indexes, and replace scheduled `filoquent:resolve-pending` calls with the maintenance workflow before resuming cleanup. Tests now check the Stable labels and the supported version range (`>=1.0.0`, `<2.0.0`), verify the quarantine temporary-link route for a 64-character ID, and retain coverage for exact-version installation commands and maintenance command help.
+
 ## [1.9.2] - 2026-12-23
 
 ### Documentation
