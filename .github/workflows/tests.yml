@@ -54,7 +54,7 @@ jobs:
         run: php scripts/check-distribution.php
 
       - name: Set up CI dependencies
-        uses: artisan-toolbox/maintainer@2cda2427f61fca0a2e476db8d092927d844def15 # 1.14.8
+        uses: artisan-toolbox/maintainer@98bb884440f3416d645faedf4299b15eddb8061f # 1.15.0
         with:
           php-version: ${{ matrix.php }}
           php-extensions: bcmath, gd, intl, pdo_sqlite, redis, zip
