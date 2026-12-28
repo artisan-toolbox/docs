@@ -7,7 +7,7 @@ use Composer\InstalledVersions;
 use Illuminate\Support\Facades\Artisan;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('registers Filoquent beta status with installation before reference and development', function () {
+test('registers stable Filoquent with installation before reference and development', function () {
     $this->withoutVite();
     $package = 'artisan-toolbox/filoquent';
     $version = InstallationCommands::composerVersion($package);
@@ -17,7 +17,7 @@ test('registers Filoquent beta status with installation before reference and dev
     $this->get('/docs/filoquent')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('docs/filoquent/Index')
         ->where('page.package.id', 'filoquent')
-        ->where('page.package.stability', 'Beta')
+        ->where('page.package.stability', 'Stable')
         ->where('page.package.documentedVersion', $version)
         ->where('page.package.installedVersion', $version)
         ->where('page.package.installationSource', $source)
@@ -48,14 +48,17 @@ test('registers the health audit as a discoverable guide before cleanup', functi
         ->component('docs/filoquent/Health')
         ->where('page.title', 'Check stored file health')
         ->where('page.package.id', 'filoquent')
-        ->where('page.package.stability', 'Beta')
+        ->where('page.package.stability', 'Stable')
     );
 
     expect(PageSlug::FiloquentHealth->parent())->toBe(PageSlug::FiloquentStorage);
 });
 
-test('installs Filoquent with the published passive maintenance commands', function () {
-    expect(version_compare(InstalledVersions::getPrettyVersion('artisan-toolbox/filoquent'), '1.0.0-beta.9', '>='))->toBeTrue()
+test('installs stable Filoquent with the published passive maintenance commands', function () {
+    expect(version_compare(InstalledVersions::getPrettyVersion('artisan-toolbox/filoquent'), '1.0.0', '>='))->toBeTrue()
+        ->and(version_compare(InstalledVersions::getPrettyVersion('artisan-toolbox/filoquent'), '2.0.0', '<'))->toBeTrue()
+        ->and(route('filoquent.temporary-url', ['report' => 'quarantine', 'id' => str_repeat('a', 64)], false))
+        ->toBe('/filoquent/quarantine/'.str_repeat('a', 64).'/temporary-url')
         ->and(Artisan::call('help', ['command_name' => 'filoquent:status']))->toBe(0)
         ->and(Artisan::output())->toContain('filoquent:status', '--routes', '--connection')
         ->and(Artisan::call('help', ['command_name' => 'filoquent:verify-quarantine']))->toBe(0)
@@ -78,7 +81,7 @@ test('registers owner rename guidance under the shared package ancestry', functi
         ->component('docs/filoquent/RenameOwners')
         ->where('page.title', 'Rename file owners safely')
         ->where('page.package.id', 'filoquent')
-        ->where('page.package.stability', 'Beta')
+        ->where('page.package.stability', 'Stable')
         ->where('page.fragmentDestinations.removal', fn (string $url): bool => str_ends_with($url, '/docs/filoquent/rename-owners#table-migration'))
     );
 

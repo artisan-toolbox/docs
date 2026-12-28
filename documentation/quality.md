@@ -1787,3 +1787,28 @@ Reverb, an isolated Redis instance, and a disposable SQLite application database
 on loopback. The optional PostgreSQL comparison branches were unavailable, as
 expected with the default disabled configuration. All four Core utility routes
 and their installation prerequisites were verified against the published package.
+
+### Published Filoquent 1.0.0 on 2026-12-28
+
+The documentation site now requires `artisan-toolbox/filoquent:^1.0.0`.
+Composer installed the Packagist archive for `d64ac69`. The catalog marks
+Filoquent as stable. The shared package headers and installation commands
+read the installed version. The guides cover the beta upgrade, field storage
+options, and the localized dashboard. The installation guide clarifies the
+preview wording in the bundled Boost skill.
+
+Start with PHP 8.5, Laravel 13, Composer, a database, and a writable disk.
+From the application root, run `composer require artisan-toolbox/filoquent:1.0.0`,
+create the Document model and migration, add the file column and cast, and
+run `php artisan migrate`. The quickstart saved and read the local file
+against the installed archive with in-memory SQLite and temporary storage.
+The dumps showed `true` and `Hello Filoquent`. Continue to How Filoquent works.
+The Portuguese dashboard rendered the selected page size and empty totals.
+
+The Composer dry run also offered email-validator, Pint, CommonMark, and
+Carbon updates. The npm dry run offered unrelated frontend updates. Only
+Filoquent changed in the locks. The four installed Artisan Toolbox frontend
+packages matched their Composer sources. The portable lock check, production
+build, search publication and freshness checks, and shared standards passed.
+Search returned the installation command, field options, and dashboard guide.
+The full `composer ci:check` passed with 1,096 PHP tests and 1,375 frontend tests.

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3cea3456757a84e4ad59673a1098f7b1",
+    "content-hash": "241df5f2409141364fdbd47a6fbdaebf",
     "packages": [
         {
             "name": "artisan-toolbox/core",
@@ -275,16 +275,16 @@
         },
         {
             "name": "artisan-toolbox/filoquent",
-            "version": "1.0.0-beta.10",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artisan-toolbox/filoquent.git",
-                "reference": "f05a1ff11ad269eb1517abd8b8dadf25fd46ea17"
+                "reference": "d64ac6994fa0ba690358c9cd88a5d5fa0d94f125"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artisan-toolbox/filoquent/zipball/f05a1ff11ad269eb1517abd8b8dadf25fd46ea17",
-                "reference": "f05a1ff11ad269eb1517abd8b8dadf25fd46ea17",
+                "url": "https://api.github.com/repos/artisan-toolbox/filoquent/zipball/d64ac6994fa0ba690358c9cd88a5d5fa0d94f125",
+                "reference": "d64ac6994fa0ba690358c9cd88a5d5fa0d94f125",
                 "shasum": ""
             },
             "require": {
@@ -350,10 +350,10 @@
             ],
             "support": {
                 "issues": "https://github.com/artisan-toolbox/filoquent/issues",
-                "source": "https://github.com/artisan-toolbox/filoquent/tree/1.0.0-beta.10"
+                "source": "https://github.com/artisan-toolbox/filoquent/tree/1.0.0"
             },
-            "time": "2026-12-09T23:23:35+00:00",
-            "published-time": "2026-12-09T23:25:45+00:00"
+            "time": "2026-12-28T17:23:39+00:00",
+            "published-time": "2026-12-28T17:25:44+00:00"
         },
         {
             "name": "artisan-toolbox/front-awesome",
@@ -14729,7 +14729,6 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "artisan-toolbox/dapter": 10,
-        "artisan-toolbox/filoquent": 10,
         "artisan-toolbox/front-awesome": 10,
         "artisan-toolbox/permit": 10
     },

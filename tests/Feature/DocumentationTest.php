@@ -46,7 +46,7 @@ test('lists all nine packages with their registered overview routes', function (
         ->where('packages.7.href', '/docs/permit')
         ->where('packages.8.href', '/docs/qztray')
         ->where('packages.3.id', 'filoquent')
-        ->where('packages.3.stability', 'Beta')
+        ->where('packages.3.stability', 'Stable')
     );
 });
 

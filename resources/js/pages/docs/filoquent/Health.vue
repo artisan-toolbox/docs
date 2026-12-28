@@ -40,6 +40,20 @@ Schedule::command('filoquent:health --apply')
                     application rule.
                 </p>
                 <CodeExample label="Authorize a maintenance operator" language="php" :code="gate" />
+                <p>
+                    The dashboard follows Laravel's current locale. Set
+                    <code>APP_LOCALE=pt_BR</code> in your application's <code>.env</code> file and
+                    open <code>/filoquent</code> to see
+                    <strong>Manutenção do armazenamento</strong>. Use <code>en</code> for English or
+                    <code>es</code> for Spanish. Laravel uses <code>APP_FALLBACK_LOCALE</code> for
+                    missing translations. Set it to <code>en</code> to fall back to English.
+                </p>
+                <p>
+                    To customize a label, override its key in
+                    <code>lang/vendor/filoquent/pt_BR/management.php</code> for Brazilian
+                    Portuguese. For example, return <code>['search' =&gt; 'Buscar']</code> to change
+                    the search button to <strong>Buscar</strong>.
+                </p>
             </ProseSection>
             <ProseSection
                 id="find-files"
@@ -51,9 +65,38 @@ Schedule::command('filoquent:health --apply')
                     exact spelling and letter case. Use the disk filter to narrow both lists.
                 </p>
                 <p>
-                    Each list shows up to 25 rows. Its page controls keep the filters and the other
-                    list's position. The dashboard uses indexed lookups and cursors without counting
-                    every result. Select a filename to open its full storage path.
+                    Choose 10, 25, 50, or 100 under
+                    <strong>Items per page</strong> and select <strong>Search</strong>. Both reports
+                    return to the first page. The default is 25 rows. Each report's page controls
+                    keep the filters and the other report's position.
+                </p>
+                <p>
+                    Each heading shows the total across all pages for the current filters. The
+                    missing file total also follows the selected <strong>Open</strong> or
+                    <strong>Acknowledged</strong> tab. Each request counts matching rows once per
+                    report before applying the page cursors. Large result sets can make these counts
+                    expensive.
+                </p>
+                <p>
+                    Select a filename to see its full storage path. Both reports show the model and
+                    column for the storage route. A missing file also shows the owner ID. A
+                    quarantine entry identifies the field that managed the file before its reference
+                    disappeared.
+                </p>
+                <p>
+                    Select <strong>Temporary link (5 min)</strong> on a quarantine entry. Filoquent
+                    verifies the object's identity and opens the file in a new tab. For a missing
+                    file, select <strong>Check for restored file</strong>. The file opens only if it
+                    exists again and the owner still references the same disk and path for that
+                    variant.
+                </p>
+                <p>
+                    The disk must support temporary URLs. Filoquent creates the link on demand and
+                    returns HTTP 409 if it cannot verify the file or create the link. Anyone with
+                    the URL can use it until it expires. The dashboard checks
+                    <code>viewFiloquent</code> outside <code>local</code> before issuing the link.
+                    The request also requires a valid CSRF token. A finding that has already been
+                    removed returns HTTP 404.
                 </p>
                 <p>
                     Select <strong>Acknowledge</strong> on a missing-file finding to remove it from

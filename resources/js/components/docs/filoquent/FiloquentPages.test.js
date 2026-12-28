@@ -42,9 +42,9 @@ function render(component, path, overrides = {}) {
                 package: {
                     id: 'filoquent',
                     title: 'Filoquent',
-                    stability: 'Beta',
+                    stability: 'Stable',
                     documentedVersion: null,
-                    installedVersion: '1.2.3-beta.1',
+                    installedVersion: '1.0.0',
                     installationSource: 'composer',
                     installationStatus: 'installed',
                     installationCommands: installationCommands('filoquent'),
@@ -100,12 +100,13 @@ describe('Filoquent documentation', () => {
     it('shows the installed version in the shared identity and compact guide header', () => {
         const overview = render(Index, '');
         expect(overview.findAll('h1 img')).toHaveLength(2);
-        expect(overview.text()).toContain('1.2.3-beta.1');
+        expect(overview.text()).toContain('1.0.0');
+        expect(overview.text()).toContain('Stable');
 
-        const guide = render(Configuration, 'configuration', { installedVersion: '1.4.0-beta.6' });
+        const guide = render(Configuration, 'configuration', { installedVersion: '1.4.0' });
         expect(guide.get('h1').text()).toBe('Filoquent configuration');
         expect(guide.findAll('h1 img')).toHaveLength(0);
-        expect(guide.text()).toContain('1.4.0-beta.6');
+        expect(guide.text()).toContain('1.4.0');
     });
 
     it('documents native attributes, casts, and their precedence', () => {
@@ -115,10 +116,10 @@ describe('Filoquent documentation', () => {
         expect(section(guide, 'naming')).toContain('FileNaming::Original');
     });
 
-    it('distinguishes preview write options from signed URL response overrides', () => {
+    it('distinguishes field write options from signed URL response overrides', () => {
         const guide = render(Configuration, 'configuration');
         const options = section(guide, 'field-storage');
-        expect(options).toContain('Development preview');
+        expect(options).not.toContain('Development preview');
         expect(options).toContain(
             "AsFile::using(disk: 'local', visibility: FileVisibility::Private)",
         );
@@ -193,13 +194,16 @@ describe('Filoquent documentation', () => {
     });
 
     it('renders the version-specific installation recipe from the package metadata', () => {
-        const command = 'composer require artisan-toolbox/filoquent:1.2.3-beta.1';
+        const command = 'composer require artisan-toolbox/filoquent:1.0.0';
         const guide = render(Installation, 'installation', {
-            documentedVersion: '1.2.3-beta.1',
+            documentedVersion: '1.0.0',
             installationCommands: { composer: { code: command } },
         });
         expect(guide.text()).toContain(command);
         expect(guide.text()).not.toContain('repositories.filoquent');
+        expect(section(guide, 'ownership-gates')).toContain('1.0.0-beta.10');
+        expect(section(guide, 'ownership-gates')).toContain('$activeConnection');
+        expect(section(guide, 'ownership-gates')).toContain('filoquent:resolve-pending');
     });
 
     it('explains writer-first lookup, old JSON preparation, and paginated S3 discovery', () => {
@@ -232,11 +236,17 @@ describe('Filoquent documentation', () => {
 
     it('explains dashboard search, acknowledgement, and independent page controls', () => {
         const guide = render(Health, 'health');
+        expect(guide.text()).not.toContain('development preview');
         expect(section(guide, 'management-preview')).toContain('viewFiloquent');
         const results = section(guide, 'find-files');
         expect(results).toContain('complete filename');
         expect(results).toContain('disk filter');
         expect(results).toContain('25 rows');
+        expect(results).toContain('Items per page');
+        expect(results).toContain('total across all pages');
+        expect(results).toContain('model and column');
+        expect(results).toContain('Temporary link (5 min)');
+        expect(results).toContain('Check for restored file');
         expect(results).toContain('Acknowledged');
         expect(results).toContain('full storage path');
     });

@@ -3,7 +3,6 @@ import PackageGuideHeader from '@/components/docs/PackageGuideHeader.vue';
 import ProseSection from '@/components/docs/ProseSection.vue';
 import DocsLink from '@/components/docs/DocsLink.vue';
 import CodeExample from '@/components/docs/CodeExample.vue';
-import DocsCallout from '@/components/docs/DocsCallout.vue';
 import DocsTable from '@/components/docs/DocsTable.vue';
 import { findNavigationItem } from '@/lib/docsNavigation';
 
@@ -163,10 +162,6 @@ class Document extends Model
                     :code="attribute" />
             </ProseSection>
             <ProseSection id="field-storage" title="Storage options for each file field">
-                <DocsCallout variant="note">
-                    <template #title>Development preview</template>
-                    <p>These options require a Filoquent development build that includes them.</p>
-                </DocsCallout>
                 <p>
                     Both <code>AsFile::using()</code> and <code>#[File]</code> accept the same named
                     options. All files produced by the upload middleware use the field's options on

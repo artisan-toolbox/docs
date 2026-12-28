@@ -67,7 +67,9 @@ php vendor/bin/pest --parallel --processes=2`;
                 <p>
                     Use disposable storage and database fixtures. Verify the daily streak, a missed
                     day, restored references, soft deletes, and the final identity check. Exercise
-                    missing-file acknowledgements and the production dashboard gate.
+                    missing-file acknowledgements and the production dashboard gate. Check the
+                    filtered totals, independent page cursors, and temporary links for verified
+                    quarantine objects and restored files.
                 </p>
             </ProseSection>
             <ProseSection id="workbench" title="Use the Laravel workbench">

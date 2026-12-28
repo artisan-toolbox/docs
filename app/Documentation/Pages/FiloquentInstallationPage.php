@@ -16,7 +16,7 @@ final readonly class FiloquentInstallationPage extends Page
             slug: self::SLUG,
             component: 'docs/filoquent/Installation',
             title: 'Install Filoquent',
-            description: 'Install Filoquent, save your first file, and prepare an upgrade from an earlier beta.',
+            description: 'Install Filoquent, save your first file, and upgrade from a beta release to version 1.',
             sourcePath: 'resources/js/pages/docs/filoquent/Installation.vue',
             package: new FiloquentPackage,
         );

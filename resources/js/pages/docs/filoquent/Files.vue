@@ -96,7 +96,7 @@ dump($document->fresh()->attachment); // null`;
                             findNavigationItem(navigation, 'filoquent/configuration').href +
                             '#field-storage'
                         "
-                        >field storage options preview</DocsLink
+                        >field storage options</DocsLink
                     >.
                 </p>
             </ProseSection>

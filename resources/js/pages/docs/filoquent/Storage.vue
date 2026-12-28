@@ -117,7 +117,7 @@ use ArtisanToolbox\\Filoquent\\Filoquent;
                             findNavigationItem(navigation, 'filoquent/configuration').href +
                             '#field-storage'
                         "
-                        >field storage options preview</DocsLink
+                        >field storage options</DocsLink
                     >, maintenance discovers the disk configured for each field. If you change
                     <code>attachment</code> on <code>Document</code> from <code>local</code> to
                     <code>s3</code>, add this entry to <code>filoquent.maintenance.aliases</code> to

@@ -11,6 +11,7 @@
 
 ### Documentation
 
+- Install Filoquent 1.0.0 and mark it stable in the catalog and guides. Document the beta upgrade path, field storage options, and the localized maintenance dashboard with filtered totals, page sizes, model details, and verified temporary links.
 - Document the published Core 1.7.0 release and install its Composer archive. Add guides for enum and collection key/value lists, number and string formatting, and Regex validation and character filtering. Document Spanish currency labels and Brazilian validation messages.
 - Refresh the compatible Laravel and testing dependencies and install the patched parse5 8.1.1 dependency for Lit SSR and its parser tools. Verify their integration and retain the frontend audit gate.
 

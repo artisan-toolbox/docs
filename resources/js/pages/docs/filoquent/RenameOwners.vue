@@ -80,7 +80,7 @@ const alias = `'aliases' => [
                             findNavigationItem(navigation, 'filoquent/configuration').href +
                             '#field-storage'
                         "
-                        >field storage options preview</DocsLink
+                        >field storage options</DocsLink
                     >, the command can infer the original disk from a source model that still
                     declares the old field. Review <strong>Original prefix</strong> for the
                     historical location and <strong>Current prefix</strong> for the destination

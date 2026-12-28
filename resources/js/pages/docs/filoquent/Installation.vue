@@ -59,7 +59,19 @@ defineProps({
                     <code>php artisan vendor:publish --tag=filoquent-migrations</code>.
                 </p>
             </ProseSection>
-            <ProseSection id="ownership-gates" title="Upgrade from an earlier beta">
+            <ProseSection id="ownership-gates" title="Upgrade from a beta release to version 1">
+                <p>
+                    If you already use the maintenance tables and UUID indexes from
+                    <code>1.0.0-beta.10</code>, use the Composer command above. Version 1.0.0
+                    introduces no new migrations. If you customized the dashboard views, pass the
+                    filtered <code>total</code> to each report and keep
+                    <code>$activeConnection</code>
+                    available for the temporary link forms.
+                </p>
+                <p>
+                    If you still use the upload ledger or Redis recovery journal, complete these
+                    steps before resuming cleanup.
+                </p>
                 <ol>
                     <li>
                         Pause the old maintenance jobs. Back up the owner JSON and files together.
@@ -67,7 +79,8 @@ defineProps({
                     </li>
                     <li>
                         Update Filoquent with Composer and run its maintenance migrations on each
-                        writer. Existing package tables stay in place.
+                        writer. Existing package tables stay in place. Replace scheduled calls to
+                        <code>filoquent:resolve-pending</code> with the maintenance workflow.
                     </li>
                     <li>
                         Add the managed UUID index to existing file columns and inspect discovery
@@ -92,7 +105,9 @@ defineProps({
             <ProseSection id="agent-guidance" title="Install optional Boost guidance">
                 <p>
                     If Laravel Boost is installed, run <code>php artisan boost:install</code> to
-                    discover the bundled <code>filoquent-development</code> skill.
+                    discover the bundled <code>filoquent-development</code> skill. The 1.0.0 skill
+                    still calls the field storage options and dashboard controls previews. Both are
+                    available in the stable release.
                 </p>
             </ProseSection>
             <ProseSection id="next-steps" title="Next steps">

@@ -17,7 +17,7 @@ final readonly class FiloquentPackage extends Package
             version: null,
             overview: PageSlug::Filoquent,
             documentedVersion: InstallationCommands::composerVersion('artisan-toolbox/filoquent'),
-            stability: 'Beta',
+            stability: 'Stable',
             requirements: [
                 'PHP 8.5 minimum within PHP 8.x (tested on PHP 8.5 and 8.6)',
                 'Laravel 13 components',
